@@ -21,8 +21,10 @@ CODE_PATHS = (
 COMPLETE_PATHS = (
     "adaptstack/src/adaptstack/data/pipeline.py",
     "adaptstack/src/adaptstack/training/pipeline.py",
-    "adaptstack/configs/medical.yaml",
+    "adaptstack/src/adaptstack/eval/pipeline.py",
+    "adaptstack/configs/medical_sft.yaml",
     "results/week23_pipeline/week23_summary.json",
+    "results/week23_pipeline/predictions.jsonl",
 )
 
 

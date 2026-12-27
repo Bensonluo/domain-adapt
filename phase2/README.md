@@ -24,8 +24,8 @@ phase2/
 | 周 | 主题 | 当前状态 |
 |---|---|---|
 | Week 22 | AdaptStack 架构、接口、README 和项目骨架 | 已完成 |
-| Week 23 | 数据层 + 训练层串联 | 待实现 |
-| Week 24 | 推理层 + 评估层 + 首次完整训练 | 待实现 |
+| [Week 23](week23/README.md) | 后训练数据与评估基础设施 | 本地基线已完成 |
+| [Week 24](week24/README.md) | OPD 算法与最小实现 | 本地 OPD 已跑通 |
 | Week 25 | Ablation 1–3 | 待实现 |
 | Week 26 | Ablation 4–6 + 跨域验证 | 待实现 |
 | Week 27 | 分析与 Insight 提炼 | 待实现 |
@@ -47,9 +47,13 @@ bash phase2/week22/run_week22.sh
 phase1/.venv/bin/python phase2/week22/validate_week22.py --scope complete
 phase1/.venv/bin/python -m unittest discover -s phase2/week22/tests -v
 
-# Week 23 的后续实现入口
+# Week 23 数据与基线入口
 sed -n '1,240p' phase2/week23/README.md
 bash phase2/week23/run_week23.sh
+
+# Week 24 在线蒸馏与生成长度复测
+bash phase2/week24/run_week24.sh
+bash phase2/week24/run_week24.sh --extended
 ```
 
 尚未实现的周会返回退出码 3，提示该周尚未实现，不生成实验结果。

@@ -19,10 +19,11 @@ CODE_PATHS = (
     "week24/tests/test_week24.py",
 )
 COMPLETE_PATHS = (
-    "adaptstack/src/adaptstack/inference/vllm_deploy/runner.py",
-    "adaptstack/src/adaptstack/inference/rag/pipeline.py",
-    "adaptstack/src/adaptstack/eval/pipeline.py",
-    "results/week24_first_run/week24_summary.json",
+    "adaptstack/src/adaptstack/training/distill/opd.py",
+    "adaptstack/configs/medical_opd.yaml",
+    "results/week24_opd/week24_summary.json",
+    "results/week24_opd/steps.jsonl",
+    "results/week24_opd/predictions.jsonl",
 )
 
 

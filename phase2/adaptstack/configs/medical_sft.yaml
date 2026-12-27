@@ -1,0 +1,32 @@
+project:
+  name: medical-sft
+  domain: medical
+  output_dir: runs/adaptstack
+  seed: 123
+base_model: models/adaptstack/Qwen2.5-1.5B-Instruct
+data:
+  corpus_path: phase1/data/processed/cmexam/train.jsonl
+  clean:
+    dedup_method: normalized_stem_and_options
+    backend_options:
+      evaluation: models/adaptstack/cmb.json
+  sft:
+    target_examples: 128
+    backend_options:
+      max_tokens: 256
+training:
+  sft:
+    enabled: true
+    backend: mlx
+    epochs: 1
+    learning_rate: 0.0001
+    lora_rank: 8
+    lora_alpha: 16
+    backend_options:
+      layers: 4
+evaluation:
+  enabled: true
+  benchmarks: [cmb_val_single]
+tracking:
+  backend: local
+  mode: offline

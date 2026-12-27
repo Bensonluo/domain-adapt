@@ -1,62 +1,96 @@
-# Week 24：推理层 + 评估层串联
+# Week 24：OPD 算法与最小实现
 
-> 目标：完成 vLLM、量化、RAG 和三层评估，并跑通第一条完整 AdaptStack 训练。
-> 状态：脚手架已就绪，业务实现待本周完成
+> 目标：验证当前学生生成的多步回答能否在相同前缀上获得逐 token 教师反馈，并完成连续参数更新。
+> 状态：已完成本地在线更新和长度上限复测
 
 ### Day 1–2
 
-实现 vLLM serving、INT8/INT4 量化和统一推理接口。
+加载 Week 23 的 SFT 适配器和冻结教师。核对词表、特殊符号与对话模板，保留推理过程、结束符和截断位置。
 
-### Day 3
+### Day 3–4
 
-实现向量检索与 rerank 的 RAG 模块。
+学生采样后，教师沿同一串 token 前向计算。只在回答位置计算 KL(学生 ∥ 教师)，固定采样前缀，逐位置归一化。
 
-### Day 4–5
+### Day 5
 
-串联 benchmark、LLM judge、人工评估并完成首次全流程训练。
+检查首尾位置、提示掩码、梯度与教师冻结状态。学生更新后重新采样，保存每步策略版本、KL、长度和重载评测。
 
 ## 任务清单
 
-- [ ] w24-1 实现 vLLM 和量化
-- [ ] w24-2 实现 RAG
-- [ ] w24-3 实现三层评估工具
-- [ ] w24-4 跑通第一次完整训练
+- [x] w24-1 实现学生多步采样
+- [x] w24-2 对齐教师和学生的逐位置分布
+- [x] w24-3 验证反向 KL 与 LoRA 更新
+- [x] w24-4 复核更新后的采样和评测
+
+## 实验记录
+
+从 [Week 23 的 SFT 学生](../week23/README.md) 开始，分别进行两次 32 步的在线蒸馏。两次在 CMB 的 195 道开发题上均答对 104 题，较 SFT 少 2 题。冻结的 3B 教师答对 121 题。
+
+| 生成上限 | 自然结束 | 回答 token | 训练时间 | MLX 峰值 | 由错转对 | 由对转错 |
+|---|---|---|---|---|---|---|
+| 96 | 3/32 | 2,862 | 35.99 秒 | 9.96 GB | 0 | 2 |
+| 256 | 8/32 | 6,901 | 79.71 秒 | 10.65 GB | 0 | 2 |
+
+两次均从同一适配器重新启动。使用 SFT 训练顺序中的前 32 个提示，只传入题干与选项。学生为 Qwen2.5-1.5B-Instruct，教师为 Qwen2.5-3B-Instruct。每步用当前学生在温度 1 下生成一条回答。教师在相同前缀上计算全词表分布，学生以 Adam 更新 LoRA，学习率 0.00005，seed 123。
+
+对长度为 T 的已采样回答，损失取各位置 KL(学生 ∥ 教师) 的均值。梯度只经过学生在这些固定前缀上的条件分布。首个回答 token 对应最后一个提示位置的输出，采样到的结束符参与计算，达到上限的回答不额外补结束符。每步更新后重新采样，区别于 Week 20 的单轮候选筛选。
+
+### 纠错与复测
+
+第一轮 29/32 条轨迹触及上限。若回答尚未给出最终选项，教师只能反馈已生成的部分。第二轮只调整生成上限，仍有 24 条触及上限。训练时间增至约 2.2 倍，两轮所有题目的首选字母一致。训练 token 数与采样路径同时变化，尚无法单独估计截断的影响。
+
+| CMB 原始行号（从 0 开始） | 标准答案 | SFT | OPD 96 | OPD 256 | 教师 |
+|---|---|---|---|---|---|
+| 142 | E | E | C | C | C |
+| 255 | B | B | A | A | A |
+
+教师在 SFT 答错的题中答对 32 题，同时在 SFT 答对的题中答错 17 题。两道退化题均与教师选项一致。两道评测题未直接用于训练，选项一致只能提示可能的错误迁移。Week 28 更换教师时，可按教师与学生原先的分歧分组复测。Week 27 先比较固定轨迹和在线刷新，并补充等预算的继续 SFT 对照。
+
+单种子、小样本、首字母评分限制了结论的范围。自然结束率仅指训练采样，回答是否完整、推理是否正确还需要单独评估。
+
+[首轮逐步记录](../results/week24_opd/steps.jsonl) · [复测逐步记录](../results/week24_opd/cap256/steps.jsonl) · [复测结果](../results/week24_opd/cap256/week24_summary.json) · [教师逐题结果](../results/week24_opd/cap256/teacher.json)
 
 ## 执行
 
+在 Week 23 的本地环境中运行，保留对应的 SFT 权重和结果目录。两轮轨迹与适配器分别写入 `runs/adaptstack/week24_opd` 和 `runs/adaptstack/week24_opd_256`。
+
 ```bash
+.venv/bin/python phase2/week23/fetch.py 3B
 bash phase2/week24/run_week24.sh
+bash phase2/week24/run_week24.sh --extended
 ```
 
-运行前只检查本周脚手架：
+检查周目录和脚本
 
 ```bash
-phase1/.venv/bin/python phase2/week24/validate_week24.py --scope code
+.venv/bin/python phase2/week24/validate_week24.py --scope code
 ```
 
-本周完成后执行完整验收：
+复核交付物与测试
 
 ```bash
-phase1/.venv/bin/python phase2/week24/validate_week24.py --scope complete
-phase1/.venv/bin/python -m unittest discover -s phase2/week24/tests -v
+.venv/bin/python phase2/week24/validate_week24.py --scope complete
+ADAPTSTACK_METAL=1 .venv/bin/python -m unittest discover -s phase2/week24/tests -v
 ```
 
 ## 交付物
 
-- `adaptstack/src/adaptstack/inference/vllm_deploy/runner.py`
-- `adaptstack/src/adaptstack/inference/rag/pipeline.py`
-- `adaptstack/src/adaptstack/eval/pipeline.py`
-- `results/week24_first_run/week24_summary.json`
+- `adaptstack/src/adaptstack/training/distill/opd.py`
+- `adaptstack/configs/medical_opd.yaml`
+- `results/week24_opd/week24_summary.json`
+- `results/week24_opd/steps.jsonl`
+- `results/week24_opd/predictions.jsonl`
+- `results/week24_opd/cap256/`
 
 ## 自测题
 
-1. 本周每个任务对应的输入、输出和验收指标是什么？
-2. 本周结果与上一周是否使用同一评估口径？
-3. 失败结果、限制和不可复现因素是否被明确记录？
+1. 为何只生成一个选项字母很难研究前缀漂移？
+2. 回答首 token 的分布对应哪个输入位置？
+3. KL 下降时任务准确率为何可能持平？
 
 ## 验收清单
 
-- [ ] 运行脚本非零失败、不会打印伪成功
-- [ ] 完整验证器通过
-- [ ] 测试通过
-- [ ] 真实交付物存在且可追溯
+- [x] 运行脚本能区分成功与失败
+- [x] 交付路径与本周产物一致
+- [x] 测试通过
+- [x] 记录实际结果、问题、调整与复测依据

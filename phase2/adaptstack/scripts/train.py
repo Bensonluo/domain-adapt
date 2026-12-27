@@ -42,7 +42,8 @@ def main() -> int:
             print(json.dumps({"config_digest": config.digest, "stages": runner.plan()}, indent=2))
             return 0
         run_dir = runner.run(output_dir=args.output, dry_run=args.dry_run)
-        print(json.dumps({"mode": "dry-run", "run_dir": str(run_dir)}, indent=2))
+        mode = "dry-run" if args.dry_run else "execution"
+        print(json.dumps({"mode": mode, "run_dir": str(run_dir)}, indent=2))
         return 0
     except (ConfigError, OSError, RuntimeError, KeyError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

@@ -9,9 +9,9 @@ The project is intentionally **domain-agnostic**. Medical adaptation is the
 first research track; a legal configuration demonstrates that domain-specific
 behavior belongs in configuration and plugins rather than orchestration code.
 
-> Status: Week 22 architecture scaffold. The CLI, configuration validation,
-> planning, registry, and deterministic dry-run manifests work today. Real
-> model training backends are intentionally not claimed yet.
+> The local MLX track runs Qwen2.5 LoRA SFT and on-policy distillation.
+> See the [baseline](../week23/README.md) and [OPD run](../week24/README.md)
+> for model paths, commands, measured results and scope.
 
 ## Why AdaptStack?
 
@@ -61,8 +61,11 @@ python scripts/train.py --config configs/legal.yaml --dry-run \
 ```
 
 Dry-run writes one atomic JSON manifest per stage plus a run summary. It never
-loads a model, contacts a tracker, or downloads data. A command without
-`--dry-run` fails closed until a concrete execution backend is registered.
+loads a model, contacts a tracker, or downloads data. The original medical
+and legal examples describe plans. For local execution from the repository
+root, run `bash phase2/week23/run_week23.sh` and then
+`bash phase2/week24/run_week24.sh`. The first uses the configured stage
+registry. The second reuses its saved adapter and split in an online loop.
 
 ## Configuration
 

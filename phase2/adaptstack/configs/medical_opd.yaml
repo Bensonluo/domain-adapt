@@ -1,0 +1,7 @@
+baseline: phase2/adaptstack/configs/medical_sft.yaml
+teacher: models/adaptstack/Qwen2.5-3B-Instruct
+seed: 123
+learning_rate: 0.00005
+steps: 32
+max_new_tokens: 96
+output: runs/adaptstack/week24_opd

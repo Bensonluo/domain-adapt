@@ -49,7 +49,7 @@ def _parser() -> argparse.ArgumentParser:
     subparsers.add_parser("doctor", help="check the local scaffold")
     plan = subparsers.add_parser("plan", help="print an ordered stage plan")
     plan.add_argument("--config", required=True, type=Path)
-    run = subparsers.add_parser("run", help="materialize an offline run plan")
+    run = subparsers.add_parser("run", help="execute a configured backend or plan a dry run")
     run.add_argument("--config", required=True, type=Path)
     run.add_argument("--output", type=Path)
     run.add_argument("--dry-run", action="store_true")
@@ -67,7 +67,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps({"config_digest": config.digest, "stages": runner.plan()}, indent=2))
             return 0
         run_dir = runner.run(output_dir=args.output, dry_run=args.dry_run)
-        print(json.dumps({"mode": "dry-run", "run_dir": str(run_dir)}, indent=2))
+        mode = "dry-run" if args.dry_run else "execution"
+        print(json.dumps({"mode": mode, "run_dir": str(run_dir)}, indent=2))
         return 0
     except (ConfigError, OSError, RuntimeError, KeyError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

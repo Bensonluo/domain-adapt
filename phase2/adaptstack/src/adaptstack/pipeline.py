@@ -34,7 +34,7 @@ def _configured_run_dir(output_dir: str, run_id: str) -> Path:
 class PipelineRunner:
     def __init__(self, config: ExperimentConfig, registry: StageRegistry | None = None) -> None:
         self.config = config
-        self.registry = registry or build_registry(config)
+        self.registry = registry
 
     def plan(self) -> tuple[str, ...]:
         stages = ["data.prepare"]
@@ -64,6 +64,14 @@ class PipelineRunner:
         upstream: tuple[ArtifactRef, ...] = ()
         results: list[dict[str, Any]] = []
 
+        stages = self.registry
+        if stages is None:
+            if not dry_run and self.config.training["sft"].backend == "mlx":
+                from .training.pipeline import registry
+
+                stages = registry(self.config)
+            else:
+                stages = build_registry(self.config)
         for index, name in enumerate(self.plan(), start=1):
             context = RunContext(
                 run_id=resolved_run_id,
@@ -75,7 +83,7 @@ class PipelineRunner:
                 stage_index=index,
                 upstream=upstream,
             )
-            result = self.registry.create(name).run(context)
+            result = stages.create(name).run(context)
             if result.stage != name:
                 raise RuntimeError(
                     f"stage identity mismatch: planned {name!r}, received {result.stage!r}"
