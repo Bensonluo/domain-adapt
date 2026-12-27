@@ -19,10 +19,10 @@ CODE_PATHS = (
     "week31/tests/test_week31.py",
 )
 COMPLETE_PATHS = (
-    "results/week31_community/release_links.md",
-    "results/week31_community/model_card.md",
-    "results/week31_community/dataset_card.md",
-    "results/week31_community/feedback_summary.md",
+    "adaptstack/configs/legal.yaml",
+    "adaptstack/experiments/week31_transfer.yaml",
+    "results/week31_transfer/statistics.json",
+    "results/week31_transfer/domain_boundary.md",
 )
 
 

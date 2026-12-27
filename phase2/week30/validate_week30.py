@@ -19,10 +19,9 @@ CODE_PATHS = (
     "week30/tests/test_week30.py",
 )
 COMPLETE_PATHS = (
-    "paper/main.tex",
-    "paper/references.bib",
-    "paper/figures",
-    "results/week30_paper/build_report.md",
+    "adaptstack/experiments/week30_hybrid.yaml",
+    "results/week30_hybrid/statistics.json",
+    "results/week30_hybrid/disagreements.md",
 )
 
 

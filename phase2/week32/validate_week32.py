@@ -19,10 +19,11 @@ CODE_PATHS = (
     "week32/tests/test_week32.py",
 )
 COMPLETE_PATHS = (
-    "results/week32_retrospective/deliverables.md",
-    "results/week32_retrospective/domain_boundary.md",
-    "results/week32_retrospective/talk_outline.md",
-    "results/week32_retrospective/phase2_summary.md",
+    "adaptstack/demo/app.py",
+    "adaptstack/demo/Dockerfile",
+    "adaptstack/demo/nginx.conf",
+    "results/week32_demo/insights.md",
+    "results/week32_demo/deployment_report.md",
 )
 
 

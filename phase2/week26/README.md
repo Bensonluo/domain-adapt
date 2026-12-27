@@ -1,25 +1,25 @@
-# Week 26：Ablation 实验（下）+ 跨域验证
+# Week 26：后训练工程与策略同步
 
-> 目标：完成模型规模、RAG vs FT 和第二领域复现实验。
-> 状态：脚手架已就绪，业务实现待本周完成
+> 目标：将对齐过的教师信号接入 verl，检查真实采样、打分和更新的版本关系。
+> 状态：计划中，执行入口为预留脚本
 
 ### Day 1–2
 
-实验 4：1.5B vs 3B。
+先做同步短训练，记录采样和更新所用的策略版本、回复掩码与有效 token 数。
 
-### Day 3
+### Day 3–4
 
-实验 5：base+RAG vs SFT vs SFT+RAG。
+分别配置教师 Top-K 前向 KL 和基于采样 logprob 的策略梯度，用固定输入对照本地定义一致的量。
 
-### Day 4–5
+### Day 5
 
-实验 6：第二领域只替换数据和配置，复用同一 pipeline。
+模拟检查点恢复，比较下一步损失。拆分生成、通信、教师评分和更新耗时，按实际设备报告运行规模。
 
 ## 任务清单
 
-- [ ] w26-1 模型规模实验
-- [ ] w26-2 RAG vs FT 实验
-- [ ] w26-3 医疗到第二领域跨域验证
+- [ ] w26-1 串联采样与更新
+- [ ] w26-2 核对损失和策略版本
+- [ ] w26-3 验证恢复与计时
 
 ## 执行
 
@@ -27,35 +27,34 @@
 bash phase2/week26/run_week26.sh
 ```
 
-运行前只检查本周脚手架：
+检查周目录和脚本
 
 ```bash
-phase1/.venv/bin/python phase2/week26/validate_week26.py --scope code
+.venv/bin/python phase2/week26/validate_week26.py --scope code
 ```
 
-本周完成后执行完整验收：
+复核交付物与测试
 
 ```bash
-phase1/.venv/bin/python phase2/week26/validate_week26.py --scope complete
-phase1/.venv/bin/python -m unittest discover -s phase2/week26/tests -v
+.venv/bin/python phase2/week26/validate_week26.py --scope complete
+.venv/bin/python -m unittest discover -s phase2/week26/tests -v
 ```
 
 ## 交付物
 
-- `experiments/week26_ablation.yaml`
-- `configs/legal.yaml`
-- `results/week26_cross_domain/week26_summary.json`
-- `results/week26_cross_domain/statistics.json`
+- `adaptstack/configs/verl_opd.yaml`
+- `results/week26_training/run_summary.json`
+- `results/week26_training/resume.json`
 
 ## 自测题
 
-1. 本周每个任务对应的输入、输出和验收指标是什么？
-2. 本周结果与上一周是否使用同一评估口径？
-3. 失败结果、限制和不可复现因素是否被明确记录？
+1. 如何测量采样落后的版本数？
+2. 哪些量能与本地反向 KL 直接比较？
+3. 恢复后怎样识别旧轨迹？
 
 ## 验收清单
 
-- [ ] 运行脚本非零失败、不会打印伪成功
-- [ ] 完整验证器通过
+- [ ] 运行脚本能区分成功与失败
+- [ ] 交付路径与本周产物一致
 - [ ] 测试通过
-- [ ] 真实交付物存在且可追溯
+- [ ] 记录实际结果、问题、调整与复测依据

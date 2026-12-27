@@ -19,9 +19,9 @@ CODE_PATHS = (
     "week27/tests/test_week27.py",
 )
 COMPLETE_PATHS = (
-    "results/week27_insights/insights.md",
-    "results/week27_insights/evidence_index.json",
-    "results/week27_insights/limitations.md",
+    "adaptstack/experiments/week27_methods.yaml",
+    "results/week27_methods/predictions.jsonl",
+    "results/week27_methods/statistics.json",
 )
 
 

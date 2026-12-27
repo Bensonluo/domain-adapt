@@ -1,25 +1,25 @@
-# Week 25：Ablation 实验（上）
+# Week 25：在线教师服务与数值对齐
 
-> 目标：完成 CPT、对齐方法和真实/蒸馏数据三组严格对照。
-> 状态：脚手架已就绪，业务实现待本周完成
+> 目标：将本地同前缀计算作为参照，定位独立服务引入的差异。
+> 状态：计划中，执行入口为预留脚本
 
 ### Day 1–2
 
-实验 1：直接 SFT vs CPT+SFT。
+用 Week 24 的短轨迹构造固定输入，包含结束符、长短样本和跨批次填充。
 
-### Day 3
+### Day 3–4
 
-实验 2：SFT、DPO、GRPO、DPO+GRPO。
+对照 vLLM 返回的 prompt logprob 与本地参考值，核查首位置、缺失值和温度。
 
-### Day 4–5
+### Day 5
 
-实验 3：真实、蒸馏、混合数据；统一汇总统计。
+逐位置比较概率误差与返回覆盖率，复测不同批量，整理可重放的请求和响应。
 
 ## 任务清单
 
-- [ ] w25-1 CPT 必要性实验
-- [ ] w25-2 DPO/GRPO 对齐方法实验
-- [ ] w25-3 真实/蒸馏/混合数据实验
+- [ ] w25-1 导出固定轨迹与参考值
+- [ ] w25-2 接入 vLLM 教师评分
+- [ ] w25-3 复测覆盖率与数值偏差
 
 ## 执行
 
@@ -27,34 +27,33 @@
 bash phase2/week25/run_week25.sh
 ```
 
-运行前只检查本周脚手架：
+检查周目录和脚本
 
 ```bash
-phase1/.venv/bin/python phase2/week25/validate_week25.py --scope code
+.venv/bin/python phase2/week25/validate_week25.py --scope code
 ```
 
-本周完成后执行完整验收：
+复核交付物与测试
 
 ```bash
-phase1/.venv/bin/python phase2/week25/validate_week25.py --scope complete
-phase1/.venv/bin/python -m unittest discover -s phase2/week25/tests -v
+.venv/bin/python phase2/week25/validate_week25.py --scope complete
+.venv/bin/python -m unittest discover -s phase2/week25/tests -v
 ```
 
 ## 交付物
 
-- `experiments/week25_ablation.yaml`
-- `results/week25_ablation/week25_summary.json`
-- `results/week25_ablation/statistics.json`
+- `adaptstack/src/adaptstack/inference/vllm_deploy/runner.py`
+- `results/week25_serving/parity.json`
 
 ## 自测题
 
-1. 本周每个任务对应的输入、输出和验收指标是什么？
-2. 本周结果与上一周是否使用同一评估口径？
-3. 失败结果、限制和不可复现因素是否被明确记录？
+1. 首个回答 token 对应哪个前缀？
+2. Top-K 未覆盖采样 token 时可计算什么？
+3. 如何区分精度与模板差异？
 
 ## 验收清单
 
-- [ ] 运行脚本非零失败、不会打印伪成功
-- [ ] 完整验证器通过
+- [ ] 运行脚本能区分成功与失败
+- [ ] 交付路径与本周产物一致
 - [ ] 测试通过
-- [ ] 真实交付物存在且可追溯
+- [ ] 记录实际结果、问题、调整与复测依据

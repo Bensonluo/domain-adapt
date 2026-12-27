@@ -19,12 +19,9 @@ CODE_PATHS = (
     "week29/tests/test_week29.py",
 )
 COMPLETE_PATHS = (
-    "adaptstack/docs/quickstart.md",
-    "adaptstack/docs/reproduction.md",
-    "adaptstack/notebooks/cpt.ipynb",
-    "adaptstack/notebooks/sft_grpo.ipynb",
-    "adaptstack/notebooks/distillation.ipynb",
-    "results/week29_release/release_checklist.md",
+    "adaptstack/experiments/week29_efficiency.yaml",
+    "results/week29_efficiency/profile.json",
+    "results/week29_efficiency/tradeoffs.md",
 )
 
 

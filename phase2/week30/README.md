@@ -1,30 +1,25 @@
-# Week 30：arXiv 技术报告写作
+# Week 30：OPD 与可验证奖励
 
-> 目标：完成有具体数字、honest limitations 和可追溯实验表格的技术报告。
-> 状态：脚手架已就绪，业务实现待本周完成
+> 目标：比较 OPD、GRPO 与组合训练在相同预算下的互补性。
+> 状态：计划中，执行入口为预留脚本
 
-### Day 1
+### Day 1–2
 
-Introduction + Related Work。
+复用实验 1 的单方法基线，核对每题候选数、奖励、教师调用数与训练步数。
 
-### Day 2
+### Day 3–4
 
-Methodology：四层架构和训练 pipeline。
+实验 6 在同一 SFT 起点比较单方法与组合。记录组合权重、奖励方差、全错组和教师错误。
 
-### Day 3
+### Day 5
 
-Experiments：ablation 和跨域验证。
-
-### Day 4–5
-
-Analysis、Limitations、图表、引用和全文构建。
+按等 token 和等时间分别比较。检查组合能否纠正单方法的错误，或放大错误教师信号。
 
 ## 任务清单
 
-- [ ] w30-1 写 Introduction + Related Work
-- [ ] w30-2 写 Methodology
-- [ ] w30-3 写 Experiments
-- [ ] w30-4 写 Analysis + Limitations
+- [ ] w30-1 统一单方法的比较条件
+- [ ] w30-2 实验 6 运行组合训练
+- [ ] w30-3 复核冲突样本与计算代价
 
 ## 执行
 
@@ -32,35 +27,34 @@ Analysis、Limitations、图表、引用和全文构建。
 bash phase2/week30/run_week30.sh
 ```
 
-运行前只检查本周脚手架：
+检查周目录和脚本
 
 ```bash
-phase1/.venv/bin/python phase2/week30/validate_week30.py --scope code
+.venv/bin/python phase2/week30/validate_week30.py --scope code
 ```
 
-本周完成后执行完整验收：
+复核交付物与测试
 
 ```bash
-phase1/.venv/bin/python phase2/week30/validate_week30.py --scope complete
-phase1/.venv/bin/python -m unittest discover -s phase2/week30/tests -v
+.venv/bin/python phase2/week30/validate_week30.py --scope complete
+.venv/bin/python -m unittest discover -s phase2/week30/tests -v
 ```
 
 ## 交付物
 
-- `paper/main.tex`
-- `paper/references.bib`
-- `paper/figures`
-- `results/week30_paper/build_report.md`
+- `adaptstack/experiments/week30_hybrid.yaml`
+- `results/week30_hybrid/statistics.json`
+- `results/week30_hybrid/disagreements.md`
 
 ## 自测题
 
-1. 本周每个任务对应的输入、输出和验收指标是什么？
-2. 本周结果与上一周是否使用同一评估口径？
-3. 失败结果、限制和不可复现因素是否被明确记录？
+1. 同组奖励相同时还有什么监督？
+2. 何时教师偏好与正确答案不一致？
+3. 两条方法共享哪些计算开销？
 
 ## 验收清单
 
-- [ ] 运行脚本非零失败、不会打印伪成功
-- [ ] 完整验证器通过
+- [ ] 运行脚本能区分成功与失败
+- [ ] 交付路径与本周产物一致
 - [ ] 测试通过
-- [ ] 真实交付物存在且可追溯
+- [ ] 记录实际结果、问题、调整与复测依据

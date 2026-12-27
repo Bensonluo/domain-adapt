@@ -1,30 +1,25 @@
-# Week 31：推广 + 社区互动
+# Week 31：领域适配与跨域验证
 
-> 目标：发布项目、模型和数据集，系统记录真实社区反馈。
-> 状态：脚手架已就绪，业务实现待本周完成
+> 目标：检验医疗任务上的变化能否延伸到新题型、第二领域和通用能力。
+> 状态：计划中，执行入口为预留脚本
 
-### Day 1
+### Day 1–2
 
-发布项目介绍 thread 和 Demo 链接。
+实验 7 固定模型选择与解码设置，在未参与调参的 MedQA 四选题上评测，和 CMB 开发结果分列。
 
-### Day 2
+### Day 3–4
 
-发布 Hugging Face 模型卡和数据卡。
+在法律题与通用题上比较原始学生、SFT 和 OPD；再用独立法律训练数据复跑，分开报告零样本迁移与流程复用。
 
-### Day 3
+### Day 5
 
-发布技术社区长文并整理反馈。
-
-### Day 4–5
-
-向目标工程师征求反馈，形成 issue backlog。
+按题目配对统计改善、退化和不变样本。选取分歧案例复核，分别记录自动判分、模型评审和可获得的人工复核。
 
 ## 任务清单
 
-- [ ] w31-1 发布项目 thread
-- [ ] w31-2 发布 Hugging Face 模型和数据集
-- [ ] w31-3 社区分享并记录反馈
-- [ ] w31-4 定向征求工程师反馈
+- [ ] w31-1 实验 7 评测医疗任务迁移
+- [ ] w31-2 复用法律配置并检查通用能力保持
+- [ ] w31-3 核对分歧样本与跨域结论
 
 ## 执行
 
@@ -32,35 +27,35 @@
 bash phase2/week31/run_week31.sh
 ```
 
-运行前只检查本周脚手架：
+检查周目录和脚本
 
 ```bash
-phase1/.venv/bin/python phase2/week31/validate_week31.py --scope code
+.venv/bin/python phase2/week31/validate_week31.py --scope code
 ```
 
-本周完成后执行完整验收：
+复核交付物与测试
 
 ```bash
-phase1/.venv/bin/python phase2/week31/validate_week31.py --scope complete
-phase1/.venv/bin/python -m unittest discover -s phase2/week31/tests -v
+.venv/bin/python phase2/week31/validate_week31.py --scope complete
+.venv/bin/python -m unittest discover -s phase2/week31/tests -v
 ```
 
 ## 交付物
 
-- `results/week31_community/release_links.md`
-- `results/week31_community/model_card.md`
-- `results/week31_community/dataset_card.md`
-- `results/week31_community/feedback_summary.md`
+- `adaptstack/configs/legal.yaml`
+- `adaptstack/experiments/week31_transfer.yaml`
+- `results/week31_transfer/statistics.json`
+- `results/week31_transfer/domain_boundary.md`
 
 ## 自测题
 
-1. 本周每个任务对应的输入、输出和验收指标是什么？
-2. 本周结果与上一周是否使用同一评估口径？
-3. 失败结果、限制和不可复现因素是否被明确记录？
+1. 中英文题库差异引入了哪些变量？
+2. 换数据重训与不重训迁移分别验证什么？
+3. 平均分改善时哪些能力可能退化？
 
 ## 验收清单
 
-- [ ] 运行脚本非零失败、不会打印伪成功
-- [ ] 完整验证器通过
+- [ ] 运行脚本能区分成功与失败
+- [ ] 交付路径与本周产物一致
 - [ ] 测试通过
-- [ ] 真实交付物存在且可追溯
+- [ ] 记录实际结果、问题、调整与复测依据

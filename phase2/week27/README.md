@@ -1,25 +1,25 @@
-# Week 27：分析 + Insight 提炼
+# Week 27：蒸馏方法对照实验
 
-> 目标：从完整实验中提炼可复核、能分层表达的独立结论。
-> 状态：脚手架已就绪，业务实现待本周完成
+> 目标：在相同学生、任务和评测上，比较不同监督信号与轨迹刷新方式。
+> 状态：计划中，执行入口为预留脚本
 
 ### Day 1–2
 
-核对实验口径、显著性、失败结果和反例。
+实验 1 以同一 SFT 检查点为起点，比较继续 SFT、固定数据 Logit KD、筛选式 SFT、OPD 与 GRPO。记录候选数、筛选回退和各自的训练预算。
 
 ### Day 3–4
 
-提炼 3–5 个 insight，并准备 30 秒/5 分钟讲法。
+实验 2 固定教师和逐 token 损失，分别使用初始学生轨迹、定期刷新、每次更新后刷新。记录有效 token 与轨迹版本。
 
 ### Day 5
 
-完成分析文档、限制和证据索引。
+按题配对比较正负变化，列出区间与种子间波动。区分等训练 token 和等运行时间下的结果。
 
 ## 任务清单
 
-- [ ] w27-1 提炼 3–5 个数据支持的 insight
-- [ ] w27-2 准备分层讲法
-- [ ] w27-3 写完整分析和局限
+- [ ] w27-1 实验 1 对比监督方式
+- [ ] w27-2 实验 2 对比轨迹刷新频率
+- [ ] w27-3 复核逐题差异与训练预算
 
 ## 执行
 
@@ -27,34 +27,34 @@
 bash phase2/week27/run_week27.sh
 ```
 
-运行前只检查本周脚手架：
+检查周目录和脚本
 
 ```bash
-phase1/.venv/bin/python phase2/week27/validate_week27.py --scope code
+.venv/bin/python phase2/week27/validate_week27.py --scope code
 ```
 
-本周完成后执行完整验收：
+复核交付物与测试
 
 ```bash
-phase1/.venv/bin/python phase2/week27/validate_week27.py --scope complete
-phase1/.venv/bin/python -m unittest discover -s phase2/week27/tests -v
+.venv/bin/python phase2/week27/validate_week27.py --scope complete
+.venv/bin/python -m unittest discover -s phase2/week27/tests -v
 ```
 
 ## 交付物
 
-- `results/week27_insights/insights.md`
-- `results/week27_insights/evidence_index.json`
-- `results/week27_insights/limitations.md`
+- `adaptstack/experiments/week27_methods.yaml`
+- `results/week27_methods/predictions.jsonl`
+- `results/week27_methods/statistics.json`
 
 ## 自测题
 
-1. 本周每个任务对应的输入、输出和验收指标是什么？
-2. 本周结果与上一周是否使用同一评估口径？
-3. 失败结果、限制和不可复现因素是否被明确记录？
+1. 筛选造成的样本数变化会怎样影响比较？
+2. 哪些对照能单独反映刷新频率的作用？
+3. 单次训练的题目区间能否反映种子波动？
 
 ## 验收清单
 
-- [ ] 运行脚本非零失败、不会打印伪成功
-- [ ] 完整验证器通过
+- [ ] 运行脚本能区分成功与失败
+- [ ] 交付路径与本周产物一致
 - [ ] 测试通过
-- [ ] 真实交付物存在且可追溯
+- [ ] 记录实际结果、问题、调整与复测依据
