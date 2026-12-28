@@ -113,6 +113,7 @@ class LocalStage:
             )
             report = state["audit"]
             report["answer_tokens"] = sum(len(x["answer"]) for x in state["train"])
+            report["lengths"] = [[len(x["prefix"]), len(x["answer"])] for x in state["train"]]
             if cfg.evaluation.enabled:
                 state["base"] = score(model, tok, state["dev"])
         elif self.name == "training.sft":
@@ -124,6 +125,7 @@ class LocalStage:
             model.load_weights(str(root / "sft.safetensors"), strict=False)
             rows = score(model, tok, state["dev"])
             report.update(compare(state["base"], rows))
+            report["option_projection"] = "float32"
             report["benchmark"] = cfg.evaluation.benchmarks[0]
             with (root / "predictions.jsonl").open("w") as out:
                 for x, y in zip(state["base"], rows, strict=True):

@@ -19,6 +19,8 @@ CODE_PATHS = (
     "week26/tests/test_week26.py",
 )
 COMPLETE_PATHS = (
+    "week26/run.py",
+    "week26/bridge.py",
     "adaptstack/configs/verl_opd.yaml",
     "results/week26_training/run_summary.json",
     "results/week26_training/resume.json",

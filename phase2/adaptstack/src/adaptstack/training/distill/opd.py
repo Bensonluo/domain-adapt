@@ -157,7 +157,11 @@ def run(config_path: Path, extended: bool = False) -> None:
         dest = dest / "cap256"
         write_json_atomic(
             dest / "teacher.json",
-            dict(counts=compare(before, teacher_scores), predictions=teacher_scores),
+            dict(
+                counts=compare(before, teacher_scores),
+                predictions=teacher_scores,
+                option_projection="float32",
+            ),
         )
     write_json_atomic(
         dest / "week24_summary.json",
@@ -167,6 +171,7 @@ def run(config_path: Path, extended: bool = False) -> None:
             start_sha256=prev["adapter_sha256"],
             end_sha256=digest(final),
             counts=counts,
+            option_projection="float32",
             peak_bytes=mx.get_peak_memory(),
             train_seconds=elapsed,
             total_tokens=sum(x["answer_tokens"] for x in steps),

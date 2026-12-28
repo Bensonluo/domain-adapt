@@ -1,0 +1,27 @@
+{
+  "baseline": "medical-6f8b03f4116f",
+  "config": {
+    "baseline": "phase2/adaptstack/configs/medical_sft.yaml",
+    "learning_rate": 5e-05,
+    "max_new_tokens": 256,
+    "output": "runs/adaptstack/week24_opd_256",
+    "seed": 123,
+    "steps": 32,
+    "teacher": "models/adaptstack/Qwen2.5-3B-Instruct"
+  },
+  "counts": {
+    "after": 104,
+    "before": 106,
+    "corrected": 0,
+    "n": 195,
+    "regressed": 2
+  },
+  "end_sha256": "a86b04ff68e854abf97f582667853a8e20232daf027ed0e97d61321a33bbc172",
+  "ended": 8,
+  "objective": "mean conditional KL(student || teacher) per sampled completion",
+  "peak_bytes": 10654861000,
+  "start_sha256": "6a1e0cafafe47994a29bcd655d7615c796b9530039cee2d46009971988a4e5fe",
+  "teacher_frozen": true,
+  "total_tokens": 6901,
+  "train_seconds": 79.70820854202611
+}

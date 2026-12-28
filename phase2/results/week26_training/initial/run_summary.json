@@ -1,0 +1,108 @@
+{
+  "runs": {
+    "forward_kl_topk": [
+      {
+        "loss": 3.1892099380493164,
+        "next_version": 1,
+        "policy_version": 0,
+        "prompt": 121,
+        "reference_error": 4.5295149853075145e-07,
+        "sample_s": 0.4837449159822427,
+        "teacher_rpc_s": 0.4658897499903105,
+        "tokens": 4,
+        "train_id": 20152,
+        "update_s": 1.0029484999831766
+      },
+      {
+        "loss": 0.6882519721984863,
+        "next_version": 2,
+        "policy_version": 1,
+        "prompt": 115,
+        "reference_error": 4.32147900797375e-08,
+        "sample_s": 0.3777193329879083,
+        "teacher_rpc_s": 0.17088291700929403,
+        "tokens": 32,
+        "train_id": 30494,
+        "update_s": 0.09898362500825897
+      },
+      {
+        "loss": 1.1889652013778687,
+        "next_version": 3,
+        "policy_version": 2,
+        "prompt": 100,
+        "reference_error": 4.698142452852494e-08,
+        "sample_s": 0.42837841698201373,
+        "teacher_rpc_s": 0.16529266600264236,
+        "tokens": 32,
+        "train_id": 34336,
+        "update_s": 0.06969558401033282
+      },
+      {
+        "loss": 0.7431662678718567,
+        "next_version": 4,
+        "policy_version": 3,
+        "prompt": 90,
+        "reference_error": 3.1957809731864018e-09,
+        "sample_s": 0.3741405830369331,
+        "teacher_rpc_s": 0.13688349997391924,
+        "tokens": 32,
+        "train_id": 5524,
+        "update_s": 0.05573120899498463
+      }
+    ],
+    "k1": [
+      {
+        "loss": -8.385979652404785,
+        "next_version": 1,
+        "policy_version": 0,
+        "prompt": 121,
+        "reference_error": 1.91274011740461e-07,
+        "sample_s": 0.2543725830037147,
+        "teacher_rpc_s": 0.11694129201350734,
+        "tokens": 4,
+        "train_id": 20152,
+        "update_s": 0.05399637500522658
+      },
+      {
+        "loss": -1.0704697370529175,
+        "next_version": 2,
+        "policy_version": 1,
+        "prompt": 115,
+        "reference_error": 9.188090155376472e-08,
+        "sample_s": 0.37001233402406797,
+        "teacher_rpc_s": 0.13812995800981298,
+        "tokens": 32,
+        "train_id": 30494,
+        "update_s": 0.06816183298360556
+      },
+      {
+        "loss": -2.3102283477783203,
+        "next_version": 3,
+        "policy_version": 2,
+        "prompt": 100,
+        "reference_error": 5.020653981446799e-08,
+        "sample_s": 0.36495204200036824,
+        "teacher_rpc_s": 0.13071529095759615,
+        "tokens": 32,
+        "train_id": 34336,
+        "update_s": 0.06668337498558685
+      },
+      {
+        "loss": -0.8196004033088684,
+        "next_version": 4,
+        "policy_version": 3,
+        "prompt": 90,
+        "reference_error": 5.190160634604979e-08,
+        "sample_s": 0.36076079204212874,
+        "teacher_rpc_s": 0.11052399995969608,
+        "tokens": 32,
+        "train_id": 5524,
+        "update_s": 0.056012916029430926
+      }
+    ]
+  },
+  "runtime": "synchronous MLX, not verl Trainer",
+  "student": "MLX local LoRA",
+  "teacher": "vLLM Metal",
+  "timing": "RPC includes transport and teacher forward"
+}

@@ -1,0 +1,3 @@
+divergences: [reverse, forward, js]
+teachers: [3B, 0.5B]
+replay: [142, 255]

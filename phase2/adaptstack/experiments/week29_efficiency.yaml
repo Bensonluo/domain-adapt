@@ -1,0 +1,9 @@
+rollouts: [0, 1, 4, 15]
+top_k: [20, 50]
+seed: 123
+prefix: 64
+batch: [1, 2]
+length: [16, 48]
+repeats: 3
+bits: 4
+group_size: 64

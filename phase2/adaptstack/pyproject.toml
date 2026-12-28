@@ -23,7 +23,8 @@ dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
 mlx = ["mlx==0.31.2", "mlx-lm==0.31.3", "transformers==5.7.0"]
-dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML>=6.0"]
+report = ["numpy>=1.24", "matplotlib>=3.7", "nbconvert>=7", "ipykernel>=6"]
+dev = ["numpy>=1.24", "pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML>=6.0"]
 demo = ["gradio==6.24.0"]
 
 [project.scripts]

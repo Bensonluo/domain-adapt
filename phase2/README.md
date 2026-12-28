@@ -17,6 +17,7 @@ phase2/
 ├── adaptstack/          # Phase 2 持续迭代的开源项目
 ├── data/                # Phase 2 输入与处理中间数据
 ├── notes/               # 调研、决策和复盘笔记
+├── paper/               # 技术报告、引用与数据图表
 ├── results/             # 按周保存真实实验结果
 ├── utils/               # 分周共享验证工具
 ├── week22/ ... week34/  # 与 phase0/phase1 一致的周目录
@@ -25,41 +26,45 @@ phase2/
 
 ## 分周计划
 
-按当前周清单，Week 22–24 已完成 12 项，阶段共 45 项。后续排期随复测和设备条件调整。
+Week 22–34 的 45 项本地任务已完成。七组实验在 M3 Max 上运行，训练使用 MLX，服务联调使用 vLLM Metal 和 verl 损失函数。分布式 Trainer、公开部署和预印本投稿未执行。
+
+[成果索引](results/week34_retrospective/deliverables.md) · [交互回放](adaptstack/demo/index.html) · [技术报告](paper/main.pdf) · [复盘](results/week34_retrospective/phase2_summary.md)
 
 | 周 | 主题 | 当前状态 |
 |---|---|---|
 | Week 22 | AdaptStack 架构、接口、README 和项目骨架 | 已完成 |
 | [Week 23](week23/README.md) | 后训练数据与评估基础设施 | 本地基线已完成 |
 | [Week 24](week24/README.md) | OPD 算法与最小实现 | 本地 OPD 已跑通 |
-| [Week 25](week25/README.md) | 在线教师服务与数值对齐 | 计划中 |
-| [Week 26](week26/README.md) | 后训练工程与策略同步 | 计划中 |
-| [Week 27](week27/README.md) | 蒸馏方法对照实验 | 计划中 |
-| [Week 28](week28/README.md) | OPD 机制与训练稳定性 | 计划中 |
-| [Week 29](week29/README.md) | 训练效率与系统优化 | 计划中 |
-| [Week 30](week30/README.md) | OPD 与可验证奖励 | 计划中 |
-| [Week 31](week31/README.md) | 领域适配与跨域验证 | 计划中 |
-| [Week 32](week32/README.md) | 可视化 Demo 与实验分析 | 计划中 |
-| [Week 33](week33/README.md) | 开源项目与技术报告 | 计划中 |
-| [Week 34](week34/README.md) | Phase 2 复盘与成果沉淀 | 计划中 |
+| [Week 25](week25/README.md) | 在线教师服务与数值对齐 | 174 个位置的采样词与 Top-20 已复测 |
+| [Week 26](week26/README.md) | 后训练工程与策略同步 | verl 损失联调与本机恢复已完成 |
+| [Week 27](week27/README.md) | 蒸馏方法对照实验 | 筛选、刷新、精度与选项轮换已复测 |
+| [Week 28](week28/README.md) | OPD 机制与训练稳定性 | 18 组多 token 对照已完成 |
+| [Week 29](week29/README.md) | 训练效率与系统优化 | 压缩、量化与定长计时已完成 |
+| [Week 30](week30/README.md) | 选项反向 KL 与可验证奖励 | 奖励分歧与两种预算已比较 |
+| [Week 31](week31/README.md) | 领域适配与跨域验证 | 2131 道迁移题与法律独立训练已完成 |
+| [Week 32](week32/README.md) | 可视化 Demo 与实验分析 | 本地回放、Chrome 和容器已验证 |
+| [Week 33](week33/README.md) | 开源项目与技术报告 | 7 页技术报告与发布材料已完成 |
+| [Week 34](week34/README.md) | Phase 2 复盘与成果沉淀 | 复盘与 30 分钟分享已完成 |
 
-周次表示执行顺序。Week 25–26 的服务验证与同步训练可按设备排期，Week 27 的本地对照可先使用 Week 24 的实现。Week 28–31 按异常和复测需求调整时长，沿用同一组题目、检查点与运行记录。
+Week 25–26 复用同一教师服务，Week 27 同时生成 Week 28 和 Week 30 的对照，Week 31 使用 Week 24 的固定模型做迁移验证。
+
+[原始实验记录](results/original_bf16/)保留 BF16 评分。当前表格统一用 FP32 计算末层选项得分，训练权重与采样记录保持不变。[评分与轮换复测](week27/README.md)说明两次结果的差异。[三个 Notebook](adaptstack/notebooks/)可离线复算基线、轨迹和配对结果。
 
 ## 七组对照实验
 
 | 组别 | 周次 | 研究问题 | 主要对照 |
 |---|---|---|---|
-| 1 | W27 | 教师逐 token 反馈有多少增量？ | 同一 SFT 起点，继续 SFT、离线 KD、筛选式 SFT、OPD、GRPO |
+| 1 | W27 | 首个选项位置的监督方式怎样影响答案？ | 同一 SFT 起点，继续 SFT、离线 KD、筛选式 SFT、选项反向 KL、GRPO |
 | 2 | W27 | 刷新学生轨迹的价值有多大？ | 固定、定期刷新、每步刷新 |
 | 3 | W28 | 损失方向如何影响更新？ | 正向 KL、反向 KL、JSD |
 | 4 | W28 | 教师能力差距怎样影响迁移？ | 固定学生，改变教师，按答题能力与分歧分层 |
 | 5 | W29 | 压缩教师信号节约多少资源？ | 全词表、Top-20、Top-50、采样 token 的 logprob |
-| 6 | W30 | 稠密监督与结果奖励如何互补？ | OPD、GRPO、二者组合 |
+| 6 | W30 | 五选项分布与组内奖励如何互补？ | 选项反向 KL、GRPO、二者组合 |
 | 7 | W31 | 哪些能力可以迁移？ | 医疗新题、法律零样本与重训、通用能力保持 |
 
-实验 1 比较完整训练方案。实验 2 单独改变轨迹来源，实验 3 先固定前缀再比较损失。实验 5 将截断分布与采样估计分开报告。实验 6 复用实验 1 中预算一致的运行。
+实验 1 在单字母任务中比较监督信号。实验 2 单独改变轨迹来源，实验 3 先固定前缀再比较损失。实验 5 将截断分布与采样估计分开报告。实验 6 复用实验 1 中预算一致的运行。
 
-每组记录输入版本、变化项、种子、有效 token、耗时与峰值内存。按题目 ID 配对报告改善和退化，分别描述抽题误差与训练波动。异常记录沿用每周复盘格式，说明现象、可能原因、调整和复测结果。
+配置和结果记录输入版本、变化项、种子与有效 token。多 token 训练与定长吞吐实验另列峰值内存，选项对照分别固定决策次数和在线训练时间。按题目 ID 配对报告改善和退化，分别描述抽题误差与训练波动。异常记录沿用每周复盘格式，说明现象、可能原因、调整和复测结果。
 
 [Phase 3](../phase3/README.md) 以多轮工具任务复测领域适配后的行为。
 
@@ -81,4 +86,17 @@ bash phase2/week24/run_week24.sh
 bash phase2/week24/run_week24.sh --extended
 ```
 
-Week 25–34 为计划，现有占位脚本返回退出码 3。训练输入和本地环境见 [Week 23](week23/README.md)。
+训练输入和本地环境见 [Week 23](week23/README.md)。模型任务依次运行。Week 25–26 的服务从 [独立终端](week25/README.md) 启动，完成后关闭再做后续对照。
+
+```bash
+# 本地结果复核，无需加载模型
+bash phase2/week34/run_week34.sh
+PYTHONPATH=phase2/adaptstack/src .venv/bin/python -m pytest -q phase2
+
+# 在已安装 verl 与 MLX 的 Mac 上追加数值测试
+ADAPTSTACK_METAL=1 ADAPTSTACK_VERL=1 PYTHONPATH=runs/adaptstack/verl-lib:phase2/adaptstack/src .venv/bin/python -m pytest -q phase2
+
+# 重新生成回放和技术报告
+bash phase2/week32/run_week32.sh
+bash phase2/week33/run_week33.sh
+```

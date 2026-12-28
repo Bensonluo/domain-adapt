@@ -1,0 +1,9 @@
+seeds: [123, 456, 789]
+steps: 32
+group: 4
+lr: 0.00005
+answers: [sft, offline_kd, rs_sft, opd, grpo]
+trajectory:
+  steps: 16
+  cap: 64
+  modes: {fixed: 16, periodic: 4, online: 1}

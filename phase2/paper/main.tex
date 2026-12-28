@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123744}
+\definecolor{sea}{HTML}{00745D}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{sea}{\textbf{AdaptStack}}\quad FIELD EXPERIMENTS}
+\fancyhead[R]{\small ON-POLICY DISTILLATION}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\topic}[1]{\par\bigskip{\color{ink}\Large\bfseries #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{sea}\bfseries #1}\par}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textcolor{ink}{\textbf{Records.} #1}\par}}
+\newcommand{\pp}{\text{ pp}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\begin{document}
+{\color{sea}\small TECHNICAL REPORT \quad / \quad LOCAL REPRODUCTION}\par
+{\fontsize{25}{29}\selectfont\color{ink}\bfseries\raggedright When does refreshing student\\trajectories change an answer?\par}
+{\large Seven controlled comparisons with a 1.5B language model}\par
+
+\head{Abstract}
+A 3B teacher solved 121 of 195 development questions. A 1.5B student trained on domain explanations solved 109. Would fresh feedback close the gap? With 16 updates per run, sampling a new trajectory at every step yielded 107, 106 and 108 correct across three matched seeds. Reusing initial trajectories yielded 107, 107 and 108. The largest difference within a seed was one question.
+
+That scale made the scoring procedure consequential. Extra SFT and reverse KL on answer letters initially tied at 110. Recomputing only the final option scores in FP32 separated them at 111 and 109. Across five cyclic orders of 193 questions, each method scored above the starting student in some orders and below it in others. These checks help separate changes in answer ranking from evidence of a more general improvement.
+
+\topic{1\quad The decision behind the experiment}
+A student can learn from its own samples in different ways. Selecting one completed answer gives a hard target. Scoring every visited prefix yields a distributional target and permits an update even when no complete answer earns a reward \cite{gkd,verl}. That distinction matters when a problem admits only a handful of answer letters: before the first output, all policies see the same prompt. The value of refreshing a trajectory can only emerge after the student starts generating.
+
+The design uses two tasks. The first constrains decisions to the five valid options and exposes label selection and reward variation. The second prompts for a short explanation, samples at temperature one and scores the full vocabulary on each generated prefix. Both tasks use a separate answer-only evaluation prompt. This endpoint measures changes in option ranking. It leaves explanation quality unmeasured.
+
+\head{Three decisions that changed the interpretation}
+\begin{itemize}
+\item \textbf{Check the target.} A first selection experiment sampled four candidates per question. The targets stayed identical to the labels across all 32 updates. Restricting the teacher to actual candidates changed the experiment.
+\item \textbf{Check the margin.} On item 126 the rounded scores for A and D were both 22.5. The first letter won the tie. Rescoring the same hidden state put the correct D ahead by 0.0747. A presumed training gain disappeared.
+\item \textbf{Check the bottleneck.} Quantization doubled teacher decoding throughput in one setting. The student spent about 81\% of the measured training loop generating tokens, which limits the opportunity for teacher acceleration.
+\end{itemize}
+\source{One M3 Max laptop with 64 GiB of unified memory. Weeks 23--24 supply the checkpoints, Weeks 25--26 test the feedback path and Weeks 27--31 contain the seven comparisons.}
+
+\newpage
+\topic{2\quad Data, estimands and training loop}
+\head{Data and initialization}
+The Qwen2.5-Instruct family \cite{qwen} supplies a 1.5B student and two frozen teachers (3B and 0.5B). Tokenizer models, added tokens, normalization, pre-tokenization, prompt templates, special tokens and vocabulary dimensions are compared before the distillation trials. The shared output dimension is 151,936.
+
+Training draws 128 examples with explanations from CMExam \cite{cmexam}. Normalized stems matching any raw CMB validation prompt are excluded, followed by invalid entries, repeated stems and overlength draws. The SFT sequence limit is 256 tokens. The answer mask covers 10,851 tokens across explanations, labels and end markers. One epoch updates rank-8 LoRA adapters on query and value projections in the final four layers, with Adam at $10^{-4}$. The draw seed is 123.
+
+CMB \cite{cmb} contributes 195 five-choice items from 280 development rows after removing other formats, invalid options and duplicates. Exact stem checks leave semantic overlap and pretraining exposure unresolved. An answer-only prompt excludes the key. The original student solved 107 and the SFT student solved 109, with two gains and no losses.
+
+\head{A scoring change at fixed weights}
+The original BF16 output projection rounded some nearby scores to the same value. Taking the first maximum favored earlier letters. Across 66 evaluation groups (18,112 decisions, including repeated items), 252 maxima were tied. Casting both operands to FP32 \emph{before} the final dot product changed 132 decisions, all previously tied. FP64 dot products on the same hidden states and head rows agreed with every FP32 choice. Training and generation retained their original precision. Subsequent tables use FP32 option scores unless labeled otherwise.
+
+\head{What receives a gradient}
+Let $q_\theta$ denote the student and $p$ the teacher. For a fixed sampled prefix $h_t=(x,y_{<t})$, the reverse objective at that position is
+\[
+ D_t=\sum_v q_\theta(v\mid h_t)\,[\log q_\theta(v\mid h_t)-\log p(v\mid h_t)].
+\]
+Experiments 2--4 use the first 16 explanation prompts from the SFT draw, a 64-token cap and fresh Adam state at $5\cdot10^{-5}$ per run. The update averages over response positions, including sampled EOS. Gradients treat sampled prefixes as fixed. Generating blocks of 16, 4 or 1 before updating gives maximum policy lags of 15, 3 or 0 updates. Each prompt uses the seed plus its index. Seeds are 123, 456 and 789 in that order.
+
+\head{Paired uncertainty}
+Reported 95\% percentile intervals resample item-level correctness differences 2,000 times with seed 491. They describe sampling variation conditional on fitted weights. The same items recur across seeds and orders. Intervals are exploratory, without adjustment for multiple comparisons.
+\source{Week 23 split and mask lengths. Week 27 projection and tie tables. Week 28 rollout histories.}
+
+\newpage
+\topic{3\quad Supervision and refresh frequency}
+\head{Experiment 1. What does a selected answer teach?}
+Each arm uses the first 32 SFT items, one letter decision per prompt and Adam at $5\cdot10^{-5}$. Extra SFT uses the label. Cached KD minimizes forward KL over A--E. The reverse control recomputes teacher scores on the same support, changing both caching and divergence direction. Selection ranks four student draws with replacement. GRPO \cite{grpo} centers binary rewards and scales by within-group standard deviation. One update per group starts at policy ratio one.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Correct / 195 & Gains & Losses\\
+\midrule
+Extra SFT & 111 & 9 & 7\\
+Cached forward KD & 103 & 1 & 7\\
+Reverse KL on letters & 109 & 1 & 1\\
+Teacher-selected SFT & 106, 103, 105 & 3, 0, 5 & 6, 6, 9\\
+Group-relative reward & 109, 105, 109 & 6, 0, 4 & 6, 4, 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Single values denote deterministic controls. Relative to SFT, extra labels gained $1.03\pp$ (95\% interval $[-2.58,5.13]$). Letter KL gained $0.00\pp$ ($[-1.54,1.54]$). The original BF16 comparison gave both $+2.05\pp$, with gains/losses of 10/6 and 4/0.
+
+\head{Why the first selector duplicated SFT}
+The code set the target to the label before drawing candidates. The miss flag fired 10, 11 and 9 times, but never changed the target. All 96 saved adapters matched the corresponding extra-SFT step. Ranking only sampled options by teacher probability selected 21 correct labels per run. Both the ranking rule and access to the label changed.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{figures/contrast.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Left, corrections and regressions from SFT. Right, refresh schedules at fixed update count. Markers are offset horizontally to reveal ties. The dashed line marks SFT.}
+
+\head{Experiment 2. What changed at equal scores?}
+Each schedule used 16 updates. Fixed sampling scored 107, 107 and 108. Both refresh schedules scored 107, 106 and 108. At seed 123, refreshing every step gained item 142, lost 126 and changed one wrong answer on 39 relative to fixed sampling. At seed 456 it lost 180. At seed 789 the choices matched. Total sampled lengths ranged from 689 to 964 tokens. Paired intervals for every-step minus fixed accuracy were $[-1.54,1.54]$, $[-1.54,0]$ and $[0,0]$ pp. The last interval reflects identical choices on this sample.
+\source{Week 27 methods, candidate retest and refresh records. Week 28 paired predictions.}
+
+\newpage
+\topic{4\quad Loss direction and teacher choice}
+\head{Experiment 3. Probe the same prefix before rolling out again}
+The forward objective exchanges $p$ and $q$ in the reverse objective. Jensen--Shannon divergence averages the two divergences to the midpoint $(p+q)/2$. Four fixed traces from the earlier run with a 96-token cap isolate local differences. Every probe uses the initial SFT model even when the historical prefix came from a later policy. The table reports adapter gradient norms and the one-indexed position of the largest divergence.
+
+\begin{center}\small
+\begin{tabular}{rrrrrl}
+\toprule
+Step & Length & Reverse & Forward & JS & Peak positions (R/F/JS)\\
+\midrule
+0 & 4 & 42.46 & 14.89 & 0.83 & 4 / 4 / 1\\
+1 & 96 & 1.55 & 0.85 & 0.10 & 62 / 62 / 62\\
+4 & 21 & 5.32 & 6.01 & 0.28 & 18 / 17 / 17\\
+15 & 53 & 3.50 & 1.58 & 0.16 & 23 / 51 / 50\\
+\bottomrule
+\end{tabular}
+\end{center}
+The shortest response ends with an EOS position contributing 11.35 nats of reverse divergence. At step 4 the forward gradient norm exceeds the reverse norm. JS consistently produces smaller raw gradients, yet Adam rescales each parameter based on its history. Raw norms alone do not predict answer changes.
+
+With fresh sampling, reverse KL solved 107, 106 and 108 items, forward KL solved 105, 107 and 108, and JS solved 104, 107 and 108. Only 8, 10 and 7 of 48 trajectories per objective reached EOS respectively. Increasing the cap changes both observed prefixes and compute.
+
+\head{Experiment 4. Does the student inherit a teacher's error?}
+The 3B teacher disagreed with SFT on 70 items. It solved 31 that SFT missed and missed 19 that SFT solved. The 0.5B teacher solved 63 and disagreed on 125, with 18 gains and 64 losses. Its online reverse KL students solved 107, 107 and 106. Changing teachers varies size, weights and output distributions together.
+
+\textbf{Item 142.} SFT chose the correct E. The 3B teacher chose C and its students chose E, C, E. The 0.5B teacher chose B and its students chose E, C, C. A student can converge on C even when its teacher prefers B. This observation alone cannot identify which training update caused the change.
+
+\textbf{Item 126.} Both teachers missed D. FP32 scoring showed that SFT already chose D. Five of six students retained it. The original score counted a rounding tie as an error. On item 255, the 0.5B teacher's own choice changed from A to B on rescoring. The development labels were used only for evaluation.
+\head{Length as a second control}
+The earlier 32-update runs both solved 105 questions after rescoring. Extending the cap from 96 to 256 tokens increased natural endings from 3 to 8 out of 32 and generated tokens from 2,862 to 6,901. Item 160 became correct, 255 became incorrect and 39 switched between wrong answers. Changing the cap also changes the sampled path and compute budget.
+\source{Week 28 fixed-prefix probes, 18 training histories and per-item predictions. Week 27 tie audit.}
+
+\newpage
+\topic{5\quad Feedback bandwidth and group rewards}
+\head{Experiment 5. What fits in a teacher response?}
+For the same 174 positions used in the gradient probes, let $S_k$ be the teacher's most likely $k$ tokens. The raw truncated contribution
+$\sum_{v\in S_k}p_v(\log p_v-\log q_v)$
+retains the original probabilities. Its omitted tail is signed. This measurement precedes any loss clamp. A separate estimator draws one fresh token from the SFT student at each saved prefix and compares the resulting log-ratio with full reverse KL.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Signal & Bytes/position & Teacher mass & Mean (nat) & MAE (nat)\\
+\midrule
+Full forward & 607,744 & 1.000 & 1.107 & ---\\
+Top 20 & 160 & 0.892 & 1.006 & 0.103\\
+Top 50 & 400 & 0.934 & 1.057 & 0.053\\
+Full reverse & 607,744 & 1.000 & 1.166 & ---\\
+One sample & 4 & --- & 1.110 & 0.894\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bytes count FP32 values and int32 indices for sparse support. The sampled token is known. Transport overhead is excluded. Top 50 nearly halves the forward error at 2.5 times the Top 20 payload. The single draw has a similar overall mean to full reverse KL despite large local errors.
+
+\head{Throughput and quality}
+For two 64-token prefixes and 48 greedy tokens per stream, the 3B teacher produced 54.93 tokens/s in BF16 and 110.92 after 4-bit quantization of internal linear layers (group size 64). Throughput uses the median duration of three runs after warm-up, including prefill. Active MLX memory peaked at 6.36 and 2.55 GB across each set of three. Quantization reduced the teacher score from 121 to 109 (10 gains, 22 losses). Student generation took 29.08 of 35.97 measured seconds in the Week 24 loop. Even halving the 4.00 seconds of teacher scoring would save only about 5.6\% overall.
+
+\head{Experiment 6. When does a group reward help?}
+An equal mixture of GRPO and reverse KL on letters scored 108, 110 and 109. In 28, 29 and 28 of 32 groups all rewards were identical, eliminating the current reward gradient. On training item 14488 at seed 123 all four draws were correct despite a mistaken teacher. Only KL supplied a fresh gradient.
+
+At seed 123, GRPO and letter KL both scored 109. GRPO gained six and lost six relative to SFT. Letter KL gained one and lost one. The mixture kept the correct A on item 30 where GRPO switched to E, but missed item 25 where GRPO found the correct E.
+
+GRPO and the mixture each sampled 128 actions for 32 decisions. At the shortest measured online budget (1.446 s), the mixture completed 9, 8 and 9 updates, scoring 106, 107 and 106. GRPO completed 17, 17 and 16, scoring 107, 109 and 103. Timing excludes precomputation, saving and evaluation and depends on machine load.
+\source{Week 29 profile and Week 30 reward histories, joined to Week 27 predictions.}
+
+\newpage
+\topic{6\quad Frozen transfer and local integration}
+\head{Experiment 7. Which changes survive a task switch?}
+The transfer comparison fixes the original model, the Week 23 SFT adapter and the Week 24 online adapter trained for 32 updates with a 96-token cap. No model is selected from the later sweep. The USMLE four-option MedQA test split \cite{medqa} uses the same Chinese answer instruction with English questions. The CMMLU \cite{cmmlu} slices cover three law subjects and two additional subjects (world history and computer science). Normalized stem checks and valid option filtering retain 497 of 504 law items and 361 of 365 additional items.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Slice & $n$ & Base & SFT & OPD & Gains/losses & 95\% interval (pp)\\
+\midrule
+MedQA & 1,273 & 590 & 592 & 589 & 7 / 10 & $[-0.86,0.39]$\\
+Law & 497 & 254 & 254 & 255 & 1 / 0 & $[0,0.60]$\\
+Other & 361 & 239 & 238 & 237 & 1 / 2 & $[-1.39,0.55]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Gains, losses and intervals compare medical OPD with medical SFT. One law prediction differed, on professional law item 78. On MedQA, SFT gained nine and lost seven relative to base. On item 1049 both base and SFT chose D, then OPD chose the correct C. On 1043, OPD reverted to the incorrect B. The same 3B teacher supplied diagnostic votes on 63 disagreements. Answer keys determined correctness. No human ratings were collected.
+
+\head{Reusing the recipe}
+A separate legal run initialized LoRA on the base student (seed 123), fitted 14 filtered development questions and distilled on the same prompts (sampling seed 321). Legal SFT solved 256 test items. After 14 online updates the student solved 250, with one gain and seven losses. Each response contained two tokens including EOS. The short horizon exposes little of the state distribution encountered during explanation training.
+
+\head{Serving and recovery}
+A local vLLM Metal teacher \cite{metal} returned the sampled token's log probability at all 174 positions. Mean absolute log-probability differences from direct MLX were 0.0419 nats for individual requests and 0.0397 in batch. A separate Top 20 replay with one request per trace matched the entire direct support at 99 of 174 positions, averaging 19.53 common tokens. Against full direct forward KL, the service and local partial sums had mean absolute errors of 0.118 and 0.103 nats. This comparison includes both support selection and probability differences.
+
+Two four-update runs connected CPU verl 0.10.0 losses \cite{verl} to MLX gradients. One of 100 truncated forward terms was negative and clamped to zero. The sampled reverse estimate used a detached reward. Restoring weights, Adam state, seed and version after update two reproduced the next tokens, loss and parameters in both runs. The loop was local and synchronous. Distributed scheduling and sharding remain untested.
+\source{Weeks 25--26 parity and recovery records, Week 31 paired transfer statistics.}
+
+\newpage
+\topic{7\quad Interpretation and reproduction}
+\head{How much of the gain survives a change in option order?}
+Of the 24 choices changed by extra SFT, 19 moved to C. The training key contained 11 Cs in 32 examples. To test order sensitivity, two items with an inclusive final option were set aside. The remaining 193 were evaluated in five cyclic orders with the key remapped on each shift. Every answer text occupied every letter once.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Correct / 193 & Original & Shift 1 & Shift 2 & Shift 3 & Shift 4 & Mean\\
+\midrule
+SFT & 107 & 106 & 106 & 103 & 111 & 106.6\\
+Extra SFT & 109 & 105 & 111 & 106 & 108 & 107.8\\
+Letter reverse KL & 107 & 105 & 110 & 105 & 107 & 106.8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Relative to SFT, extra labels ranged from $-3$ to $+5$ correct and letter KL from $-4$ to $+4$. These are repeated measurements on the same items. They show sensitivity to order and leave the cause of the preference for C unresolved.
+
+\head{What to test next}
+On these short, frequently truncated runs, refreshing trajectories changed few answers. Letter rankings leave reasoning quality unmeasured. A follow-up could pair a current and a stale search result for the same request, then measure re-querying, source version, final accuracy and tool cost. This would expose a recovery decision after the student's first action.
+
+\head{Reproduction}
+From \texttt{phase2/}, open the SFT, OPD and analysis notebooks in \texttt{adaptstack/notebooks/}. Week 27 contains the rotation experiment and precision audit. Original scores remain in \texttt{results/original\_bf16/}. Week 33 rebuilds this report. Training uses local inputs.
+\begingroup\small
+\setlength{\parskip}{1pt}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}

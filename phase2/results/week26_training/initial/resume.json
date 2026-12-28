@@ -1,0 +1,16 @@
+{
+  "forward_kl_topk": {
+    "max_weight_error": 0.0,
+    "original": 1.1889652013778687,
+    "reply_match": true,
+    "restarted": 1.1889652013778687,
+    "version": 2
+  },
+  "k1": {
+    "max_weight_error": 0.0,
+    "original": -2.3102283477783203,
+    "reply_match": true,
+    "restarted": -2.3102283477783203,
+    "version": 2
+  }
+}

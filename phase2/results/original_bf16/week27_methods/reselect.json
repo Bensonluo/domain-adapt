@@ -1,0 +1,2432 @@
+{
+  "arms": {
+    "rs_teacher-123": {
+      "elapsed_s": 3.07410737400005,
+      "equal_prompts": {
+        "after": 106,
+        "before": 106,
+        "changed": [
+          15,
+          25,
+          30,
+          39,
+          96,
+          128,
+          205,
+          210,
+          211,
+          228,
+          274
+        ],
+        "corrected": 3,
+        "delta_pp": 0.0,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -2.564102564102564,
+          2.564102564102564
+        ],
+        "regressed": 3,
+        "seconds": 3.07410737400005,
+        "updates": 32
+      },
+      "history": [
+        {
+          "candidates": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 20152,
+          "loss": 0.5404186248779297,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10324087499998313,
+          "selected": 0,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 30494,
+          "loss": 0.012060165405273438,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09249070800001391,
+          "selected": 3,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 34336,
+          "loss": 0.33843994140625,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08126199999998107,
+          "selected": 4,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 5524,
+          "loss": 0.0063991546630859375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08208200000001398,
+          "selected": 3,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 19519,
+          "loss": 0.00847625732421875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08132237500001338,
+          "selected": 2,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 3134,
+          "loss": 0.0058536529541015625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08315516699997261,
+          "selected": 0,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            0,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 34891,
+          "loss": 0.030881881713867188,
+          "rewards": [
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09654387500000894,
+          "selected": 4,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 24195,
+          "loss": 0.013439178466796875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08743366700002753,
+          "selected": 3,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 10037,
+          "loss": 0.3328094482421875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0911328330000174,
+          "selected": 1,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 34643,
+          "loss": 0.18749427795410156,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.09928541699997595,
+          "selected": 4,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 31599,
+          "loss": 0.003688812255859375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08742741599996862,
+          "selected": 1,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 10335,
+          "loss": 0.009050369262695312,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08909529199996769,
+          "selected": 0,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 41340,
+          "loss": 0.03294181823730469,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.11103458300004831,
+          "selected": 0,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            4,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 11035,
+          "loss": 0.16766357421875,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09241800000000922,
+          "selected": 4,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 8802,
+          "loss": 0.6722259521484375,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08100579199998492,
+          "selected": 1,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 45222,
+          "loss": 0.003330230712890625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09871050000003834,
+          "selected": 2,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 47929,
+          "loss": 0.3416576385498047,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0828061670000011,
+          "selected": 1,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 14488,
+          "loss": 0.026880264282226562,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10028195800003914,
+          "selected": 3,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 4597,
+          "loss": 0.631317138671875,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.10417400000000043,
+          "selected": 2,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 39840,
+          "loss": 0.0015411376953125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09024566700003334,
+          "selected": 0,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 14577,
+          "loss": 0.009128570556640625,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.09092770800003791,
+          "selected": 0,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9018,
+          "loss": 0.0025691986083984375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14092595800002528,
+          "selected": 3,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 39427,
+          "loss": 0.0042896270751953125,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.1316489999999817,
+          "selected": 0,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9658,
+          "loss": 0.2536163330078125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08592762499995388,
+          "selected": 2,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 11613,
+          "loss": 0.008258819580078125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08464416699996491,
+          "selected": 3,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 31276,
+          "loss": 0.0012760162353515625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10009791599998152,
+          "selected": 1,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 4261,
+          "loss": 0.0638580322265625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10863350000005312,
+          "selected": 2,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 40687,
+          "loss": 0.0001735687255859375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10502229100001159,
+          "selected": 0,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9527,
+          "loss": 2.1920719146728516,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0993858339999747,
+          "selected": 0,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 30343,
+          "loss": 0.23053932189941406,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.10942879099997072,
+          "selected": 4,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 12659,
+          "loss": 0.003032684326171875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09589554199999384,
+          "selected": 4,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 20289,
+          "loss": 0.0013675689697265625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08642075000000204,
+          "selected": 2,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "rs_teacher",
+      "offline_s": 2.8580914579998193,
+      "sampled_tokens": 128,
+      "seed": 123,
+      "steps": 32,
+      "teacher_calls": 32,
+      "time_limit": {
+        "after": 106,
+        "before": 106,
+        "changed": [
+          15,
+          25,
+          32,
+          128,
+          207,
+          228,
+          255,
+          274
+        ],
+        "corrected": 3,
+        "delta_pp": 0.0,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -2.564102564102564,
+          2.564102564102564
+        ],
+        "regressed": 3,
+        "seconds": 1.3589299999999866,
+        "updates": 15
+      }
+    },
+    "rs_teacher-456": {
+      "elapsed_s": 2.9754222479999726,
+      "equal_prompts": {
+        "after": 103,
+        "before": 106,
+        "changed": [
+          15,
+          96,
+          128,
+          228,
+          273,
+          274
+        ],
+        "corrected": 0,
+        "delta_pp": -1.5384615384615385,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -3.5897435897435894,
+          0.0
+        ],
+        "regressed": 3,
+        "seconds": 2.9754222479999726,
+        "updates": 32
+      },
+      "history": [
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 20152,
+          "loss": 0.5404186248779297,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "seconds": 0.09092991600005007,
+          "selected": 0,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 30494,
+          "loss": 0.012060165405273438,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09018841700003577,
+          "selected": 3,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 34336,
+          "loss": 0.33843994140625,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07910570799998595,
+          "selected": 4,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 5524,
+          "loss": 0.0063991546630859375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0797990830000117,
+          "selected": 3,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 19519,
+          "loss": 0.00847625732421875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07985562499999332,
+          "selected": 2,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 3134,
+          "loss": 0.0058536529541015625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08232320799999115,
+          "selected": 0,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 34891,
+          "loss": 0.030881881713867188,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0947485840000013,
+          "selected": 4,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 24195,
+          "loss": 0.013439178466796875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08660829100000456,
+          "selected": 3,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 10037,
+          "loss": 0.3328094482421875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08585691700000098,
+          "selected": 1,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            0,
+            4,
+            4
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 34643,
+          "loss": 1.9374942779541016,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.09879366699999537,
+          "selected": 0,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 31599,
+          "loss": 0.0038318634033203125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08966499999996813,
+          "selected": 1,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 10335,
+          "loss": 0.0070343017578125,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08799429200001896,
+          "selected": 0,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 41340,
+          "loss": 0.025386810302734375,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08833387499998935,
+          "selected": 0,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            0,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 11035,
+          "loss": 0.4852008819580078,
+          "rewards": [
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09782258299998148,
+          "selected": 4,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            2,
+            1,
+            0,
+            2
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 8802,
+          "loss": 0.7458667755126953,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08514933399999336,
+          "selected": 1,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 45222,
+          "loss": 0.008663177490234375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08308891699999776,
+          "selected": 2,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 47929,
+          "loss": 0.6258544921875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08353508299995838,
+          "selected": 1,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 14488,
+          "loss": 0.01923370361328125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0979274159999477,
+          "selected": 3,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 4597,
+          "loss": 0.61871337890625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09769887499999186,
+          "selected": 2,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 39840,
+          "loss": 0.002044677734375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08419308300000239,
+          "selected": 0,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 14577,
+          "loss": 0.009077072143554688,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0839639170000055,
+          "selected": 0,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9018,
+          "loss": 0.00385284423828125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.13473020800000768,
+          "selected": 3,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 39427,
+          "loss": 0.005275726318359375,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.13002070900000717,
+          "selected": 0,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9658,
+          "loss": 0.5245952606201172,
+          "rewards": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08788983300001973,
+          "selected": 2,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 11613,
+          "loss": 0.014019012451171875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08457045800003016,
+          "selected": 3,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 31276,
+          "loss": 0.0012664794921875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09326737499998217,
+          "selected": 1,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 4261,
+          "loss": 0.07621002197265625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10124220799997374,
+          "selected": 2,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 40687,
+          "loss": 0.00028228759765625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.096191417,
+          "selected": 0,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9527,
+          "loss": 0.7809944152832031,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "seconds": 0.0977114160000383,
+          "selected": 0,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            2,
+            2
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 30343,
+          "loss": 0.4132251739501953,
+          "rewards": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.11417004099996575,
+          "selected": 4,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.25
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 12659,
+          "loss": 0.014558792114257812,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09720650000002706,
+          "selected": 4,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 20289,
+          "loss": 0.00144195556640625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09084029199999577,
+          "selected": 2,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "rs_teacher",
+      "offline_s": 2.8580914579998193,
+      "sampled_tokens": 128,
+      "seed": 456,
+      "steps": 32,
+      "teacher_calls": 32,
+      "time_limit": {
+        "after": 102,
+        "before": 106,
+        "changed": [
+          9,
+          15,
+          20,
+          21,
+          23,
+          25,
+          56,
+          94,
+          128,
+          132,
+          153,
+          207,
+          226,
+          228,
+          255,
+          274
+        ],
+        "corrected": 2,
+        "delta_pp": -2.051282051282051,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -5.128205128205128,
+          0.5128205128205128
+        ],
+        "regressed": 6,
+        "seconds": 1.4002634170000192,
+        "updates": 16
+      }
+    },
+    "rs_teacher-789": {
+      "elapsed_s": 3.1244752900000208,
+      "equal_prompts": {
+        "after": 104,
+        "before": 106,
+        "changed": [
+          15,
+          20,
+          21,
+          23,
+          32,
+          34,
+          56,
+          94,
+          98,
+          128,
+          132,
+          153,
+          160,
+          174,
+          180,
+          207,
+          214,
+          226,
+          228,
+          255,
+          274,
+          277
+        ],
+        "corrected": 5,
+        "delta_pp": -1.0256410256410255,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -4.615384615384616,
+          2.564102564102564
+        ],
+        "regressed": 7,
+        "seconds": 3.1244752900000208,
+        "updates": 32
+      },
+      "history": [
+        {
+          "candidates": [
+            0,
+            0,
+            3,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 20152,
+          "loss": 0.5404186248779297,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.0992725830000154,
+          "selected": 0,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            2,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 30494,
+          "loss": 0.012060165405273438,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09992675000000872,
+          "selected": 3,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            4,
+            1,
+            4,
+            4
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 34336,
+          "loss": 0.33843994140625,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08947841700000936,
+          "selected": 4,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 5524,
+          "loss": 0.0063991546630859375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09062412500003347,
+          "selected": 3,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 19519,
+          "loss": 0.00847625732421875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09157916599997407,
+          "selected": 2,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 3134,
+          "loss": 0.0058536529541015625,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0902868329999933,
+          "selected": 0,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 34891,
+          "loss": 0.030881881713867188,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10163449999998875,
+          "selected": 4,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 24195,
+          "loss": 0.013439178466796875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08864091600003121,
+          "selected": 3,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 10037,
+          "loss": 1.3328094482421875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08632962500001895,
+          "selected": 0,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            4,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 34643,
+          "loss": 1.7284069061279297,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0957438329999718,
+          "selected": 0,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 31599,
+          "loss": 0.00579071044921875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08416937499998767,
+          "selected": 1,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 10335,
+          "loss": 0.0048809051513671875,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08413570800001935,
+          "selected": 0,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 41340,
+          "loss": 0.014429092407226562,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0844396250000159,
+          "selected": 0,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            4,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 11035,
+          "loss": 0.7017364501953125,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0950003749999837,
+          "selected": 4,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 8802,
+          "loss": 1.2313385009765625,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.09738862500000778,
+          "selected": 1,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 45222,
+          "loss": 0.019350051879882812,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1518611670000496,
+          "selected": 2,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 47929,
+          "loss": 0.32666969299316406,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07839283300000943,
+          "selected": 0,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            4,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 14488,
+          "loss": 0.03442192077636719,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.09077220900002203,
+          "selected": 3,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 4597,
+          "loss": 0.5580921173095703,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09168120800001134,
+          "selected": 2,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 39840,
+          "loss": 0.001293182373046875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08333429100002832,
+          "selected": 0,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 14577,
+          "loss": 0.00519561767578125,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08061037499999202,
+          "selected": 0,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9018,
+          "loss": 0.008657455444335938,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.12983224999999265,
+          "selected": 3,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 39427,
+          "loss": 0.002620697021484375,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.12699608399998397,
+          "selected": 0,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9658,
+          "loss": 1.05511474609375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08885983300001499,
+          "selected": 2,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 11613,
+          "loss": 0.03937721252441406,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0893742089999705,
+          "selected": 3,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 31276,
+          "loss": 0.005706787109375,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.11122954199998958,
+          "selected": 1,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 4261,
+          "loss": 0.08177375793457031,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1184645419999697,
+          "selected": 2,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 40687,
+          "loss": 0.00018310546875,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10094766599996774,
+          "selected": 0,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 9527,
+          "loss": 0.3655261993408203,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09653837499996598,
+          "selected": 0,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            4,
+            0,
+            4,
+            4
+          ],
+          "correct": false,
+          "fallback": false,
+          "id": 30343,
+          "loss": 0.4065093994140625,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.11388137500000539,
+          "selected": 4,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "candidates": [
+            0,
+            4,
+            4,
+            4
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 12659,
+          "loss": 0.03517341613769531,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09889037499999631,
+          "selected": 4,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "candidates": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "correct": true,
+          "fallback": false,
+          "id": 20289,
+          "loss": 0.0022907257080078125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09415849999999182,
+          "selected": 2,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "rs_teacher",
+      "offline_s": 2.8580914579998193,
+      "sampled_tokens": 128,
+      "seed": 789,
+      "steps": 32,
+      "teacher_calls": 32,
+      "time_limit": {
+        "after": 105,
+        "before": 106,
+        "changed": [
+          9,
+          15,
+          20,
+          21,
+          23,
+          25,
+          32,
+          34,
+          56,
+          85,
+          94,
+          98,
+          128,
+          132,
+          153,
+          160,
+          168,
+          180,
+          198,
+          207,
+          214,
+          226,
+          228,
+          255,
+          274,
+          277
+        ],
+        "corrected": 6,
+        "delta_pp": -0.5128205128205128,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -4.102564102564102,
+          3.076923076923077
+        ],
+        "regressed": 7,
+        "seconds": 1.3786504560000594,
+        "updates": 15
+      }
+    }
+  },
+  "online_budget_s": 1.446353542036377,
+  "selector": "highest cached teacher probability among student draws; no gold fallback"
+}

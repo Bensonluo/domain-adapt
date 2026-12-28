@@ -1,0 +1,546 @@
+{
+  "human_reviews": 0,
+  "legal_fit_ids": [
+    "college_law/dev/0",
+    "college_law/dev/2",
+    "college_law/dev/3",
+    "college_law/dev/4",
+    "professional_law/dev/0",
+    "professional_law/dev/1",
+    "professional_law/dev/2",
+    "professional_law/dev/3",
+    "professional_law/dev/4",
+    "international_law/dev/0",
+    "international_law/dev/1",
+    "international_law/dev/2",
+    "international_law/dev/3",
+    "international_law/dev/4"
+  ],
+  "legal_recipe": "legal domain and seed, medical MLX optimizer and rank",
+  "sets": {
+    "general": {
+      "n": 361,
+      "pairs": {
+        "base_to_opd": {
+          "after": 237,
+          "before": 238,
+          "changed": [
+            "computer_science/test/167",
+            "computer_science/test/21",
+            "computer_science/test/70",
+            "world_history/test/118",
+            "world_history/test/19",
+            "world_history/test/29",
+            "world_history/test/87"
+          ],
+          "corrected": 3,
+          "delta_pp": -0.2770083102493075,
+          "n": 361,
+          "paired_bootstrap_pp": [
+            -1.662049861495845,
+            1.10803324099723
+          ],
+          "regressed": 4
+        },
+        "base_to_sft": {
+          "after": 239,
+          "before": 238,
+          "changed": [
+            "computer_science/test/167",
+            "computer_science/test/70",
+            "world_history/test/118",
+            "world_history/test/19",
+            "world_history/test/87"
+          ],
+          "corrected": 3,
+          "delta_pp": 0.2770083102493075,
+          "n": 361,
+          "paired_bootstrap_pp": [
+            -0.8310249307479225,
+            1.3850415512465373
+          ],
+          "regressed": 2
+        },
+        "sft_to_opd": {
+          "after": 237,
+          "before": 239,
+          "changed": [
+            "computer_science/test/21",
+            "world_history/test/29"
+          ],
+          "corrected": 0,
+          "delta_pp": -0.554016620498615,
+          "n": 361,
+          "paired_bootstrap_pp": [
+            -1.3850415512465373,
+            0.0
+          ],
+          "regressed": 2
+        }
+      },
+      "raw": 365
+    },
+    "law": {
+      "n": 497,
+      "pairs": {
+        "base_to_legal_sft": {
+          "after": 257,
+          "before": 253,
+          "changed": [
+            "college_law/test/30",
+            "college_law/test/41",
+            "college_law/test/44",
+            "college_law/test/56",
+            "college_law/test/62",
+            "college_law/test/81",
+            "college_law/test/89",
+            "international_law/test/71",
+            "professional_law/test/101",
+            "professional_law/test/110",
+            "professional_law/test/152",
+            "professional_law/test/198",
+            "professional_law/test/51",
+            "professional_law/test/85",
+            "professional_law/test/86"
+          ],
+          "corrected": 7,
+          "delta_pp": 0.8048289738430584,
+          "n": 497,
+          "paired_bootstrap_pp": [
+            -0.4024144869215292,
+            2.0120724346076457
+          ],
+          "regressed": 3
+        },
+        "base_to_opd": {
+          "after": 255,
+          "before": 253,
+          "changed": [
+            "college_law/test/62",
+            "international_law/test/119",
+            "international_law/test/4",
+            "professional_law/test/78",
+            "professional_law/test/82",
+            "professional_law/test/89",
+            "professional_law/test/95"
+          ],
+          "corrected": 3,
+          "delta_pp": 0.4024144869215292,
+          "n": 497,
+          "paired_bootstrap_pp": [
+            -0.4024144869215292,
+            1.2072434607645874
+          ],
+          "regressed": 1
+        },
+        "base_to_sft": {
+          "after": 255,
+          "before": 253,
+          "changed": [
+            "college_law/test/62",
+            "international_law/test/119",
+            "international_law/test/4",
+            "professional_law/test/78",
+            "professional_law/test/82",
+            "professional_law/test/89",
+            "professional_law/test/95"
+          ],
+          "corrected": 3,
+          "delta_pp": 0.4024144869215292,
+          "n": 497,
+          "paired_bootstrap_pp": [
+            -0.4024144869215292,
+            1.2072434607645874
+          ],
+          "regressed": 1
+        },
+        "legal_sft_to_legal_opd": {
+          "after": 251,
+          "before": 257,
+          "changed": [
+            "college_law/test/30",
+            "college_law/test/81",
+            "international_law/test/153",
+            "professional_law/test/101",
+            "professional_law/test/128",
+            "professional_law/test/152",
+            "professional_law/test/169",
+            "professional_law/test/198",
+            "professional_law/test/81",
+            "professional_law/test/82",
+            "professional_law/test/85"
+          ],
+          "corrected": 0,
+          "delta_pp": -1.2072434607645874,
+          "n": 497,
+          "paired_bootstrap_pp": [
+            -2.2132796780684103,
+            -0.4024144869215292
+          ],
+          "regressed": 6
+        },
+        "sft_to_opd": {
+          "after": 255,
+          "before": 255,
+          "changed": [],
+          "corrected": 0,
+          "delta_pp": 0.0,
+          "n": 497,
+          "paired_bootstrap_pp": [
+            0.0,
+            0.0
+          ],
+          "regressed": 0
+        }
+      },
+      "raw": 504
+    },
+    "medqa": {
+      "n": 1273,
+      "pairs": {
+        "base_to_opd": {
+          "after": 591,
+          "before": 595,
+          "changed": [
+            "medqa/1046",
+            "medqa/1110",
+            "medqa/1230",
+            "medqa/1235",
+            "medqa/1257",
+            "medqa/132",
+            "medqa/176",
+            "medqa/226",
+            "medqa/3",
+            "medqa/333",
+            "medqa/394",
+            "medqa/47",
+            "medqa/524",
+            "medqa/616",
+            "medqa/629",
+            "medqa/644",
+            "medqa/746",
+            "medqa/786",
+            "medqa/797",
+            "medqa/84",
+            "medqa/990"
+          ],
+          "corrected": 4,
+          "delta_pp": -0.3142183817753339,
+          "n": 1273,
+          "paired_bootstrap_pp": [
+            -0.864100549882168,
+            0.2356637863315004
+          ],
+          "regressed": 8
+        },
+        "base_to_sft": {
+          "after": 595,
+          "before": 595,
+          "changed": [
+            "medqa/1043",
+            "medqa/1046",
+            "medqa/1049",
+            "medqa/1167",
+            "medqa/1235",
+            "medqa/176",
+            "medqa/226",
+            "medqa/306",
+            "medqa/333",
+            "medqa/386",
+            "medqa/394",
+            "medqa/399",
+            "medqa/445",
+            "medqa/47",
+            "medqa/524",
+            "medqa/644"
+          ],
+          "corrected": 6,
+          "delta_pp": 0.0,
+          "n": 1273,
+          "paired_bootstrap_pp": [
+            -0.5498821681068342,
+            0.5498821681068342
+          ],
+          "regressed": 6
+        },
+        "sft_to_opd": {
+          "after": 591,
+          "before": 595,
+          "changed": [
+            "medqa/1043",
+            "medqa/1049",
+            "medqa/1110",
+            "medqa/1167",
+            "medqa/1230",
+            "medqa/1257",
+            "medqa/132",
+            "medqa/3",
+            "medqa/306",
+            "medqa/386",
+            "medqa/394",
+            "medqa/399",
+            "medqa/445",
+            "medqa/616",
+            "medqa/629",
+            "medqa/644",
+            "medqa/746",
+            "medqa/786",
+            "medqa/797",
+            "medqa/84",
+            "medqa/990"
+          ],
+          "corrected": 5,
+          "delta_pp": -0.3142183817753339,
+          "n": 1273,
+          "paired_bootstrap_pp": [
+            -0.864100549882168,
+            0.2356637863315004
+          ],
+          "regressed": 9
+        }
+      },
+      "raw": 1273
+    }
+  },
+  "teacher_votes": 60,
+  "training": [
+    {
+      "by_token": [
+        0.13225077092647552,
+        0.0011702628107741475
+      ],
+      "entropy": 0.03455199673771858,
+      "eos": true,
+      "grad_norm": 0.45795848965644836,
+      "loss": 0.06671051681041718,
+      "sample_s": 0.10606362499993338,
+      "sample_version": 0,
+      "teacher_s": 0.07949679200009996,
+      "tokens": 2,
+      "train_id": "college_law/dev/0",
+      "update": 0,
+      "update_s": 0.0468212499999936
+    },
+    {
+      "by_token": [
+        3.6820497512817383,
+        0.008002284914255142
+      ],
+      "entropy": 0.43025705218315125,
+      "eos": true,
+      "grad_norm": 5.6471171379089355,
+      "loss": 1.8450260162353516,
+      "sample_s": 0.062496125000052416,
+      "sample_version": 1,
+      "teacher_s": 0.08163133299990477,
+      "tokens": 2,
+      "train_id": "college_law/dev/2",
+      "update": 1,
+      "update_s": 0.059488999999985026
+    },
+    {
+      "by_token": [
+        0.06453210115432739,
+        0.00042743206722661853
+      ],
+      "entropy": 0.34320399165153503,
+      "eos": true,
+      "grad_norm": 0.20229579508304596,
+      "loss": 0.03247976675629616,
+      "sample_s": 0.0771777090001251,
+      "sample_version": 2,
+      "teacher_s": 0.1169833330000074,
+      "tokens": 2,
+      "train_id": "college_law/dev/3",
+      "update": 2,
+      "update_s": 0.08353354199994101
+    },
+    {
+      "by_token": [
+        4.238481044769287,
+        0.02534519135951996
+      ],
+      "entropy": 0.37187376618385315,
+      "eos": true,
+      "grad_norm": 6.479767799377441,
+      "loss": 2.131913185119629,
+      "sample_s": 0.09195445899990773,
+      "sample_version": 3,
+      "teacher_s": 0.1197045840001465,
+      "tokens": 2,
+      "train_id": "college_law/dev/4",
+      "update": 3,
+      "update_s": 0.07393162499988648
+    },
+    {
+      "by_token": [
+        8.310219764709473,
+        0.04197048023343086
+      ],
+      "entropy": 0.4546710252761841,
+      "eos": true,
+      "grad_norm": 1.8341460227966309,
+      "loss": 4.176095008850098,
+      "sample_s": 0.08117575000005672,
+      "sample_version": 4,
+      "teacher_s": 0.09716804199979379,
+      "tokens": 2,
+      "train_id": "professional_law/dev/0",
+      "update": 4,
+      "update_s": 0.06122054100001151
+    },
+    {
+      "by_token": [
+        0.10129043459892273,
+        0.002884367248043418
+      ],
+      "entropy": 0.0903572365641594,
+      "eos": true,
+      "grad_norm": 0.2706529498100281,
+      "loss": 0.05208740010857582,
+      "sample_s": 0.07507520800004386,
+      "sample_version": 5,
+      "teacher_s": 0.0919989159999659,
+      "tokens": 2,
+      "train_id": "professional_law/dev/1",
+      "update": 5,
+      "update_s": 0.0607467090001137
+    },
+    {
+      "by_token": [
+        0.03971036523580551,
+        0.0008973019430413842
+      ],
+      "entropy": 0.014986115507781506,
+      "eos": true,
+      "grad_norm": 0.29952678084373474,
+      "loss": 0.020303834229707718,
+      "sample_s": 0.07391679099987414,
+      "sample_version": 6,
+      "teacher_s": 0.09219516600001043,
+      "tokens": 2,
+      "train_id": "professional_law/dev/2",
+      "update": 6,
+      "update_s": 0.0613820419998774
+    },
+    {
+      "by_token": [
+        0.11128026992082596,
+        0.0008455384522676468
+      ],
+      "entropy": 0.03285537660121918,
+      "eos": true,
+      "grad_norm": 0.2800581455230713,
+      "loss": 0.05606290325522423,
+      "sample_s": 0.07187999999996464,
+      "sample_version": 7,
+      "teacher_s": 0.08800937500018335,
+      "tokens": 2,
+      "train_id": "professional_law/dev/3",
+      "update": 7,
+      "update_s": 0.05751391699982378
+    },
+    {
+      "by_token": [
+        15.940226554870605,
+        0.014653020538389683
+      ],
+      "entropy": 0.20044884085655212,
+      "eos": true,
+      "grad_norm": 4.186256408691406,
+      "loss": 7.977439880371094,
+      "sample_s": 0.07028683399994406,
+      "sample_version": 8,
+      "teacher_s": 0.08688824999990175,
+      "tokens": 2,
+      "train_id": "professional_law/dev/4",
+      "update": 8,
+      "update_s": 0.05894737500011615
+    },
+    {
+      "by_token": [
+        0.0503983348608017,
+        0.006607994437217712
+      ],
+      "entropy": 0.020917624235153198,
+      "eos": true,
+      "grad_norm": 0.24278417229652405,
+      "loss": 0.028503164649009705,
+      "sample_s": 0.07018141699995795,
+      "sample_version": 9,
+      "teacher_s": 0.08491912499994214,
+      "tokens": 2,
+      "train_id": "international_law/dev/0",
+      "update": 9,
+      "update_s": 0.057249875000024986
+    },
+    {
+      "by_token": [
+        10.98168659210205,
+        0.005183436907827854
+      ],
+      "entropy": 0.0249773021787405,
+      "eos": true,
+      "grad_norm": 0.16390465199947357,
+      "loss": 5.493434906005859,
+      "sample_s": 0.06885274999990543,
+      "sample_version": 10,
+      "teacher_s": 0.08442112499983523,
+      "tokens": 2,
+      "train_id": "international_law/dev/1",
+      "update": 10,
+      "update_s": 0.057090750000043045
+    },
+    {
+      "by_token": [
+        0.11708353459835052,
+        0.0023333027493208647
+      ],
+      "entropy": 0.03358955681324005,
+      "eos": true,
+      "grad_norm": 0.4609001874923706,
+      "loss": 0.05970842018723488,
+      "sample_s": 0.06936683300000368,
+      "sample_version": 11,
+      "teacher_s": 0.08559654199984834,
+      "tokens": 2,
+      "train_id": "international_law/dev/2",
+      "update": 11,
+      "update_s": 0.05630970800007162
+    },
+    {
+      "by_token": [
+        13.991294860839844,
+        0.0061866906471550465
+      ],
+      "entropy": 0.09652221947908401,
+      "eos": true,
+      "grad_norm": 0.14221855998039246,
+      "loss": 6.9987406730651855,
+      "sample_s": 0.06946216699998331,
+      "sample_version": 12,
+      "teacher_s": 0.08555841599991254,
+      "tokens": 2,
+      "train_id": "international_law/dev/3",
+      "update": 12,
+      "update_s": 0.05642537500011713
+    },
+    {
+      "by_token": [
+        0.0643463283777237,
+        0.0013973237946629524
+      ],
+      "entropy": 0.02211657539010048,
+      "eos": true,
+      "grad_norm": 0.19213555753231049,
+      "loss": 0.032871827483177185,
+      "sample_s": 0.06980841599988707,
+      "sample_version": 13,
+      "teacher_s": 0.08554191700000047,
+      "tokens": 2,
+      "train_id": "international_law/dev/4",
+      "update": 13,
+      "update_s": 0.0561683329999596
+    }
+  ]
+}

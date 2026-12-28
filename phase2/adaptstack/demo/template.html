@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AdaptStack 本地实验回放，比较逐题选择、训练轨迹与模型开销。">
+<title>AdaptStack · 蒸馏实验回放</title>
+<style>
+:root{--ink:#142d35;--blue:#235bb5;--sea:#007561;--sun:#a04718;--dim:#526770;--line:#d5e0e1}
+*{box-sizing:border-box}body{background:#f3f6f6;color:var(--ink);font:15px/1.65 system-ui,sans-serif;margin:0}
+header{background:#102e38;color:white}main,header>div{max-width:1100px;margin:auto;padding:24px}
+nav,.row,.filters,.metrics{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{justify-content:space-between}
+nav b{letter-spacing:.04em}nav span,.small,small{font-size:13px}nav span{color:#ace2d2}h1{font-size:clamp(24px,4vw,38px);margin:28px 0 8px;line-height:1.32}
+h2{font-size:21px;margin:0 0 15px}h3{margin:0 0 8px;font-size:15px}
+p{margin:9px 0;color:var(--dim)}header p{color:#c1d4d8;margin-bottom:4px}
+section{background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:20px;padding:24px}
+em{font:600 13px ui-monospace,monospace;color:var(--sea);margin-right:10px}
+label{display:block;font-size:13px;color:var(--dim);min-width:0}
+select,button{display:block;background:white;border:1px solid #afc4c7;color:var(--ink);padding:9px;border-radius:7px;font:inherit;cursor:pointer;width:100%}
+select:focus,button:focus-visible,input:focus-visible{outline:3px solid #38a99c;outline-offset:2px}
+button{width:auto;font-size:13px;padding:8px 14px}button:hover{background:#eef7f7}
+.filters{align-items:end}.filters label{flex:1 1 200px}.filters label.short{flex:0 1 128px}
+.metrics{margin:22px 0;padding:14px 0;border-block:1px solid var(--line);gap:10px}
+.metrics div{flex:1 1 110px;font-size:13px;color:var(--dim)}
+.metrics b{display:block;color:var(--ink);font:600 23px/1.4 ui-monospace,monospace}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 8px}
+.card{padding:17px;background:#f5f8fa;border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.card strong{font-size:24px}.card span{color:var(--dim);font-size:13px;margin-left:12px}
+.prob{display:grid;grid-template-columns:17px 1fr 55px;gap:8px;align-items:center;font:13px/1.9 ui-monospace,monospace;text-align:right}
+.track{background:#e1e8eb;border-radius:3px}.track i{display:block;height:8px;border-radius:3px;background:var(--blue)}
+.card+div i{background:var(--sea)}.right{color:var(--sea)}.wrong{color:var(--sun)}
+#chart{display:flex;align-items:end;gap:2px;height:144px;border-bottom:1px solid var(--line);margin:21px 0 9px;background:repeating-linear-gradient(0deg,#ecf0f0 0 1px,transparent 1px 36px)}
+#chart button{padding:0;flex:1 1 auto;min-width:1px;border:0;border-radius:2px 2px 0 0;background:#70adab}
+#chart button.active{background:var(--sun)}input{width:100%;accent-color:var(--sea)}
+#detail{font-variant-numeric:tabular-nums}footer{color:var(--dim);padding-bottom:30px}
+@media(max-width:650px){main,header>div{padding:14px}section{padding:15px}.cards{grid-template-columns:1fr}.filters label{flex-basis:100%}.metrics div{flex:1 1 40%}.filters,.row{gap:9px}.filters label.short{flex:1 1 106px}#chart{gap:1px}}
+</style>
+<header><div><nav><b>AdaptStack &nbsp; / &nbsp; 02</b><span>● &nbsp; 本地数据回放</span></nav>
+<h1>学生改了答案，改对了吗？</h1>
+<p>比较医疗、法律与通用题上的答案变化，再回到训练轨迹，检查学生与教师在什么位置分歧最大。</p></div></header>
+<main><section>
+<h2><em>01</em>逐题比较</h2>
+<div class="filters"><label>评测集<select id="dataset"><option value="cmb">CMB · 开发</option><option value="medqa">MedQA · 医疗</option><option value="law">CMMLU · 法律</option><option value="general">CMMLU · 通用</option></select></label><label>起点<select id="a"></select></label><label>对照<select id="b"></select></label>
+<button id="swap">交换模型</button></div>
+<div class="metrics" id="summary" aria-live="polite"></div>
+<div class="filters">
+<label>变化范围<select id="filter"><option value="all">全部题目</option><option value="up">错 → 对</option><option value="down">对 → 错</option><option value="same">选项不变</option><option value="other">错误选项改变</option></select></label>
+<label>题号与标准答案<select id="item"></select></label>
+<button id="next">下一题 →</button></div>
+<div class="cards" id="answers" aria-live="polite"></div>
+<p id="vote"></p><p class="small" id="note"></p>
+<p class="small" id="context">SFT 是共同起点，选项得分用 FP32 投影并在 A–E 间归一化。32 步和等时配置每题只训练一次选项决策。名称含教师规模、刷新方式和种子的学生配置使用 16 步多 token 训练。计时只计训练，离线教师缓存另计。</p>
+</section>
+<section><h2><em>02</em>训练轨迹</h2>
+<p>以下是独立的 CMExam 训练样本。柱高为该回答位置的分布散度，单位为 nat。切换轨迹后纵轴按当前最大值缩放。</p>
+<div class="filters"><label>教师 · 刷新方式 · 损失 · 种子<select id="arm"></select></label><label>更新与训练题号<select id="step"></select></label></div>
+<div id="chart" aria-label="逐位置散度"></div><input id="pos" aria-label="回答位置" type="range" min="1" value="1">
+<div id="detail" aria-live="polite"></div><p id="timing" class="small"></p>
+</section>
+<section><h2><em>03</em>相同长度下的教师开销</h2><div class="filters">
+<label>固定批量与解码长度<select id="shape"></select></label></div>
+<div id="cost" class="metrics"></div>
+<p class="small" id="quality"></p>
+<p class="small">M3 Max · 64 token 前缀 · 用三次耗时的中位数计算吞吐，包含预填充。内存取三次运行中的峰值。训练时教师可以并行处理已有前缀，生成吞吐无法直接换算为训练加速比。</p></section>
+<footer>本页读取已保存的实验结果，不执行在线推理。题号对应原始数据行，页面未收录题干。</footer></main>
+<script>
+const data=/*RESULTS*/;
+let sample=data;
+const el=id=>document.getElementById(id);
+function fill(id,opts){el(id).replaceChildren(...opts.map(([v,t])=>new Option(t,v)))}
+function metrics(id,items){el(id).innerHTML=items.map(([title,val])=>'<div>'+title+'<b>'+val+'</b></div>').join('')}
+const context=el('context').textContent;
+function dataset(){
+ const isCmb=el('dataset').value==='cmb';
+ sample=isCmb?data:data.slices[el('dataset').value];
+ const names={base:'原始学生',sft:'医疗 SFT',opd:'医疗 OPD',legal_sft:'法律 SFT',legal_opd:'法律 OPD'};
+ const labels=k=>k.replace('offline_kd-', '离线 KD · ').replace('opd-', '选项反向 KL · ').replace('rs_teacher-', '候选筛选 · ').replace('sft-', '继续 SFT · ').replace('hybrid-', '组合 · ').replace('grpo-', 'GRPO · ').replace(' · time',' · 等时').replace(/ · 32$/, ' · 32 步');
+ for(const id of ['a','b'])fill(id,Object.keys(sample.pred).map(k=>[k,names[k]||labels(k)]));
+ el('a').value=isCmb?'SFT':'sft';el('b').value=isCmb?'OPD 96':'opd';
+ el('filter').value='all';el('item').replaceChildren();
+ el('context').textContent=isCmb?context:'概率在 A–D 间归一化。医疗 OPD 使用 Week 24 首轮检查点。法律 SFT 从原始学生开始，法律 OPD 在法律 SFT 上继续训练。两者只用于法律题比较。';
+ compare()
+}
+const pair=()=>[el('a').value,el('b').value];
+function compare(){
+ const [a,b]=pair().map(k=>sample.pred[k]);
+ const ok=(arm,i)=>arm[i][0]===sample.gold[i];
+ const cat=a.map((x,i)=>x[0]===b[i][0]?'same':ok(b,i)?'up':ok(a,i)?'down':'other');
+ const count=v=>cat.filter(x=>x===v).length;
+ metrics('summary',[['起点答对',a.filter((_,i)=>ok(a,i)).length+' / '+a.length],['对照答对',b.filter((_,i)=>ok(b,i)).length+' / '+b.length],['改善','+'+count('up')],['退化','−'+count('down')],['选项改变',a.length-count('same')] ]);
+ const old=el('item').value, f=el('filter').value;
+ const list=sample.ids.map((id,i)=>[i,'#'+id+'  ·  '+sample.gold[i]]).filter(([i])=>f==='all'||cat[i]===f);
+ fill('item',list);el('next').disabled=!list.length;
+ if(list.some(x=>String(x[0])===old))el('item').value=old;
+ else if(f==='all'&&cat.some(c=>c!=='same'))el('item').value=cat.findIndex(c=>c!=='same');
+ cards()
+}
+function cards(){
+ const i=el('item').selectedIndex<0?-1:Number(el('item').value);
+ el('answers').innerHTML=i<0?'这组对照没有符合条件的题目。':pair().map(k=>{
+  const [p,...ps]=sample.pred[k][i], correct=p===sample.gold[i], t=sample.seconds[k];
+  return '<div class="card"><h3>'+el(k===pair()[0]?'a':'b').selectedOptions[0].text+'</h3><strong class="'+(correct?'right':'wrong')+'">'+p+'</strong><span>'+(correct?'正确':'错误')+(t==null?'':' · 训练 '+t.toFixed(2)+' 秒')+'</span>'+ps.map((v,j)=>'<div class="prob">'+'ABCDE'[j]+'<div class="track"><i style="width:'+100*v+'%"></i></div>'+(100*v).toFixed(1)+'%</div>').join('')+'</div>'
+ }).join('');
+ const names=pair();
+ const small=k=>k.startsWith('0.5B-')||k==='teacher-0.5B';
+ const large=k=>k.startsWith('3B-')||k==='teacher-3B'||k==='OPD 96'||/^(opd|offline_kd|hybrid|rs_teacher)-/.test(k);
+ const votes=[];
+ if(i>=0){
+  if(names.some(small))votes.push('0.5B 教师选 '+sample.pred['teacher-0.5B'][i][0]);
+  if(sample.teacher[i]&&(names.some(large)||!votes.length))votes.push('3B 教师参考选项 '+sample.teacher[i]);
+ }
+ el('vote').textContent=i<0?'':votes.length?votes.join('，')+'。标准答案为 '+sample.gold[i]+'。':'该题没有单独记录教师选项。';
+ const timed=names.map(k=>k.endsWith(' · time'));
+ const notes=[];
+ if(sample!==data)notes.push('该评测集的答案仅用于迁移对照，不用于选择训练检查点。');
+ if(names.includes('OPD 96'))notes.push('OPD 96 使用 Week 24 的 32 步检查点，每条回答最多 96 个 token。');
+ if(timed.some(Boolean)){
+  const who=timed.every(Boolean)?'两组均使用':timed[0]?'仅起点使用':'仅对照使用';
+  notes.push(who+data.budget.toFixed(3)+' 秒的在线训练预算。');
+ }
+ if(names.some(k=>k.endsWith(' · 32')))notes.push('标为 32 步的配置使用相同的 32 道训练题。');
+ el('note').textContent=notes.join('');
+}
+for(const id of ['a','b','filter'])el(id).onchange=compare;
+el('swap').onclick=()=>{const [x,y]=pair();el('a').value=y;el('b').value=x;compare()};
+el('next').onclick=()=>{let x=el('item');x.selectedIndex=(x.selectedIndex+1)%x.length;cards()};
+el('item').onchange=cards;el('dataset').onchange=dataset;dataset();
+fill('arm',Object.keys(data.traces).map(k=>[k,k]));el('arm').value='3B-online-reverse-123';
+const trace=()=>data.traces[el('arm').value], current=()=>trace()[Number(el('step').value)];
+function steps(){const prev=el('step').selectedIndex;fill('step',trace().map((r,i)=>[i,'第 '+(i+1)+' 步  ·  #'+r.train_id]));el('step').selectedIndex=Math.max(0,prev);bars()}
+function bars(){
+ const r=current(), vals=r.by_token, max=Math.max(...vals);
+ el('pos').max=vals.length;el('pos').value=1+vals.indexOf(max);
+ el('chart').replaceChildren(...vals.map((v,i)=>{
+  let btn=document.createElement('button');btn.style.height=Math.max(2,100*v/Math.max(max,1e-8))+'%';
+  btn.title=(i+1)+' · '+v.toFixed(4);btn.setAttribute('aria-label',btn.title);btn.onclick=()=>{el('pos').value=i+1;position()};return btn}));
+ el('timing').textContent='学生采样 '+r.sample_s.toFixed(3)+' s  ·  教师前向 '+r.teacher_s.toFixed(3)+' s  ·  更新 '+r.update_s.toFixed(3)+' s';
+ position()
+}
+function position(){
+ const r=current(),i=Number(el('pos').value)-1;
+ [...el('chart').children].forEach((b,j)=>b.classList.toggle('active',j===i));
+ el('detail').textContent='位置 '+(i+1)+' / '+r.by_token.length+'　散度 '+r.by_token[i].toFixed(4)+' nat　'+(r.eos?'自然结束':'达到长度上限')
+}
+el('arm').onchange=steps;el('step').onchange=bars;el('pos').oninput=position;steps();
+const pr=data.profile;
+fill('shape',pr.unquantized.map((r,i)=>[i,r.batch+' × '+r.length+' token']));
+function costs(){
+ const i=Number(el('shape').value), q=pr.quality, m=[];
+ for(const [title,t] of [['BF16',pr.unquantized[i]],['4 bit',pr.quantized[i]]])m.push([title+' · token/s',t.tokens_per_s.toFixed(1)],[title+' · 峰值',t.peak_gb.toFixed(2)+' GB']);
+ metrics('cost',m);el('quality').textContent='相同 '+q.n+' 道开发题，教师答对数从 '+q.before+' 降到 '+q.after+'。量化后有 '+q.corrected+' 道改善、'+q.regressed+' 道退化。'
+}
+el('shape').onchange=costs;costs()
+</script></html>

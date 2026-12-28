@@ -1,0 +1,3616 @@
+{
+  "arms": {
+    "grpo-123": {
+      "all_wrong": 11,
+      "elapsed_s": 2.682926085893996,
+      "equal_prompts": {
+        "after": 108,
+        "before": 106,
+        "changed": [
+          25,
+          30,
+          32,
+          39,
+          56,
+          85,
+          100,
+          126,
+          128,
+          141,
+          154,
+          160,
+          174,
+          180,
+          205,
+          210,
+          228,
+          245,
+          255,
+          277
+        ],
+        "corrected": 7,
+        "delta_pp": 1.0256410256410255,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -2.564102564102564,
+          4.615384615384616
+        ],
+        "regressed": 5,
+        "seconds": 2.682926085893996,
+        "updates": 32
+      },
+      "history": [
+        {
+          "fallback": false,
+          "id": 20152,
+          "loss": 0.0732654333114624,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16242770897224545,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30494,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08678025001427159,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34336,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07516175002092496,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 5524,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07517124997684732,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 19519,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07534070796100423,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 3134,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07573816704098135,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34891,
+          "loss": 0.05735132098197937,
+          "rewards": [
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08447212498867884,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 24195,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07670141599373892,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10037,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0756528329802677,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34643,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0851377910003066,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31599,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07585120794828981,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10335,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07627479202346876,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 41340,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07603437500074506,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11035,
+          "loss": 1.5685579776763916,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08539358398411423,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 8802,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07557320897467434,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 45222,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0760182500234805,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 47929,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0758687499910593,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14488,
+          "loss": -2.9802322387695312e-08,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0870627909898758,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 4597,
+          "loss": -7.450580596923828e-09,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.0870255830232054,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 39840,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07674812502227724,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14577,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07651687500765547,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9018,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.11609916598536074,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39427,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.10965970897814259,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9658,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07617758400738239,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11613,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07612933398922905,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31276,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08470945904264227,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4261,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08602204197086394,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 40687,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07638016698183492,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9527,
+          "loss": 0.6008039712905884,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.07625366700813174,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30343,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0868883749935776,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 12659,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07651187502779067,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 20289,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07714316697092727,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "grpo",
+      "offline_s": 0,
+      "sampled_tokens": 128,
+      "seed": 123,
+      "steps": 32,
+      "teacher_calls": 0,
+      "teacher_wrong_ids": [
+        10037,
+        34643,
+        41340,
+        8802,
+        47929,
+        14488,
+        39427,
+        30343
+      ],
+      "time_limit": {
+        "after": 108,
+        "before": 106,
+        "changed": [
+          15,
+          25,
+          32,
+          39,
+          128,
+          160,
+          205,
+          228,
+          255,
+          274,
+          277
+        ],
+        "corrected": 5,
+        "delta_pp": 1.0256410256410255,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -1.5384615384615385,
+          4.102564102564102
+        ],
+        "regressed": 3,
+        "seconds": 1.413598166895099,
+        "updates": 17
+      },
+      "zero_variance": 26
+    },
+    "grpo-456": {
+      "all_wrong": 10,
+      "elapsed_s": 2.742075420974288,
+      "equal_prompts": {
+        "after": 103,
+        "before": 106,
+        "changed": [
+          15,
+          226,
+          228,
+          255,
+          273
+        ],
+        "corrected": 0,
+        "delta_pp": -1.5384615384615385,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -3.5897435897435894,
+          0.0
+        ],
+        "regressed": 3,
+        "seconds": 2.742075420974288,
+        "updates": 32
+      },
+      "history": [
+        {
+          "fallback": false,
+          "id": 20152,
+          "loss": -0.17320507764816284,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "seconds": 0.08632812497671694,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30494,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08709608297795057,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34336,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07562387501820922,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 5524,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07712249999167398,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 19519,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0772229169961065,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 3134,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0773218339891173,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34891,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08644683304009959,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 24195,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07817012496525422,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10037,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07686550001380965,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34643,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08721487497678027,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31599,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.076736000017263,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10335,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07811787497485057,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 41340,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07698925002478063,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11035,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0888812500052154,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 8802,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07916537503479049,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 45222,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07745041698217392,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 47929,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.0768686659866944,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14488,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08891379204578698,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4597,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09247829200467095,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39840,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08212029200512916,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14577,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08430708397645503,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9018,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1304346249671653,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39427,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.11390287498943508,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9658,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0787511250237003,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11613,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07735058397520334,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31276,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08649300003889948,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4261,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09208408399717882,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 40687,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0870277089998126,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9527,
+          "loss": 1.054131269454956,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "seconds": 0.08837524999398738,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30343,
+          "loss": -0.15415021777153015,
+          "rewards": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10355574998538941,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.25
+        },
+        {
+          "fallback": false,
+          "id": 12659,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0891409590258263,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 20289,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08351849997416139,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "grpo",
+      "offline_s": 0,
+      "sampled_tokens": 128,
+      "seed": 456,
+      "steps": 32,
+      "teacher_calls": 0,
+      "teacher_wrong_ids": [
+        10037,
+        34643,
+        41340,
+        8802,
+        47929,
+        14488,
+        39427,
+        30343
+      ],
+      "time_limit": {
+        "after": 106,
+        "before": 106,
+        "changed": [],
+        "corrected": 0,
+        "delta_pp": 0.0,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          0.0,
+          0.0
+        ],
+        "regressed": 0,
+        "seconds": 1.3636214999714866,
+        "updates": 17
+      },
+      "zero_variance": 29
+    },
+    "grpo-789": {
+      "all_wrong": 10,
+      "elapsed_s": 2.8130098720430396,
+      "equal_prompts": {
+        "after": 108,
+        "before": 106,
+        "changed": [
+          25,
+          32,
+          39,
+          128,
+          147,
+          205,
+          228,
+          255,
+          274
+        ],
+        "corrected": 4,
+        "delta_pp": 1.0256410256410255,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -1.0384615384615377,
+          3.5897435897435894
+        ],
+        "regressed": 2,
+        "seconds": 2.8130098720430396,
+        "updates": 32
+      },
+      "history": [
+        {
+          "fallback": false,
+          "id": 20152,
+          "loss": 0.0732654333114624,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.08568970899796113,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30494,
+          "loss": 0.05756750702857971,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08753029099898413,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 34336,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07633312500547618,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 5524,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07774400000926107,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 19519,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07601683301618323,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 3134,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07678583299275488,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34891,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0905122910044156,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 24195,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08689075004076585,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10037,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.09566037502372637,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34643,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.12112024996895343,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31599,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.10895024996716529,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10335,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.10271908302092925,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 41340,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.09586879098787904,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11035,
+          "loss": 1.094058871269226,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09765825001522899,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 8802,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07718658400699496,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 45222,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07821716601029038,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 47929,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07868933299323544,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14488,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08836033300030977,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4597,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.09011483303038403,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39840,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07630412501748651,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14577,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.07772679097251967,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9018,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.12047245900612324,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39427,
+          "loss": -0.0,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.11130208399845287,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9658,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07716437499038875,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11613,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07811875001061708,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31276,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08755629195366055,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4261,
+          "loss": -0.09948703646659851,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.08818474999861792,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 40687,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07877033302793279,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9527,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07909312500851229,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 30343,
+          "loss": -0.09449395537376404,
+          "rewards": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.08948662498733029,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 12659,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.0787860419950448,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 20289,
+          "loss": -0.0,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.07799604098545387,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "grpo",
+      "offline_s": 0,
+      "sampled_tokens": 128,
+      "seed": 789,
+      "steps": 32,
+      "teacher_calls": 0,
+      "teacher_wrong_ids": [
+        10037,
+        34643,
+        41340,
+        8802,
+        47929,
+        14488,
+        39427,
+        30343
+      ],
+      "time_limit": {
+        "after": 103,
+        "before": 106,
+        "changed": [
+          15,
+          23,
+          25,
+          96,
+          128,
+          207,
+          228,
+          255,
+          274
+        ],
+        "corrected": 1,
+        "delta_pp": -1.5384615384615385,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -4.102564102564102,
+          0.5128205128205128
+        ],
+        "regressed": 4,
+        "seconds": 1.4348835810669698,
+        "updates": 16
+      },
+      "zero_variance": 27
+    },
+    "hybrid-123": {
+      "all_wrong": 11,
+      "elapsed_s": 4.883380917948671,
+      "equal_prompts": {
+        "after": 108,
+        "before": 106,
+        "changed": [
+          39,
+          85,
+          126,
+          128,
+          141,
+          160,
+          174,
+          205,
+          210,
+          228,
+          255,
+          277
+        ],
+        "corrected": 4,
+        "delta_pp": 1.0256410256410255,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -1.5384615384615385,
+          3.5897435897435894
+        ],
+        "regressed": 2,
+        "seconds": 4.883380917948671,
+        "updates": 32
+      },
+      "history": [
+        {
+          "fallback": false,
+          "id": 20152,
+          "loss": 3.548823118209839,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16966474999208003,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30494,
+          "loss": 0.10022817552089691,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16023729101289064,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34336,
+          "loss": 2.3825578689575195,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.1407715420355089,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 5524,
+          "loss": 0.05546216294169426,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14028037496609613,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 19519,
+          "loss": 0.07312165200710297,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1406572919804603,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 3134,
+          "loss": 0.041105400770902634,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.13978295802371576,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34891,
+          "loss": 0.31602394580841064,
+          "rewards": [
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.15774387499550357,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 24195,
+          "loss": 7.688854694366455,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14094129198929295,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10037,
+          "loss": 7.365872383117676,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14029412501258776,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34643,
+          "loss": 1.570681095123291,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.15811116597615182,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31599,
+          "loss": 0.03448989987373352,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14001870900392532,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10335,
+          "loss": 8.659159660339355,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14138120895950124,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 41340,
+          "loss": 0.05661197379231453,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14541112497681752,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11035,
+          "loss": 2.1894171237945557,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16254441702039912,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 8802,
+          "loss": 0.5701025128364563,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14237737498478964,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 45222,
+          "loss": 0.03264496847987175,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14537237503100187,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 47929,
+          "loss": 3.460387945175171,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14431545801926404,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14488,
+          "loss": 1.6809767484664917,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16378095897380263,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4597,
+          "loss": 1.717283010482788,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.16420629195636138,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 39840,
+          "loss": 0.012252512387931347,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14275895798346028,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14577,
+          "loss": 11.221747398376465,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.1424565830384381,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9018,
+          "loss": 0.018971547484397888,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.22303250001277775,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39427,
+          "loss": 0.023884911090135574,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.20654504199046642,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9658,
+          "loss": 2.0627739429473877,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14064391696592793,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11613,
+          "loss": 0.09096919000148773,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1413185420096852,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31276,
+          "loss": 0.014174923300743103,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.15877974999602884,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4261,
+          "loss": 0.24726992845535278,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.15989045798778534,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 40687,
+          "loss": 0.0013744371244683862,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14260120800463483,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9527,
+          "loss": 8.890054702758789,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14144595904508606,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 30343,
+          "loss": 2.6328063011169434,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.16222850000485778,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 12659,
+          "loss": 0.03857293352484703,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14281229098560289,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 20289,
+          "loss": 0.009587569162249565,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14097462501376867,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "hybrid",
+      "offline_s": 0,
+      "sampled_tokens": 128,
+      "seed": 123,
+      "steps": 32,
+      "teacher_calls": 32,
+      "teacher_wrong_ids": [
+        10037,
+        34643,
+        41340,
+        8802,
+        47929,
+        14488,
+        39427,
+        30343
+      ],
+      "time_limit": {
+        "after": 106,
+        "before": 106,
+        "changed": [
+          15,
+          25,
+          56,
+          94,
+          128,
+          160,
+          207,
+          228,
+          255
+        ],
+        "corrected": 2,
+        "delta_pp": 0.0,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -2.051282051282051,
+          2.051282051282051
+        ],
+        "regressed": 2,
+        "seconds": 1.330373500008136,
+        "updates": 9
+      },
+      "zero_variance": 28
+    },
+    "hybrid-456": {
+      "all_wrong": 10,
+      "elapsed_s": 5.1276816240279,
+      "equal_prompts": {
+        "after": 109,
+        "before": 106,
+        "changed": [
+          39,
+          126,
+          128,
+          160,
+          205,
+          228,
+          274,
+          277
+        ],
+        "corrected": 4,
+        "delta_pp": 1.5384615384615385,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -0.5128205128205128,
+          4.102564102564102
+        ],
+        "regressed": 1,
+        "seconds": 5.1276816240279,
+        "updates": 32
+      },
+      "history": [
+        {
+          "fallback": false,
+          "id": 20152,
+          "loss": 3.4255878925323486,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "seconds": 0.17142012499971315,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30494,
+          "loss": 0.10003434866666794,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1611859580152668,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34336,
+          "loss": 2.3825578689575195,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14290008402895182,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 5524,
+          "loss": 0.050634533166885376,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14354037499288097,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 19519,
+          "loss": 0.07262881100177765,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14948645798722282,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 3134,
+          "loss": 0.036113034933805466,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1589433330227621,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34891,
+          "loss": 0.2867854833602905,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1857932909624651,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 24195,
+          "loss": 7.688846588134766,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.17209666705457494,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10037,
+          "loss": 7.403800010681152,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.1614832499762997,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34643,
+          "loss": 1.5692025423049927,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.17010600003413856,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31599,
+          "loss": 0.03727962076663971,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1444072090089321,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10335,
+          "loss": 8.659360885620117,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14562899997690693,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 41340,
+          "loss": 0.05659962072968483,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.1449969579698518,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11035,
+          "loss": 1.6351619958877563,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16561904200352728,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 8802,
+          "loss": 0.6400423645973206,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.15103050001198426,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 45222,
+          "loss": 0.039717189967632294,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16040125000290573,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 47929,
+          "loss": 3.6876142024993896,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.16216829098993912,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14488,
+          "loss": 1.6713409423828125,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1816223330097273,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4597,
+          "loss": 1.41417396068573,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.17109208297915757,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39840,
+          "loss": 0.012791537679731846,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14136245800182223,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14577,
+          "loss": 11.2230806350708,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.1446848339983262,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9018,
+          "loss": 0.018175221979618073,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.22621137503301725,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39427,
+          "loss": 0.022579951211810112,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.21393608301877975,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9658,
+          "loss": 2.2915799617767334,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14527695794822648,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11613,
+          "loss": 0.08362015336751938,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14354479196481407,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31276,
+          "loss": 0.013702905736863613,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1615651249885559,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4261,
+          "loss": 0.24652186036109924,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1651464169844985,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 40687,
+          "loss": 0.0014125470770522952,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14312129199970514,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9527,
+          "loss": 9.027220726013184,
+          "rewards": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14488262502709404,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30343,
+          "loss": 2.801156759262085,
+          "rewards": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16495900001609698,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.25
+        },
+        {
+          "fallback": false,
+          "id": 12659,
+          "loss": 0.051712796092033386,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14465770800597966,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 20289,
+          "loss": 0.00882743764668703,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14441075001377612,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "hybrid",
+      "offline_s": 0,
+      "sampled_tokens": 128,
+      "seed": 456,
+      "steps": 32,
+      "teacher_calls": 32,
+      "teacher_wrong_ids": [
+        10037,
+        34643,
+        41340,
+        8802,
+        47929,
+        14488,
+        39427,
+        30343
+      ],
+      "time_limit": {
+        "after": 108,
+        "before": 106,
+        "changed": [
+          15,
+          25,
+          56,
+          94,
+          98,
+          160,
+          180,
+          207,
+          228,
+          255
+        ],
+        "corrected": 4,
+        "delta_pp": 1.0256410256410255,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -1.5384615384615385,
+          3.5897435897435894
+        ],
+        "regressed": 2,
+        "seconds": 1.2853662910638377,
+        "updates": 8
+      },
+      "zero_variance": 29
+    },
+    "hybrid-789": {
+      "all_wrong": 10,
+      "elapsed_s": 4.9182844601455145,
+      "equal_prompts": {
+        "after": 108,
+        "before": 106,
+        "changed": [
+          39,
+          126,
+          128,
+          228
+        ],
+        "corrected": 2,
+        "delta_pp": 1.0256410256410255,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          0.0,
+          2.564102564102564
+        ],
+        "regressed": 0,
+        "seconds": 4.9182844601455145,
+        "updates": 32
+      },
+      "history": [
+        {
+          "fallback": false,
+          "id": 20152,
+          "loss": 3.548823118209839,
+          "rewards": [
+            1.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "seconds": 0.17362766701262444,
+          "step": 1,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 30494,
+          "loss": 0.16156521439552307,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16117362503428012,
+          "step": 2,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 34336,
+          "loss": 2.408371925354004,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14345062500797212,
+          "step": 3,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 5524,
+          "loss": 0.04595677927136421,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1422521669883281,
+          "step": 4,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 19519,
+          "loss": 0.07308366149663925,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.142659040982835,
+          "step": 5,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 3134,
+          "loss": 0.03557690232992172,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14248162502190098,
+          "step": 6,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34891,
+          "loss": 0.28605541586875916,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16072579199681059,
+          "step": 7,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 24195,
+          "loss": 7.701375961303711,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14349137502722442,
+          "step": 8,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10037,
+          "loss": 7.366569995880127,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14616262499475852,
+          "step": 9,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 34643,
+          "loss": 1.5152748823165894,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.16066804202273488,
+          "step": 10,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31599,
+          "loss": 0.027394568547606468,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14183437498286366,
+          "step": 11,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 10335,
+          "loss": 8.686149597167969,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14525679196231067,
+          "step": 12,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 41340,
+          "loss": 0.05418854579329491,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14386441599344835,
+          "step": 13,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11035,
+          "loss": 1.792182445526123,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16111816704506055,
+          "step": 14,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 8802,
+          "loss": 0.6665396094322205,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14313304098322988,
+          "step": 15,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 45222,
+          "loss": 0.035708703100681305,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14482354203937575,
+          "step": 16,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 47929,
+          "loss": 3.437883138656616,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.14270874997600913,
+          "step": 17,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14488,
+          "loss": 1.6644234657287598,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16202462499495596,
+          "step": 18,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4597,
+          "loss": 1.6854381561279297,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16287991701392457,
+          "step": 19,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39840,
+          "loss": 0.009505187161266804,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1416621669777669,
+          "step": 20,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 14577,
+          "loss": 11.229342460632324,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.1411845840048045,
+          "step": 21,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9018,
+          "loss": 0.014560708776116371,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.22276875004172325,
+          "step": 22,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 39427,
+          "loss": 0.020387843251228333,
+          "rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.2051908749854192,
+          "step": 23,
+          "teacher_correct": false,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9658,
+          "loss": 2.8073861598968506,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14259637502254918,
+          "step": 24,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 11613,
+          "loss": 0.057895250618457794,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14176779199624434,
+          "step": 25,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 31276,
+          "loss": 0.011584670282900333,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1580252080457285,
+          "step": 26,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 4261,
+          "loss": 0.3095690906047821,
+          "rewards": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.16088500001933426,
+          "step": 27,
+          "teacher_correct": true,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 40687,
+          "loss": 0.001146915601566434,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14313087501795962,
+          "step": 28,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 9527,
+          "loss": 8.462703704833984,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.145239915989805,
+          "step": 29,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 30343,
+          "loss": 2.3489673137664795,
+          "rewards": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "seconds": 0.16384954197565094,
+          "step": 30,
+          "teacher_correct": false,
+          "variance": 0.1875
+        },
+        {
+          "fallback": false,
+          "id": 12659,
+          "loss": 0.040225617587566376,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.14339049998670816,
+          "step": 31,
+          "teacher_correct": true,
+          "variance": 0.0
+        },
+        {
+          "fallback": false,
+          "id": 20289,
+          "loss": 0.008821094408631325,
+          "rewards": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "seconds": 0.1442566670011729,
+          "step": 32,
+          "teacher_correct": true,
+          "variance": 0.0
+        }
+      ],
+      "name": "hybrid",
+      "offline_s": 0,
+      "sampled_tokens": 128,
+      "seed": 789,
+      "steps": 32,
+      "teacher_calls": 32,
+      "teacher_wrong_ids": [
+        10037,
+        34643,
+        41340,
+        8802,
+        47929,
+        14488,
+        39427,
+        30343
+      ],
+      "time_limit": {
+        "after": 105,
+        "before": 106,
+        "changed": [
+          15,
+          25,
+          94,
+          207,
+          228,
+          255
+        ],
+        "corrected": 1,
+        "delta_pp": -0.5128205128205128,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -2.564102564102564,
+          1.0256410256410255
+        ],
+        "regressed": 2,
+        "seconds": 1.3560245420667343,
+        "updates": 9
+      },
+      "zero_variance": 28
+    },
+    "opd-123": {
+      "all_wrong": 0,
+      "elapsed_s": 3.6930268773576245,
+      "equal_prompts": {
+        "after": 110,
+        "before": 106,
+        "changed": [
+          39,
+          126,
+          128,
+          160,
+          205,
+          210,
+          228,
+          277
+        ],
+        "corrected": 4,
+        "delta_pp": 2.051282051282051,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          0.5128205128205128,
+          4.102564102564102
+        ],
+        "regressed": 0,
+        "seconds": 3.6930268773576245,
+        "updates": 32
+      },
+      "history": [
+        {
+          "id": 20152,
+          "loss": 7.024380683898926,
+          "seconds": 0.13174908299697563,
+          "step": 1,
+          "teacher_correct": true
+        },
+        {
+          "id": 30494,
+          "loss": 0.20006869733333588,
+          "seconds": 0.12316216703038663,
+          "step": 2,
+          "teacher_correct": true
+        },
+        {
+          "id": 34336,
+          "loss": 5.059606552124023,
+          "seconds": 0.10680695803603157,
+          "step": 3,
+          "teacher_correct": true
+        },
+        {
+          "id": 5524,
+          "loss": 0.10126906633377075,
+          "seconds": 0.10805441701086238,
+          "step": 4,
+          "teacher_correct": true
+        },
+        {
+          "id": 19519,
+          "loss": 0.14575660228729248,
+          "seconds": 0.10681024997029454,
+          "step": 5,
+          "teacher_correct": true
+        },
+        {
+          "id": 3134,
+          "loss": 0.0825955793261528,
+          "seconds": 0.10693791700759903,
+          "step": 6,
+          "teacher_correct": true
+        },
+        {
+          "id": 34891,
+          "loss": 0.5739420056343079,
+          "seconds": 0.1206125000026077,
+          "step": 7,
+          "teacher_correct": true
+        },
+        {
+          "id": 24195,
+          "loss": 15.37771224975586,
+          "seconds": 0.10943466599565,
+          "step": 8,
+          "teacher_correct": true
+        },
+        {
+          "id": 10037,
+          "loss": 14.807966232299805,
+          "seconds": 0.10754770803032443,
+          "step": 9,
+          "teacher_correct": false
+        },
+        {
+          "id": 34643,
+          "loss": 3.0319619178771973,
+          "seconds": 0.12068412505323067,
+          "step": 10,
+          "teacher_correct": false
+        },
+        {
+          "id": 31599,
+          "loss": 0.07472188770771027,
+          "seconds": 0.10681358398869634,
+          "step": 11,
+          "teacher_correct": true
+        },
+        {
+          "id": 10335,
+          "loss": 17.318721771240234,
+          "seconds": 0.10760137502802536,
+          "step": 12,
+          "teacher_correct": true
+        },
+        {
+          "id": 41340,
+          "loss": 0.09960459172725677,
+          "seconds": 0.10774500004481524,
+          "step": 13,
+          "teacher_correct": false
+        },
+        {
+          "id": 11035,
+          "loss": 3.5940146446228027,
+          "seconds": 0.12109362496994436,
+          "step": 14,
+          "teacher_correct": true
+        },
+        {
+          "id": 8802,
+          "loss": 1.2800847291946411,
+          "seconds": 0.10710541700245813,
+          "step": 15,
+          "teacher_correct": false
+        },
+        {
+          "id": 45222,
+          "loss": 0.07114625722169876,
+          "seconds": 0.10744895902462304,
+          "step": 16,
+          "teacher_correct": true
+        },
+        {
+          "id": 47929,
+          "loss": 7.388286590576172,
+          "seconds": 0.1070201660040766,
+          "step": 17,
+          "teacher_correct": false
+        },
+        {
+          "id": 14488,
+          "loss": 3.352216958999634,
+          "seconds": 0.1220173750189133,
+          "step": 18,
+          "teacher_correct": false
+        },
+        {
+          "id": 4597,
+          "loss": 3.1214041709899902,
+          "seconds": 0.12280087498947978,
+          "step": 19,
+          "teacher_correct": true
+        },
+        {
+          "id": 39840,
+          "loss": 0.025877077132463455,
+          "seconds": 0.10600595799041912,
+          "step": 20,
+          "teacher_correct": true
+        },
+        {
+          "id": 14577,
+          "loss": 22.46126937866211,
+          "seconds": 0.10755520896054804,
+          "step": 21,
+          "teacher_correct": true
+        },
+        {
+          "id": 9018,
+          "loss": 0.03451923653483391,
+          "seconds": 0.16660437500104308,
+          "step": 22,
+          "teacher_correct": true
+        },
+        {
+          "id": 39427,
+          "loss": 0.045931365340948105,
+          "seconds": 0.15503962500952184,
+          "step": 23,
+          "teacher_correct": false
+        },
+        {
+          "id": 9658,
+          "loss": 4.122668266296387,
+          "seconds": 0.10734266700455919,
+          "step": 24,
+          "teacher_correct": true
+        },
+        {
+          "id": 11613,
+          "loss": 0.16996341943740845,
+          "seconds": 0.10699495900189504,
+          "step": 25,
+          "teacher_correct": true
+        },
+        {
+          "id": 31276,
+          "loss": 0.025992991402745247,
+          "seconds": 0.11989758402341977,
+          "step": 26,
+          "teacher_correct": true
+        },
+        {
+          "id": 4261,
+          "loss": 0.46876952052116394,
+          "seconds": 0.12024675001157448,
+          "step": 27,
+          "teacher_correct": true
+        },
+        {
+          "id": 40687,
+          "loss": 0.002736635971814394,
+          "seconds": 0.10816095804329962,
+          "step": 28,
+          "teacher_correct": true
+        },
+        {
+          "id": 9527,
+          "loss": 17.25013542175293,
+          "seconds": 0.10657983302371576,
+          "step": 29,
+          "teacher_correct": true
+        },
+        {
+          "id": 30343,
+          "loss": 5.732783317565918,
+          "seconds": 0.12217700004111975,
+          "step": 30,
+          "teacher_correct": false
+        },
+        {
+          "id": 12659,
+          "loss": 0.09242292493581772,
+          "seconds": 0.10793183301575482,
+          "step": 31,
+          "teacher_correct": true
+        },
+        {
+          "id": 20289,
+          "loss": 0.017555557191371918,
+          "seconds": 0.10704395902575925,
+          "step": 32,
+          "teacher_correct": true
+        }
+      ],
+      "name": "opd",
+      "offline_s": 0,
+      "sampled_tokens": 0,
+      "seed": 123,
+      "steps": 32,
+      "teacher_calls": 32,
+      "teacher_wrong_ids": [
+        10037,
+        34643,
+        41340,
+        8802,
+        47929,
+        14488,
+        39427,
+        30343
+      ],
+      "time_limit": {
+        "after": 106,
+        "before": 106,
+        "changed": [
+          15,
+          21,
+          25,
+          56,
+          94,
+          98,
+          128,
+          160,
+          207,
+          228,
+          255
+        ],
+        "corrected": 3,
+        "delta_pp": 0.0,
+        "n": 195,
+        "paired_bootstrap_pp": [
+          -2.564102564102564,
+          2.564102564102564
+        ],
+        "regressed": 3,
+        "seconds": 1.3562147501506843,
+        "updates": 12
+      },
+      "zero_variance": 0
+    }
+  },
+  "kl_weight": 0.5,
+  "online_budget_s": 1.446353542036377
+}

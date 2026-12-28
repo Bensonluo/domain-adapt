@@ -26,6 +26,10 @@ def main() -> None:
     if summary["config_digest"] != cfg.digest or summary["mode"] != "execution":
         raise ValueError("Run does not match the requested training configuration")
     report = {n: json.loads((root / (n + ".json")).read_text()) for n in runner.plan()}
+    if report["evaluation.benchmark"].get("option_projection") != "float32":
+        raise ValueError(
+            "Cached run predates FP32 option scoring. Use the archived BF16 export."
+        )
     predictions = root / "predictions.jsonl"
     pairs = [json.loads(x) for x in predictions.read_text().splitlines()]
     counts = compare([x["base"] for x in pairs], [x["sft"] for x in pairs])

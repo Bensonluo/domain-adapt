@@ -19,6 +19,8 @@ CODE_PATHS = (
     "week32/tests/test_week32.py",
 )
 COMPLETE_PATHS = (
+    "adaptstack/demo/template.html",
+    "adaptstack/demo/index.html",
     "adaptstack/demo/app.py",
     "adaptstack/demo/Dockerfile",
     "adaptstack/demo/nginx.conf",

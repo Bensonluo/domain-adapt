@@ -1,0 +1,46 @@
+{
+  "correct": {
+    "baseline": [
+      107,
+      106,
+      106,
+      103,
+      111
+    ],
+    "opd-123": [
+      107,
+      105,
+      110,
+      105,
+      107
+    ],
+    "sft-123": [
+      109,
+      105,
+      111,
+      106,
+      108
+    ]
+  },
+  "excluded": [
+    136,
+    151
+  ],
+  "mapping": "displayed index = (original index + shift) mod 5; gold and pred in original order",
+  "n": 193,
+  "option_projection": "float32",
+  "shifts": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_labels": {
+    "A": 5,
+    "B": 3,
+    "C": 11,
+    "D": 7,
+    "E": 6
+  }
+}

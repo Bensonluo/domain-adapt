@@ -19,6 +19,8 @@ CODE_PATHS = (
     "week33/tests/test_week33.py",
 )
 COMPLETE_PATHS = (
+    "paper/main.pdf",
+    "paper/figures/plot.py",
     "adaptstack/CHANGELOG.md",
     "adaptstack/notebooks/sft.ipynb",
     "adaptstack/notebooks/opd.ipynb",

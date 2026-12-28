@@ -1,14 +1,41 @@
 """Score valid letter tokens at the end of the prompt. No reference in model input."""
 
+import math
 from typing import Any
 
 from ..data.pipeline import prompt
 
 
-def score(model: Any, tokenizer: Any, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def letter_logits(hidden: Any, weights: Any) -> Any:
+    """Project only the selected rows. Casting the rounded dot product loses close ranks."""
     import mlx.core as mx
 
-    labels = "ABCDE"
+    return hidden.astype(mx.float32) @ weights.astype(mx.float32).T
+
+
+def prediction(item: Any, gold: str, logits: list[float], labels: str) -> dict[str, Any]:
+    if len(logits) != len(labels) or not all(map(math.isfinite, logits)):
+        raise ValueError(f"Invalid option scores at {item}")
+    best = max(logits)
+    if logits.count(best) != 1:
+        raise ValueError(f"Tied FP32 option scores at {item}")
+    weights = [math.exp(x - best) for x in logits]
+    total = sum(weights)
+    return dict(
+        id=item,
+        gold=gold,
+        pred=labels[logits.index(best)],
+        probs=[round(w / total, 6) for w in weights],
+    )
+
+
+def score(
+    model: Any, tokenizer: Any, rows: list[dict[str, Any]], labels: str = "ABCDE"
+) -> list[dict[str, Any]]:
+    import mlx.core as mx
+
+    if any(sorted(r["option"]) != list(labels) or r["answer"] not in labels for r in rows):
+        raise ValueError("Unexpected label set")
     ids = [tokenizer.encode(k, add_special_tokens=False) for k in labels]
     if any(len(i) != 1 for i in ids):
         raise ValueError("Each answer label must be one token")
@@ -34,13 +61,9 @@ def score(model: Any, tokenizer: Any, rows: list[dict[str, Any]]) -> list[dict[s
         last = mx.array([len(x) - 1 for x, _ in batch])
         hidden = model.model(tokens)[mx.arange(len(batch)), last]
         head = model.model.embed_tokens if model.args.tie_word_embeddings else model.lm_head
-        logits = hidden @ head.weight[letters].T
-        probs = mx.softmax(logits.astype(mx.float32), axis=-1).tolist()
-        for (_, row), dist in zip(batch, probs, strict=True):
-            pred = labels[dist.index(max(dist))]
-            results.append(
-                dict(id=row["id"], gold=row["answer"], pred=pred, probs=[round(x, 6) for x in dist])
-            )
+        logits = letter_logits(hidden, head.weight[letters]).tolist()
+        for (_, row), values in zip(batch, logits, strict=True):
+            results.append(prediction(row["id"], row["answer"], values, labels))
     return sorted(results, key=lambda x: x["id"])
 
 

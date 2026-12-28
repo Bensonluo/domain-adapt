@@ -10,15 +10,16 @@
     "teacher": "models/adaptstack/Qwen2.5-3B-Instruct"
   },
   "counts": {
-    "after": 104,
-    "before": 106,
+    "after": 105,
+    "before": 109,
     "corrected": 0,
     "n": 195,
-    "regressed": 2
+    "regressed": 4
   },
   "end_sha256": "a86b04ff68e854abf97f582667853a8e20232daf027ed0e97d61321a33bbc172",
   "ended": 8,
   "objective": "mean conditional KL(student || teacher) per sampled completion",
+  "option_projection": "float32",
   "peak_bytes": 10654861000,
   "start_sha256": "6a1e0cafafe47994a29bcd655d7615c796b9530039cee2d46009971988a4e5fe",
   "teacher_frozen": true,

@@ -1,0 +1,25 @@
+# Shared loss settings. The local MLX loop reads these two verl distillation overrides.
+distillation:
+  enabled: true
+  teacher_models:
+    teacher_model:
+      model_path: models/adaptstack/Qwen2.5-3B-Instruct
+      inference:
+        name: vllm
+        tensor_model_parallel_size: 1
+        max_model_len: 768
+  distillation_loss:
+    loss_mode: forward_kl_topk
+    topk: 20
+    use_policy_gradient: false
+    use_task_rewards: false
+    loss_max_clamp: null
+    log_prob_min_clamp: null
+# Local replay parameters, separate from the verl overrides.
+local:
+  pg_override: {loss_mode: k1, use_policy_gradient: true}
+  seed: 123
+  max_new_tokens: 32
+  steps: 4
+  checkpoint_after: 2
+  learning_rate: 0.00005

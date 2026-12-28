@@ -1,0 +1,9 @@
+# Chosen before reading any transfer scores. No selection across development runs.
+medical_opd: week24_opd
+legal_config: legal.yaml
+legal_subjects: [college_law, professional_law, international_law]
+general_subjects: [world_history, computer_science]
+legal_fit_split: dev
+evaluation_split: test
+answer_set: ABCD
+legal_cap: 32

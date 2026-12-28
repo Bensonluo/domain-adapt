@@ -19,6 +19,16 @@ CODE_PATHS = (
     "week27/tests/test_week27.py",
 )
 COMPLETE_PATHS = (
+    "week27/rotation.py",
+    "results/week27_methods/projection.csv",
+    "results/week27_methods/ties.csv",
+    "results/week27_methods/rotation.json",
+    "results/week27_methods/rotation_predictions.jsonl",
+    "results/week27_methods/reselect_predictions.jsonl",
+    "results/week27_methods/reselect.json",
+    "results/week27_methods/refresh.json",
+    "adaptstack/src/adaptstack/training/distill/trials.py",
+    "adaptstack/src/adaptstack/training/distill/local.py",
     "adaptstack/experiments/week27_methods.yaml",
     "results/week27_methods/predictions.jsonl",
     "results/week27_methods/statistics.json",

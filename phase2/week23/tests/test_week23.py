@@ -1,6 +1,7 @@
-"""Check split boundaries and paired scoring without a model runtime."""
+"""Check split boundaries and paired scoring with optional MLX coverage."""
 
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -74,3 +75,21 @@ class Week23Tests(unittest.TestCase):
         self.assertEqual(
             len(set(data["train_ids"])), len(result["training.sft"]["loss"])
         )
+
+    def test_invalid_or_tied_logits(self):
+        from adaptstack.eval.pipeline import prediction
+
+        for scores in ([1, 1], [0, float("nan")], [1, float("inf")], [1]):
+            with self.assertRaises(ValueError):
+                prediction(1, "A", scores, "AB")
+
+    @unittest.skipUnless(os.getenv("ADAPTSTACK_METAL") == "1", "MLX Metal")
+    def test_cast_before_projection(self):
+        import mlx.core as mx
+        from adaptstack.eval.pipeline import letter_logits, prediction
+
+        hidden = mx.array([[1, 1]], dtype=mx.bfloat16)
+        weights = mx.array([[1, 0], [1, 0.001]], dtype=mx.bfloat16)
+        self.assertEqual((hidden @ weights.T).tolist(), [[1, 1]])
+        scores = letter_logits(hidden, weights).tolist()[0]
+        self.assertEqual(prediction(1, "B", scores, "AB")["pred"], "B")

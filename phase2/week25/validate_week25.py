@@ -19,6 +19,8 @@ CODE_PATHS = (
     "week25/tests/test_week25.py",
 )
 COMPLETE_PATHS = (
+    "results/week25_serving/top20.json",
+    "week25/serve.sh",
     "adaptstack/src/adaptstack/inference/vllm_deploy/runner.py",
     "results/week25_serving/parity.json",
 )

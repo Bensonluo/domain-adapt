@@ -1,0 +1,3 @@
+controls: [opd, grpo]
+hybrid_kl_weight: 0.5
+reward: exact_letter
