@@ -1,0 +1,11 @@
+{
+  "seed": 123,
+  "arm": "warm",
+  "updates": 60,
+  "bs": 4,
+  "lr": 0.001,
+  "adapter": "89f15c9b72d14d98e7368e3c3020480a2addd8d867785e4ca3ace814c439f2b9",
+  "initial": "sft",
+  "teacher": null,
+  "guide_mass": 1
+}

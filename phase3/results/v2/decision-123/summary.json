@@ -1,0 +1,11 @@
+{
+  "seed": 123,
+  "arm": "decision",
+  "updates": 24,
+  "bs": 4,
+  "lr": 0.00025,
+  "adapter": "d2fc11185d5c984f4c69c332ea15ce390aa630f03ffaccd872ce41528e0a1363",
+  "initial": "89f15c9b72d14d98e7368e3c3020480a2addd8d867785e4ca3ace814c439f2b9",
+  "teacher": "models/adaptstack/Qwen2.5-3B-Instruct",
+  "guide_mass": 0.8
+}

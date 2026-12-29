@@ -1,0 +1,11 @@
+{
+  "seed": 456,
+  "arm": "repair",
+  "updates": 24,
+  "bs": 4,
+  "lr": 0.00025,
+  "adapter": "147f783796c45d477b12900fd252e7e09c784dd8fed8b132559e9d9a4498d573",
+  "initial": "89f15c9b72d14d98e7368e3c3020480a2addd8d867785e4ca3ace814c439f2b9",
+  "teacher": null,
+  "guide_mass": 1
+}

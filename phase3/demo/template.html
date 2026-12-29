@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdaptStack · 证据核对实验室</title>
+<style>
+:root{color-scheme:light;--ink:#182f35;--mint:#09695b;--red:#a83924;--line:#d5dedb}
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:36px 24px 60px}
+header{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+h1,h2,p{margin:0 0 .55em}h1{font-size:clamp(26px,5vw,42px);line-height:1.25;letter-spacing:-.035em;margin:12px 0}
+h2{font-size:19px}small,label,.hint{font-size:13px;color:#4a6464}small{font:600 12px ui-monospace,monospace;letter-spacing:.08em}
+select,button{font:inherit;color:inherit;border:1px solid #a0b5b0;background:white;min-height:43px;border-radius:8px;padding:6px 10px;max-width:100%}
+label{display:flex;flex-direction:column;gap:4px}select{font-size:15px;color:var(--ink)}button{cursor:pointer;background:var(--mint);color:white;border-color:var(--mint)}
+button:hover{background:#034b43}button:disabled{opacity:.45;cursor:default}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end}nav label{min-width:130px;flex:1}
+#question{background:var(--ink);color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+#question small{color:#a8dacf}.docs{display:flex;flex-wrap:wrap;gap:5px 20px;font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article,.cost{border:1px solid var(--line);border-radius:14px;background:white;min-width:0;padding:20px}
+article label select{width:100%}.good,.bad{padding:10px 14px;margin:16px 0;border-radius:9px;background:#def3ec;color:var(--mint);font-weight:600}
+.bad{background:#fceae1;color:var(--red)}ol{padding-left:22px;margin:0}li{padding:4px 0 10px 6px}
+li::marker{color:#53726d;font-weight:600}.flag{color:var(--red);font-weight:700}
+.cost{margin-top:24px}.bar{display:grid;grid-template-columns:100px 1fr 56px 90px;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+.bar div{background:#eff4f2;border-radius:6px;overflow:hidden}.bar i{background:#298776;display:block;height:14px}
+@media(max-width:660px){.cols{grid-template-columns:1fr}main{padding:24px 14px}.bar{grid-template-columns:76px 1fr 34px 64px;gap:5px;font-size:12px}.cost,article{padding:14px}nav{gap:8px}}
+</style>
+<main>
+<header><div><small>ADAPTSTACK / 03　·　TRAJECTORY REPLAY</small>
+<h1>一次超时之后，模型做了什么？</h1>
+<p class="hint">第一轮 60 道开发题 · 第二轮 72 道配对请求 · 固定种子 123 的轨迹回放</p></div>
+<button id="reset">回到超时案例</button></header>
+<nav>
+<label>初检条件<select id="kind"></select></label>
+<label>结果变化<select id="filter"><option value="all">全部</option><option value="up">从错到对</option><option value="down">从对到错</option><option value="same">正误不变</option></select></label>
+<label>任务<select id="item"></select></label><button id="next">下一题 →</button><button id="swap">交换两组</button>
+</nav>
+<section id="question" aria-live="polite"></section>
+<div class="cols"><article><label>起点<select id="left"></select></label><div id="a"></div></article>
+<article><label>对照<select id="right"></select></label><div id="b"></div></article></div>
+<p id="counts" class="hint" aria-live="polite"></p>
+<p class="hint">目录展示全部候选，模型只能看到初检命中与随后读取的正文。红字标记第一次偏离最短查证路径的位置，额外读取也可能成功。替换类干预基于 Phase 2 SFT，目录补检与首次读取校正基于多轮示范模型。训练组均取种子 123。</p>
+<section class="cost" id="paired">
+<small>V2　/　同一目录，四种请求</small>
+<h2>读错以后，下一步查哪里？</h2>
+<p class="hint">18 个保留目录 · 训练与推理种子 123 · 选择同一编号组的四个请求可观察目标变化。A–D 查主记录，I、J 查附页。F 表示空缺，G 封存，H 同级冲突。E 后接来源编号和区码。</p>
+<nav><label>请求<select id="pair"></select></label><label>首读条件<select id="start"></select></label><label>对照检查点<select id="arm"></select></label></nav>
+<h2 id="pairQuestion"></h2><p id="directory" class="hint"></p>
+<div class="cols"><article><b>示范起点</b><div id="basePath"></div></article><article><b id="armTitle"></b><div id="armPath"></div></article></div>
+<p id="pairCounts" class="hint" aria-live="polite"></p>
+<p class="hint">指定首读保留工具返回，占用一次读取额度。外部补查组仅在首读错误时指定第二次读取，其余续写由学生生成。完整的三个训练种子与两次抽样见 <a href="../week38/README.md">Week 38</a>。</p></section>
+<section class="cost"><h2>第一轮同一批保留任务，换一条推理路径</h2>
+<p class="hint">100 题 · 条形长度为成功比例 · 右侧为成功数与共享负载下的首轮 P95 秒数。按所选分支的实测时长相加，不含外部网络与排队。隔离复测中，小模型、重试与 3B 的 P95 分别为 0.340、0.626 和 0.674 秒。</p>
+<div id="bars"></div>
+<p class="hint" id="baseline" style="margin-top:18px"></p></section>
+</main>
+<script>
+const data=/*DATA*/, el=id=>document.getElementById(id), tasks=data.tasks;
+const kinds={all:'全部条件',clean:'有效正文',stale:'旧版本',conflict:'新旧并存',timeout:'超时',empty:'无命中',neighbor:'相邻站点'};
+const why={ok:'核对成功',unverified:'缺少目标正文',early_stop:'有值却拒答',citation:'引用错误',missing:'字段缺失却提交',budget:'超出读取预算',value:'区码错误',no_followup:'未按指针复核',disposition:'处置不符',timeout:'超时后未复核'};
+const routes={small:'小模型',strong:'3B 教师',retry:'重新采样',lookup:'补充检索',escalate:'转交 3B',hybrid:'分流'};
+function fill(id,entries){el(id).replaceChildren(...entries.map(([k,v])=>new Option(v,k)))}
+fill('kind',Object.entries(kinds));
+for(const side of ['left','right'])fill(side,Object.keys(tasks[0].choices).map(x=>[x,x]));
+const get=id=>el(id).value;
+function draw(t,key){
+ const r=t.choices[key],seen=new Set(r.seen),list=[((key==='替换初检'||(key==='目录补检'&&!t.choices['多轮示范'].seen.includes(t.slot)))?'[干预] ':'')+'初检 · '+(r.seen.map(i=>t.docs[i-1]).join('，')||kinds[t.kind])];
+ let flagged=false;
+ r.seq.forEach((a,j)=>{
+  const i='ABC'.indexOf(a)+1, forced=(j===0&&(['替换首次动作','对照读错'].includes(key)||(key==='首次读取校正'&&a!==t.choices['多轮示范'].seq[0])))||(j===r.seq.length-1&&key==='重填终态');
+  const wrong=i?i!==t.slot:!seen.has(t.slot)||r.why!=='ok';
+  const text=i?(j>=6?'第七次读取被拦截':'读取 · '+t.docs[i-1]):a==='D'?'拒答 · 声明字段缺失':'提交 · 引用 '+a[1]+' 号，区码 '+a[2];
+  list.push((wrong&&!flagged?'<span class="flag">偏离 · </span>':'')+(forced?'[干预] ':'')+text);
+  if(i&&j<6)seen.add(i); flagged||=wrong;
+ });
+ return '<div class="'+(r.why==='ok'?'good':'bad')+'">'+why[r.why]+' · '+r.seq.join(' → ')+'</div><ol>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ol>'
+}
+function show(){
+ const t=tasks.find(x=>x.id===get('item'));
+ el('question').innerHTML=t?'<small>'+t.id+' / '+kinds[t.kind]+'</small><h2>核对 '+t.site+' v'+t.v+' 的归档区</h2><div class="docs">'+t.docs.map(x=>'<span>'+x+'</span>').join('')+'</div>':'当前筛选下没有任务。请切换条件或交换两组。';
+ for(const [id,key] of [['a','left'],['b','right']])el(id).innerHTML=t?draw(t,get(key)):'';
+}
+function refresh(){
+ const old=get('item'),pool=tasks.filter(t=>get('kind')==='all'||t.kind===get('kind'));
+ const ok=(t,id)=>t.choices[get(id)].why==='ok';
+ const delta=t=>Number(ok(t,'right'))-Number(ok(t,'left'));
+ const selected=pool.filter(t=>get('filter')==='all'||delta(t)===({up:1,down:-1,same:0})[get('filter')]);
+ fill('item',selected.map(t=>[t.id,t.id]));if(selected.some(t=>t.id===old))el('item').value=old;
+ el('next').disabled=!selected.length;
+ el('counts').textContent='当前条件共 '+pool.length+' 题，起点成功 '+pool.filter(t=>ok(t,'left')).length+' 题，对照成功 '+pool.filter(t=>ok(t,'right')).length+' 题。改善 '+pool.filter(t=>delta(t)>0).length+' 题，退化 '+pool.filter(t=>delta(t)<0).length+' 题。筛选后 '+selected.length+' 题。';
+ show()
+}
+function reset(){
+ el('kind').value=el('filter').value='all';el('left').selectedIndex=0;el('right').value='替换首次动作';
+ refresh();el('item').value='dev-028';show()
+}
+for(const id of ['left','right','filter','kind'])el(id).onchange=refresh;
+el('item').onchange=show;el('next').onclick=()=>{const s=el('item');s.selectedIndex=(s.selectedIndex+1)%s.length;show()};
+el('swap').onclick=()=>{const a=get('left');el('left').value=get('right');el('right').value=a;refresh()};
+el('reset').onclick=reset;
+fill('pair',data.paired.map(t=>[t.id,t.id]));
+fill('start',[['natural','自然运行'],['right','指定正确'],['wrong1','错读 · 顺移一位'],['wrong2','错读 · 顺移两位'],['wrong3','错读 · 顺移三位']]);
+fill('arm',Object.keys(data.paired[0].choices.natural).slice(1).map(a=>[a,a]));
+el('pair').value='test-02-0';el('start').value='wrong1';
+function drawPair(){
+ const item=data.paired.find(t=>t.id===get('pair')),mode=get('start'),arm=get('arm');
+ el('pairQuestion').textContent=item.question;el('directory').textContent=item.directory;el('armTitle').textContent=arm;
+ for(const [id,label] of [['basePath','示范起点'],['armPath',arm]]){
+  const p=item.choices[mode][label],list=p.tools.map(([a,b],i)=>'<li>'+(!i&&mode!=='natural'?'指定首读 · ':i===1&&p.forced?'外部补查 · ':'')+a+' 返回 '+b+'</li>');
+  el(id).innerHTML='<div class="'+(p.why==='ok'?'good':'bad')+'">'+why[p.why]+' · '+p.seq.join(' → ')+'</div><ol>'+list.join('')+'</ol>';
+ }
+ const wins=a=>data.paired.filter(t=>t.choices[mode][a].why==='ok').length;
+ el('pairCounts').textContent='相同首读条件下，示范起点完成 '+wins('示范起点')+'/72，对照完成 '+wins(arm)+'/72。';
+}
+for(const id of ['pair','start','arm'])el(id).onchange=drawPair;
+drawPair();
+el('baseline').textContent='补测 · 同一批保留题的目录可唯一匹配，字段格式固定。直接按规则解析完成 '+data.baseline.ok+'/'+data.baseline.n+' 题，额外读取 '+data.baseline.reads+' 次，无模型调用。该组未测时延。';
+el('bars').innerHTML=data.cost.map(r=>'<div class="bar"><span>'+routes[r.policy]+'</span><div><i style="width:'+r.ok+'%"></i></div><b>'+r.ok+'</b><span>'+r.p95.toFixed(3)+' s</span></div>').join('');
+reset();
+</script>
+</html>

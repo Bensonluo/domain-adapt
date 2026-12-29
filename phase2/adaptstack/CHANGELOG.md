@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0rc1 · local candidate
+
+- Added a synthetic evidence registry with alternative valid read paths and an auditable terminal-state scorer.
+- Added MLX rollout and conditional KL training over constrained action tokens. The policy and teacher can receive different evidence. Only generated actions enter the loss.
+- Added [paired replays, routing comparisons and recovery checks](../../phase3/README.md) in the research workspace. [Installation and licensing](../../phase3/week43/README.md) cover the local wheel and the separate model dependencies.
+
 ## 0.1.0.dev0 · local research build
 
 - Added Qwen2.5 LoRA adaptation and response-only online distillation on MLX. The data split, adapter and prediction IDs link the experiments to Week 23.

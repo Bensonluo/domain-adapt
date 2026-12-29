@@ -13,6 +13,13 @@ behavior belongs in configuration and plugins rather than orchestration code.
 > See the [baseline](../week23/README.md) and [OPD run](../week24/README.md)
 > for model paths, commands, measured results and scope.
 
+### Multi-turn evidence checks · 0.2.0rc1
+
+The local candidate adds a synthetic registry, a terminal-state scorer and an MLX
+policy for constrained tool calls. The [experiment index](../../phase3/README.md)
+links the raw trials, paired interventions, notebooks and technical supplement.
+For the isolated scoring path, see the [wheel smoke test](../../phase3/week43/README.md).
+
 ## Why AdaptStack?
 
 General training frameworks answer “can this model be trained?” AdaptStack

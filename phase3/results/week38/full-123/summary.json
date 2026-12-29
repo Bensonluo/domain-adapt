@@ -1,0 +1,19 @@
+{
+  "arm": "full",
+  "seed": 123,
+  "steps": 32,
+  "bs": 2,
+  "lr": 0.00025,
+  "initial": "runs/adaptstack/p3/demo-123.safetensors",
+  "adapter": "a2dd77788299f0cf8c467d84aa5fe4d2f0baf53ed0d99bf7b8bc4e5c84cd800f",
+  "peak_bytes": 9762510950,
+  "reasons": {
+    "missing": 2,
+    "unverified": 40,
+    "ok": 5,
+    "early_stop": 13
+  },
+  "extra": false,
+  "teacher": "teacher",
+  "version": 32
+}

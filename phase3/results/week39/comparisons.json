@@ -1,0 +1,3343 @@
+{
+  "demo": {
+    "attempts": 180,
+    "ok": 53,
+    "field_only": 56,
+    "first": 16,
+    "always": 5,
+    "ever": 32,
+    "requests": 332,
+    "requests_per_success": 6.264150943396227,
+    "errors": {
+      "missing": 11,
+      "unverified": 91,
+      "ok": 53,
+      "citation": 23,
+      "early_stop": 2
+    }
+  },
+  "frozen": {
+    "n": 60,
+    "before": 16,
+    "after": 16,
+    "gain": 0,
+    "loss": 0,
+    "interval_pp": [
+      0.0,
+      0.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 9,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 5,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 11,
+        "seen": 3
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      }
+    },
+    "wrong_first": 33,
+    "corrected_after_wrong": 0,
+    "recovered": 7,
+    "calls": 48,
+    "stops": 5
+  },
+  "frozen-fp32": {
+    "n": 60,
+    "before": 16,
+    "after": 16,
+    "gain": 0,
+    "loss": 0,
+    "interval_pp": [
+      0.0,
+      0.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 9,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 5,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 11,
+        "seen": 3
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      }
+    },
+    "wrong_first": 33,
+    "corrected_after_wrong": 0,
+    "recovered": 7,
+    "calls": 48,
+    "stops": 6
+  },
+  "defer-123": {
+    "n": 60,
+    "before": 16,
+    "after": 9,
+    "gain": 6,
+    "loss": 13,
+    "interval_pp": [
+      -25.0,
+      1.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 3,
+        "gain": 2,
+        "loss": 3,
+        "interval_pp": [
+          -50.0,
+          30.0
+        ],
+        "reads": 14,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 4,
+        "gain": 2,
+        "loss": 3,
+        "interval_pp": [
+          -50.0,
+          30.0
+        ],
+        "reads": 7,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 10,
+        "seen": 4
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 14,
+        "seen": 5
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 11,
+        "seen": 3
+      }
+    },
+    "wrong_first": 24,
+    "corrected_after_wrong": 4,
+    "recovered": 2,
+    "calls": 64,
+    "stops": 18,
+    "train": {
+      "active": 157,
+      "total": 157,
+      "calls": 75,
+      "mean_kl": 1.6776533798806985,
+      "unseen": 54,
+      "teacher_stop": 0.1581893752756795,
+      "exact_read": 0.35892439999238207,
+      "sampled_stop": 23,
+      "first_norm": 1.5579049587249756,
+      "skipped": 0
+    }
+  },
+  "defer-456": {
+    "n": 60,
+    "before": 16,
+    "after": 9,
+    "gain": 7,
+    "loss": 14,
+    "interval_pp": [
+      -26.67,
+      1.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 11,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 3
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 4,
+        "gain": 2,
+        "loss": 3,
+        "interval_pp": [
+          -50.0,
+          30.0
+        ],
+        "reads": 10,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 9,
+        "seen": 4
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 2,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          40.0
+        ],
+        "reads": 15,
+        "seen": 5
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 12,
+        "seen": 5
+      }
+    },
+    "wrong_first": 21,
+    "corrected_after_wrong": 6,
+    "recovered": 4,
+    "calls": 65,
+    "stops": 19,
+    "train": {
+      "active": 204,
+      "total": 204,
+      "calls": 110,
+      "mean_kl": 1.8313516200903583,
+      "unseen": 65,
+      "teacher_stop": 0.08940811583109262,
+      "exact_read": 0.42025009544584185,
+      "sampled_stop": 21,
+      "first_norm": 1.2414662837982178,
+      "skipped": 0
+    }
+  },
+  "defer-789": {
+    "n": 60,
+    "before": 16,
+    "after": 7,
+    "gain": 5,
+    "loss": 14,
+    "interval_pp": [
+      -28.33,
+      -1.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 3,
+        "gain": 3,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          40.0
+        ],
+        "reads": 4,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 2,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 2,
+        "seen": 2
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 0
+      }
+    },
+    "wrong_first": 9,
+    "corrected_after_wrong": 0,
+    "recovered": 1,
+    "calls": 13,
+    "stops": 34,
+    "train": {
+      "active": 197,
+      "total": 197,
+      "calls": 112,
+      "mean_kl": 1.446229611556542,
+      "unseen": 73,
+      "teacher_stop": 0.14756352224424432,
+      "exact_read": 0.39003885764475554,
+      "sampled_stop": 20,
+      "first_norm": 1.829357624053955,
+      "skipped": 0
+    }
+  },
+  "fp32-full": {
+    "n": 60,
+    "before": 16,
+    "after": 5,
+    "gain": 3,
+    "loss": 14,
+    "interval_pp": [
+      -31.67,
+      -6.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 2,
+        "gain": 2,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          30.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 0,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 0,
+    "stops": 48,
+    "train": {
+      "active": 103,
+      "total": 103,
+      "calls": 5,
+      "mean_kl": 0.5486851253555817,
+      "unseen": 42,
+      "teacher_stop": 0.8946761197557429,
+      "exact_read": 0.06168038099851748,
+      "sampled_stop": 38,
+      "first_norm": 1.4552605152130127,
+      "skipped": 0
+    }
+  },
+  "fp32-gate": {
+    "n": 60,
+    "before": 16,
+    "after": 4,
+    "gain": 2,
+    "loss": 14,
+    "interval_pp": [
+      -31.67,
+      -8.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 1
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 1,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 2,
+    "stops": 41,
+    "train": {
+      "active": 69,
+      "total": 87,
+      "calls": 5,
+      "mean_kl": 0.6273059738880914,
+      "unseen": 42,
+      "teacher_stop": 0.8946761197557429,
+      "exact_read": 0.06168038099851748,
+      "sampled_stop": 38,
+      "first_norm": 2.889462947845459,
+      "skipped": 0
+    }
+  },
+  "full-123": {
+    "n": 60,
+    "before": 16,
+    "after": 5,
+    "gain": 3,
+    "loss": 14,
+    "interval_pp": [
+      -31.67,
+      -6.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 2,
+        "gain": 2,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          30.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 1,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 1,
+    "stops": 41,
+    "train": {
+      "active": 103,
+      "total": 103,
+      "calls": 5,
+      "mean_kl": 0.5184645441550653,
+      "unseen": 41,
+      "teacher_stop": 0.9198724256101541,
+      "exact_read": 0.03862586768756467,
+      "sampled_stop": 37,
+      "first_norm": 1.528944969177246,
+      "skipped": 0
+    }
+  },
+  "full-456": {
+    "n": 60,
+    "before": 16,
+    "after": 4,
+    "gain": 3,
+    "loss": 15,
+    "interval_pp": [
+      -33.33,
+      -8.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 2,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          30.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 1,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 1,
+    "stops": 49,
+    "train": {
+      "active": 93,
+      "total": 93,
+      "calls": 3,
+      "mean_kl": 0.6435662101834051,
+      "unseen": 39,
+      "teacher_stop": 0.8973335026881287,
+      "exact_read": 0.024257582797779318,
+      "sampled_stop": 36,
+      "first_norm": 2.8530941009521484,
+      "skipped": 0
+    }
+  },
+  "full-789": {
+    "n": 60,
+    "before": 16,
+    "after": 5,
+    "gain": 3,
+    "loss": 14,
+    "interval_pp": [
+      -31.67,
+      -6.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 2,
+        "gain": 2,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          30.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 0,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 0,
+    "stops": 46,
+    "train": {
+      "active": 99,
+      "total": 99,
+      "calls": 7,
+      "mean_kl": 0.5810114259483538,
+      "unseen": 47,
+      "teacher_stop": 0.9057033085462419,
+      "exact_read": 0.03177803897105672,
+      "sampled_stop": 41,
+      "first_norm": 2.150592803955078,
+      "skipped": 0
+    }
+  },
+  "gate-123": {
+    "n": 60,
+    "before": 16,
+    "after": 4,
+    "gain": 3,
+    "loss": 15,
+    "interval_pp": [
+      -33.33,
+      -6.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 2,
+        "gain": 2,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          30.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 2,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 1
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 1,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 2,
+    "stops": 39,
+    "train": {
+      "active": 69,
+      "total": 91,
+      "calls": 5,
+      "mean_kl": 0.4919648165612117,
+      "unseen": 41,
+      "teacher_stop": 0.9198724256101541,
+      "exact_read": 0.03862586768756467,
+      "sampled_stop": 37,
+      "first_norm": 3.064204216003418,
+      "skipped": 0
+    }
+  },
+  "gate-456": {
+    "n": 60,
+    "before": 16,
+    "after": 6,
+    "gain": 3,
+    "loss": 13,
+    "interval_pp": [
+      -28.33,
+      -5.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 2,
+        "gain": 2,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          30.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 4,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 1,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 1,
+    "stops": 45,
+    "train": {
+      "active": 70,
+      "total": 94,
+      "calls": 6,
+      "mean_kl": 0.4757379494607449,
+      "unseen": 39,
+      "teacher_stop": 0.8973335026881287,
+      "exact_read": 0.024257582797779318,
+      "sampled_stop": 36,
+      "first_norm": 4.259171485900879,
+      "skipped": 0
+    }
+  },
+  "gate-789": {
+    "n": 60,
+    "before": 16,
+    "after": 4,
+    "gain": 3,
+    "loss": 15,
+    "interval_pp": [
+      -33.33,
+      -8.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 3,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 2,
+        "loss": 4,
+        "interval_pp": [
+          -60.0,
+          30.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 0
+      }
+    },
+    "wrong_first": 5,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 6,
+    "stops": 47,
+    "train": {
+      "active": 69,
+      "total": 101,
+      "calls": 5,
+      "mean_kl": 0.5779284525500692,
+      "unseen": 45,
+      "teacher_stop": 0.9155100506174171,
+      "exact_read": 0.03828660431447335,
+      "sampled_stop": 41,
+      "first_norm": 3.928088426589966,
+      "skipped": 0
+    }
+  },
+  "base-123": {
+    "n": 60,
+    "before": 16,
+    "after": 7,
+    "gain": 2,
+    "loss": 11,
+    "interval_pp": [
+      -26.67,
+      -3.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 3,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 4,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 0,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 0,
+    "stops": 21,
+    "train": {
+      "active": 155,
+      "total": 155,
+      "calls": 5,
+      "mean_kl": 0.36978224691364076,
+      "unseen": 41,
+      "teacher_stop": 0.977563607256587,
+      "exact_read": 0.0042856654461768525,
+      "sampled_stop": 37,
+      "first_norm": 2.5330710411071777,
+      "skipped": 0
+    }
+  },
+  "base-456": {
+    "n": 60,
+    "before": 16,
+    "after": 3,
+    "gain": 2,
+    "loss": 15,
+    "interval_pp": [
+      -33.33,
+      -10.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 2,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 1,
+        "gain": 1,
+        "loss": 5,
+        "interval_pp": [
+          -80.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 0,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 0,
+    "stops": 26,
+    "train": {
+      "active": 147,
+      "total": 147,
+      "calls": 3,
+      "mean_kl": 0.3712332082696918,
+      "unseen": 39,
+      "teacher_stop": 0.9888594593757238,
+      "exact_read": 0.004313185451349291,
+      "sampled_stop": 36,
+      "first_norm": 2.339479446411133,
+      "skipped": 0
+    }
+  },
+  "base-789": {
+    "n": 60,
+    "before": 16,
+    "after": 4,
+    "gain": 2,
+    "loss": 14,
+    "interval_pp": [
+      -31.67,
+      -8.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 2,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 2,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 0,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 0,
+    "stops": 30,
+    "train": {
+      "active": 171,
+      "total": 171,
+      "calls": 7,
+      "mean_kl": 0.3910416280033818,
+      "unseen": 45,
+      "teacher_stop": 0.9672513029641575,
+      "exact_read": 0.007655244715149618,
+      "sampled_stop": 40,
+      "first_norm": 1.978175401687622,
+      "skipped": 0
+    }
+  },
+  "baseplus-123": {
+    "n": 60,
+    "before": 16,
+    "after": 2,
+    "gain": 2,
+    "loss": 16,
+    "interval_pp": [
+      -35.04,
+      -11.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 1,
+        "gain": 1,
+        "loss": 5,
+        "interval_pp": [
+          -80.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 0,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 0,
+    "stops": 32,
+    "train": {
+      "active": 132,
+      "total": 132,
+      "calls": 6,
+      "mean_kl": 0.4384773545757388,
+      "unseen": 41,
+      "teacher_stop": 0.9405428528694845,
+      "exact_read": 0.006681784280439521,
+      "sampled_stop": 37,
+      "first_norm": 2.2497384548187256,
+      "skipped": 0
+    }
+  },
+  "baseplus-456": {
+    "n": 60,
+    "before": 16,
+    "after": 2,
+    "gain": 2,
+    "loss": 16,
+    "interval_pp": [
+      -35.04,
+      -11.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 1,
+        "gain": 1,
+        "loss": 5,
+        "interval_pp": [
+          -80.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 1,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 1,
+    "stops": 31,
+    "train": {
+      "active": 117,
+      "total": 117,
+      "calls": 3,
+      "mean_kl": 0.4644595480754844,
+      "unseen": 39,
+      "teacher_stop": 0.975273079979114,
+      "exact_read": 0.009567051848325018,
+      "sampled_stop": 36,
+      "first_norm": 2.207643508911133,
+      "skipped": 0
+    }
+  },
+  "baseplus-789": {
+    "n": 60,
+    "before": 16,
+    "after": 2,
+    "gain": 2,
+    "loss": 16,
+    "interval_pp": [
+      -35.04,
+      -11.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 1,
+        "gain": 1,
+        "loss": 5,
+        "interval_pp": [
+          -80.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 0,
+        "seen": 0
+      }
+    },
+    "wrong_first": 0,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 0,
+    "stops": 41,
+    "train": {
+      "active": 125,
+      "total": 125,
+      "calls": 7,
+      "mean_kl": 0.45361335584521295,
+      "unseen": 45,
+      "teacher_stop": 0.9613708817296558,
+      "exact_read": 0.008279926963667902,
+      "sampled_stop": 40,
+      "first_norm": 1.8425798416137695,
+      "skipped": 0
+    }
+  },
+  "externalplus-123": {
+    "n": 60,
+    "before": 16,
+    "after": 13,
+    "gain": 7,
+    "loss": 10,
+    "interval_pp": [
+      -18.33,
+      8.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 2,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          40.0
+        ],
+        "reads": 4,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 3,
+        "gain": 2,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          50.0
+        ],
+        "reads": 4,
+        "seen": 3
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 1
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 3,
+        "seen": 1
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 1,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          30.0
+        ],
+        "reads": 3,
+        "seen": 2
+      }
+    },
+    "wrong_first": 8,
+    "corrected_after_wrong": 2,
+    "recovered": 6,
+    "calls": 20,
+    "stops": 40,
+    "train": {
+      "active": 141,
+      "total": 141,
+      "calls": 34,
+      "mean_kl": 0.760953609825026,
+      "unseen": 48,
+      "teacher_stop": 0.5402366987400455,
+      "exact_read": 0.23621116347203497,
+      "sampled_stop": 34,
+      "first_norm": 1.2518630027770996,
+      "skipped": 0
+    }
+  },
+  "externalplus-456": {
+    "n": 60,
+    "before": 16,
+    "after": 7,
+    "gain": 5,
+    "loss": 14,
+    "interval_pp": [
+      -28.33,
+      -1.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 3,
+        "gain": 2,
+        "loss": 3,
+        "interval_pp": [
+          -50.0,
+          30.0
+        ],
+        "reads": 12,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 10,
+        "seen": 2
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 3,
+        "loss": 5,
+        "interval_pp": [
+          -70.0,
+          30.0
+        ],
+        "reads": 15,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 1
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 4,
+        "seen": 1
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 11,
+        "seen": 4
+      }
+    },
+    "wrong_first": 21,
+    "corrected_after_wrong": 2,
+    "recovered": 1,
+    "calls": 54,
+    "stops": 29,
+    "train": {
+      "active": 168,
+      "total": 168,
+      "calls": 58,
+      "mean_kl": 0.9291485534714801,
+      "unseen": 52,
+      "teacher_stop": 0.4474508361476742,
+      "exact_read": 0.2787535767017219,
+      "sampled_stop": 26,
+      "first_norm": 2.363729476928711,
+      "skipped": 0
+    }
+  },
+  "externalplus-789": {
+    "n": 60,
+    "before": 16,
+    "after": 9,
+    "gain": 8,
+    "loss": 15,
+    "interval_pp": [
+      -26.67,
+      3.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 3,
+        "loss": 3,
+        "interval_pp": [
+          -50.0,
+          50.0
+        ],
+        "reads": 11,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 1,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          30.0
+        ],
+        "reads": 9,
+        "seen": 3
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 2,
+        "gain": 2,
+        "loss": 5,
+        "interval_pp": [
+          -80.0,
+          20.0
+        ],
+        "reads": 16,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 1
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 4,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 2,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          40.0
+        ],
+        "reads": 11,
+        "seen": 4
+      }
+    },
+    "wrong_first": 17,
+    "corrected_after_wrong": 5,
+    "recovered": 3,
+    "calls": 53,
+    "stops": 33,
+    "train": {
+      "active": 178,
+      "total": 178,
+      "calls": 54,
+      "mean_kl": 0.8533556730057417,
+      "unseen": 64,
+      "teacher_stop": 0.5117053088542889,
+      "exact_read": 0.31202108879369916,
+      "sampled_stop": 35,
+      "first_norm": 1.5763306617736816,
+      "skipped": 0
+    }
+  },
+  "fp32-externalplus": {
+    "n": 60,
+    "before": 16,
+    "after": 11,
+    "gain": 3,
+    "loss": 8,
+    "interval_pp": [
+      -20.0,
+      1.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 5,
+        "gain": 2,
+        "loss": 1,
+        "interval_pp": [
+          -20.0,
+          40.0
+        ],
+        "reads": 6,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 4,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 1,
+        "seen": 1
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 2,
+        "seen": 0
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 3,
+        "seen": 1
+      }
+    },
+    "wrong_first": 12,
+    "corrected_after_wrong": 0,
+    "recovered": 3,
+    "calls": 21,
+    "stops": 39,
+    "train": {
+      "active": 154,
+      "total": 154,
+      "calls": 37,
+      "mean_kl": 0.663535094203113,
+      "unseen": 46,
+      "teacher_stop": 0.5555089837390647,
+      "exact_read": 0.22444947853775532,
+      "sampled_stop": 32,
+      "first_norm": 1.2655866146087646,
+      "skipped": 0
+    }
+  },
+  "fp32-self": {
+    "n": 60,
+    "before": 16,
+    "after": 20,
+    "gain": 5,
+    "loss": 1,
+    "interval_pp": [
+      0.0,
+      15.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 1,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          30.0
+        ],
+        "reads": 9,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 8,
+        "gain": 3,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          60.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 3,
+        "gain": 1,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          30.0
+        ],
+        "reads": 10,
+        "seen": 3
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      }
+    },
+    "wrong_first": 33,
+    "corrected_after_wrong": 0,
+    "recovered": 8,
+    "calls": 47,
+    "stops": 6,
+    "train": {
+      "active": 228,
+      "total": 228,
+      "calls": 54,
+      "mean_kl": 0.03216007995580546,
+      "unseen": 57,
+      "teacher_stop": 0.3957794686522041,
+      "exact_read": 0.20655020534238583,
+      "sampled_stop": 22,
+      "first_norm": 4.37870949099306e-06,
+      "skipped": 2
+    }
+  },
+  "fp32-selfplus": {
+    "n": 60,
+    "before": 16,
+    "after": 4,
+    "gain": 2,
+    "loss": 14,
+    "interval_pp": [
+      -31.67,
+      -8.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 7,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 2,
+        "gain": 0,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 2
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 6,
+        "seen": 3
+      }
+    },
+    "wrong_first": 23,
+    "corrected_after_wrong": 1,
+    "recovered": 1,
+    "calls": 38,
+    "stops": 5,
+    "train": {
+      "active": 213,
+      "total": 213,
+      "calls": 39,
+      "mean_kl": 0.549736644023321,
+      "unseen": 54,
+      "teacher_stop": 0.5660840000491589,
+      "exact_read": 0.137500690072085,
+      "sampled_stop": 29,
+      "first_norm": 0.7248191833496094,
+      "skipped": 0
+    }
+  },
+  "self-123": {
+    "n": 60,
+    "before": 16,
+    "after": 18,
+    "gain": 3,
+    "loss": 1,
+    "interval_pp": [
+      -3.33,
+      10.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 1,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          30.0
+        ],
+        "reads": 8,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 7,
+        "gain": 2,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          50.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 11,
+        "seen": 3
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      }
+    },
+    "wrong_first": 32,
+    "corrected_after_wrong": 0,
+    "recovered": 7,
+    "calls": 47,
+    "stops": 8,
+    "train": {
+      "active": 231,
+      "total": 231,
+      "calls": 55,
+      "mean_kl": 0.062475659005601945,
+      "unseen": 57,
+      "teacher_stop": 0.3982646633674832,
+      "exact_read": 0.20554714928699755,
+      "sampled_stop": 21,
+      "first_norm": 0.04639225825667381,
+      "skipped": 0
+    }
+  },
+  "self-456": {
+    "n": 60,
+    "before": 16,
+    "after": 16,
+    "gain": 1,
+    "loss": 1,
+    "interval_pp": [
+      -5.0,
+      5.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 1,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          30.0
+        ],
+        "reads": 9,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 5,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 11,
+        "seen": 3
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      }
+    },
+    "wrong_first": 34,
+    "corrected_after_wrong": 0,
+    "recovered": 7,
+    "calls": 48,
+    "stops": 7,
+    "train": {
+      "active": 226,
+      "total": 226,
+      "calls": 52,
+      "mean_kl": 0.09176392133081893,
+      "unseen": 61,
+      "teacher_stop": 0.45085528002265596,
+      "exact_read": 0.17453265935182571,
+      "sampled_stop": 29,
+      "first_norm": 0.06594272702932358,
+      "skipped": 0
+    }
+  },
+  "self-789": {
+    "n": 60,
+    "before": 16,
+    "after": 18,
+    "gain": 3,
+    "loss": 1,
+    "interval_pp": [
+      -3.33,
+      10.0
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 4,
+        "gain": 1,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          30.0
+        ],
+        "reads": 9,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 1,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 6,
+        "gain": 1,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          30.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 3,
+        "gain": 1,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          30.0
+        ],
+        "reads": 10,
+        "seen": 3
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 8,
+        "seen": 2
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 2,
+        "gain": 0,
+        "loss": 0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "reads": 9,
+        "seen": 2
+      }
+    },
+    "wrong_first": 34,
+    "corrected_after_wrong": 0,
+    "recovered": 8,
+    "calls": 48,
+    "stops": 6,
+    "train": {
+      "active": 225,
+      "total": 225,
+      "calls": 51,
+      "mean_kl": 0.01368795810888211,
+      "unseen": 64,
+      "teacher_stop": 0.40443592007795814,
+      "exact_read": 0.21051664720835106,
+      "sampled_stop": 28,
+      "first_norm": 0.06794670224189758,
+      "skipped": 0
+    }
+  },
+  "selfplus-123": {
+    "n": 60,
+    "before": 16,
+    "after": 2,
+    "gain": 0,
+    "loss": 14,
+    "interval_pp": [
+      -33.37,
+      -13.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 0,
+        "gain": 0,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          -10.0
+        ],
+        "reads": 7,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 4,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 2,
+        "gain": 0,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 2
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 6,
+        "seen": 2
+      }
+    },
+    "wrong_first": 22,
+    "corrected_after_wrong": 0,
+    "recovered": 0,
+    "calls": 34,
+    "stops": 4,
+    "train": {
+      "active": 214,
+      "total": 214,
+      "calls": 36,
+      "mean_kl": 0.5403284851078675,
+      "unseen": 51,
+      "teacher_stop": 0.55692202024454,
+      "exact_read": 0.1388328997783509,
+      "sampled_stop": 28,
+      "first_norm": 0.7494687438011169,
+      "skipped": 0
+    }
+  },
+  "selfplus-456": {
+    "n": 60,
+    "before": 16,
+    "after": 2,
+    "gain": 1,
+    "loss": 15,
+    "interval_pp": [
+      -35.0,
+      -11.67
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 0,
+        "gain": 0,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          -10.0
+        ],
+        "reads": 8,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 4,
+        "seen": 1
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 1,
+        "gain": 0,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          -10.0
+        ],
+        "reads": 5,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 2
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 1,
+        "gain": 1,
+        "loss": 2,
+        "interval_pp": [
+          -40.0,
+          20.0
+        ],
+        "reads": 6,
+        "seen": 3
+      }
+    },
+    "wrong_first": 22,
+    "corrected_after_wrong": 0,
+    "recovered": 1,
+    "calls": 35,
+    "stops": 4,
+    "train": {
+      "active": 212,
+      "total": 212,
+      "calls": 44,
+      "mean_kl": 0.47808437783903673,
+      "unseen": 56,
+      "teacher_stop": 0.5977853655183155,
+      "exact_read": 0.12137629607293222,
+      "sampled_stop": 31,
+      "first_norm": 2.169675827026367,
+      "skipped": 0
+    }
+  },
+  "selfplus-789": {
+    "n": 60,
+    "before": 16,
+    "after": 4,
+    "gain": 2,
+    "loss": 14,
+    "interval_pp": [
+      -31.67,
+      -8.33
+    ],
+    "by_kind": {
+      "clean": {
+        "n": 10,
+        "before": 4,
+        "after": 1,
+        "gain": 1,
+        "loss": 4,
+        "interval_pp": [
+          -70.0,
+          10.0
+        ],
+        "reads": 7,
+        "seen": 10
+      },
+      "stale": {
+        "n": 10,
+        "before": 1,
+        "after": 0,
+        "gain": 0,
+        "loss": 1,
+        "interval_pp": [
+          -30.0,
+          0.0
+        ],
+        "reads": 4,
+        "seen": 2
+      },
+      "conflict": {
+        "n": 10,
+        "before": 5,
+        "after": 3,
+        "gain": 1,
+        "loss": 3,
+        "interval_pp": [
+          -60.0,
+          20.0
+        ],
+        "reads": 4,
+        "seen": 10
+      },
+      "empty": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 2
+      },
+      "timeout": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 7,
+        "seen": 1
+      },
+      "neighbor": {
+        "n": 10,
+        "before": 2,
+        "after": 0,
+        "gain": 0,
+        "loss": 2,
+        "interval_pp": [
+          -50.0,
+          0.0
+        ],
+        "reads": 5,
+        "seen": 1
+      }
+    },
+    "wrong_first": 21,
+    "corrected_after_wrong": 1,
+    "recovered": 0,
+    "calls": 32,
+    "stops": 7,
+    "train": {
+      "active": 214,
+      "total": 214,
+      "calls": 40,
+      "mean_kl": 0.5253552035472103,
+      "unseen": 60,
+      "teacher_stop": 0.578347063367255,
+      "exact_read": 0.1373918153345585,
+      "sampled_stop": 34,
+      "first_norm": 1.1675714254379272,
+      "skipped": 0
+    }
+  }
+}

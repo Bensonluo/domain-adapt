@@ -1,0 +1,74 @@
+{
+  "control": {
+    "n": 180,
+    "before": 15,
+    "after": 15,
+    "gain": 0,
+    "loss": 0,
+    "interval_pp": [
+      0.0,
+      0.0
+    ],
+    "recovered": 0
+  },
+  "lookup": {
+    "n": 180,
+    "before": 15,
+    "after": 71,
+    "gain": 56,
+    "loss": 0,
+    "interval_pp": [
+      23.89,
+      38.89
+    ],
+    "recovered": 45
+  },
+  "action": {
+    "n": 180,
+    "before": 15,
+    "after": 50,
+    "gain": 46,
+    "loss": 11,
+    "interval_pp": [
+      10.0,
+      28.33
+    ],
+    "recovered": 29
+  },
+  "placebo": {
+    "n": 180,
+    "before": 15,
+    "after": 14,
+    "gain": 9,
+    "loss": 10,
+    "interval_pp": [
+      -6.11,
+      5.0
+    ],
+    "recovered": 4
+  },
+  "terminal": {
+    "n": 180,
+    "before": 15,
+    "after": 62,
+    "gain": 47,
+    "loss": 0,
+    "interval_pp": [
+      16.11,
+      36.67
+    ],
+    "recovered": 2
+  },
+  "judge": {
+    "changes": 49,
+    "samples": 71,
+    "first_only": [
+      38,
+      5
+    ],
+    "agreement": [
+      41,
+      16
+    ]
+  }
+}

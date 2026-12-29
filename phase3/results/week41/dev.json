@@ -1,0 +1,308 @@
+{
+  "selected": {
+    "policy": "retry",
+    "threshold": 0,
+    "n": 60,
+    "ok": 29,
+    "covered": 60,
+    "calls": 192,
+    "attempts": 103,
+    "tokens": 376,
+    "strong": 0,
+    "seconds": 75.0674120889671,
+    "p95": 2.4127496312565193,
+    "by_kind": {
+      "conflict": 6,
+      "stale": 4,
+      "empty": 6,
+      "clean": 5,
+      "timeout": 5,
+      "neighbor": 3
+    }
+  },
+  "curves": [
+    {
+      "policy": "small",
+      "threshold": 0,
+      "n": 60,
+      "ok": 16,
+      "covered": 60,
+      "calls": 108,
+      "attempts": 60,
+      "tokens": 216,
+      "strong": 0,
+      "seconds": 42.47778941896104,
+      "p95": 1.263341265199051,
+      "by_kind": {
+        "conflict": 5,
+        "clean": 4,
+        "empty": 2,
+        "timeout": 2,
+        "neighbor": 2,
+        "stale": 1
+      }
+    },
+    {
+      "policy": "strong",
+      "threshold": 0,
+      "n": 60,
+      "ok": 9,
+      "covered": 60,
+      "calls": 67,
+      "attempts": 60,
+      "tokens": 101,
+      "strong": 60,
+      "seconds": 37.15669520603842,
+      "p95": 1.4892047464512865,
+      "by_kind": {
+        "conflict": 4,
+        "clean": 4,
+        "timeout": 1
+      }
+    },
+    {
+      "policy": "retry",
+      "threshold": 0,
+      "n": 60,
+      "ok": 29,
+      "covered": 60,
+      "calls": 192,
+      "attempts": 103,
+      "tokens": 376,
+      "strong": 0,
+      "seconds": 75.0674120889671,
+      "p95": 2.4127496312565193,
+      "by_kind": {
+        "conflict": 6,
+        "stale": 4,
+        "empty": 6,
+        "clean": 5,
+        "timeout": 5,
+        "neighbor": 3
+      }
+    },
+    {
+      "policy": "retry",
+      "threshold": 0.65,
+      "n": 60,
+      "ok": 22,
+      "covered": 60,
+      "calls": 222,
+      "attempts": 120,
+      "tokens": 438,
+      "strong": 0,
+      "seconds": 85.99198917696776,
+      "p95": 2.4127496312565193,
+      "by_kind": {
+        "conflict": 5,
+        "stale": 3,
+        "empty": 5,
+        "clean": 5,
+        "timeout": 3,
+        "neighbor": 1
+      }
+    },
+    {
+      "policy": "retry",
+      "threshold": 0.85,
+      "n": 60,
+      "ok": 22,
+      "covered": 60,
+      "calls": 222,
+      "attempts": 120,
+      "tokens": 438,
+      "strong": 0,
+      "seconds": 85.99198917696776,
+      "p95": 2.4127496312565193,
+      "by_kind": {
+        "conflict": 5,
+        "stale": 3,
+        "empty": 5,
+        "clean": 5,
+        "timeout": 3,
+        "neighbor": 1
+      }
+    },
+    {
+      "policy": "lookup",
+      "threshold": 0,
+      "n": 60,
+      "ok": 23,
+      "covered": 60,
+      "calls": 186,
+      "attempts": 103,
+      "tokens": 368,
+      "strong": 0,
+      "seconds": 75.16063587794633,
+      "p95": 2.4997330502970723,
+      "by_kind": {
+        "stale": 4,
+        "conflict": 6,
+        "timeout": 4,
+        "neighbor": 3,
+        "clean": 4,
+        "empty": 2
+      }
+    },
+    {
+      "policy": "lookup",
+      "threshold": 0.65,
+      "n": 60,
+      "ok": 22,
+      "covered": 60,
+      "calls": 216,
+      "attempts": 120,
+      "tokens": 432,
+      "strong": 0,
+      "seconds": 86.65903783493559,
+      "p95": 2.5609041032003006,
+      "by_kind": {
+        "stale": 4,
+        "conflict": 5,
+        "timeout": 4,
+        "neighbor": 3,
+        "clean": 4,
+        "empty": 2
+      }
+    },
+    {
+      "policy": "lookup",
+      "threshold": 0.85,
+      "n": 60,
+      "ok": 22,
+      "covered": 60,
+      "calls": 216,
+      "attempts": 120,
+      "tokens": 432,
+      "strong": 0,
+      "seconds": 86.65903783493559,
+      "p95": 2.5609041032003006,
+      "by_kind": {
+        "stale": 4,
+        "conflict": 5,
+        "timeout": 4,
+        "neighbor": 3,
+        "clean": 4,
+        "empty": 2
+      }
+    },
+    {
+      "policy": "escalate",
+      "threshold": 0,
+      "n": 60,
+      "ok": 20,
+      "covered": 60,
+      "calls": 155,
+      "attempts": 103,
+      "tokens": 281,
+      "strong": 43,
+      "seconds": 65.16561704297783,
+      "p95": 1.7026194954982197,
+      "by_kind": {
+        "conflict": 6,
+        "clean": 6,
+        "empty": 2,
+        "timeout": 3,
+        "neighbor": 2,
+        "stale": 1
+      }
+    },
+    {
+      "policy": "escalate",
+      "threshold": 0.65,
+      "n": 60,
+      "ok": 9,
+      "covered": 60,
+      "calls": 175,
+      "attempts": 120,
+      "tokens": 317,
+      "strong": 60,
+      "seconds": 79.63448462499946,
+      "p95": 2.4218878441017293,
+      "by_kind": {
+        "conflict": 4,
+        "clean": 4,
+        "timeout": 1
+      }
+    },
+    {
+      "policy": "escalate",
+      "threshold": 0.85,
+      "n": 60,
+      "ok": 9,
+      "covered": 60,
+      "calls": 175,
+      "attempts": 120,
+      "tokens": 317,
+      "strong": 60,
+      "seconds": 79.63448462499946,
+      "p95": 2.4218878441017293,
+      "by_kind": {
+        "conflict": 4,
+        "clean": 4,
+        "timeout": 1
+      }
+    },
+    {
+      "policy": "hybrid",
+      "threshold": 0,
+      "n": 60,
+      "ok": 23,
+      "covered": 60,
+      "calls": 183,
+      "attempts": 103,
+      "tokens": 363,
+      "strong": 2,
+      "seconds": 74.58052491994749,
+      "p95": 2.4997330502970723,
+      "by_kind": {
+        "stale": 4,
+        "conflict": 6,
+        "timeout": 4,
+        "neighbor": 3,
+        "clean": 4,
+        "empty": 2
+      }
+    },
+    {
+      "policy": "hybrid",
+      "threshold": 0.65,
+      "n": 60,
+      "ok": 12,
+      "covered": 60,
+      "calls": 203,
+      "attempts": 120,
+      "tokens": 399,
+      "strong": 19,
+      "seconds": 89.04939250196912,
+      "p95": 2.6924204413477124,
+      "by_kind": {
+        "stale": 3,
+        "conflict": 4,
+        "timeout": 2,
+        "neighbor": 1,
+        "clean": 2
+      }
+    },
+    {
+      "policy": "hybrid",
+      "threshold": 0.85,
+      "n": 60,
+      "ok": 12,
+      "covered": 60,
+      "calls": 203,
+      "attempts": 120,
+      "tokens": 399,
+      "strong": 19,
+      "seconds": 89.04939250196912,
+      "p95": 2.6924204413477124,
+      "by_kind": {
+        "stale": 3,
+        "conflict": 4,
+        "timeout": 2,
+        "neighbor": 1,
+        "clean": 2
+      }
+    }
+  ]
+}

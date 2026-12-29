@@ -1,0 +1,75 @@
+{
+  "base": {
+    "attempts": 180,
+    "ok": 19,
+    "field_only": 50,
+    "first": 4,
+    "always": 3,
+    "ever": 11,
+    "requests": 185,
+    "requests_per_success": 9.736842105263158,
+    "errors": {
+      "missing": 6,
+      "unverified": 119,
+      "value": 2,
+      "citation": 11,
+      "early_stop": 23,
+      "ok": 19
+    }
+  },
+  "sft": {
+    "attempts": 180,
+    "ok": 15,
+    "field_only": 50,
+    "first": 4,
+    "always": 3,
+    "ever": 8,
+    "requests": 193,
+    "requests_per_success": 12.866666666666667,
+    "errors": {
+      "missing": 6,
+      "unverified": 118,
+      "value": 2,
+      "citation": 15,
+      "early_stop": 23,
+      "ok": 15,
+      "budget": 1
+    }
+  },
+  "teacher": {
+    "attempts": 180,
+    "ok": 26,
+    "field_only": 51,
+    "first": 10,
+    "always": 2,
+    "ever": 16,
+    "requests": 207,
+    "requests_per_success": 7.961538461538462,
+    "errors": {
+      "missing": 2,
+      "unverified": 113,
+      "ok": 26,
+      "early_stop": 38,
+      "citation": 1
+    }
+  },
+  "opd": {
+    "attempts": 180,
+    "ok": 19,
+    "field_only": 51,
+    "first": 4,
+    "always": 3,
+    "ever": 11,
+    "requests": 193,
+    "requests_per_success": 10.157894736842104,
+    "errors": {
+      "missing": 6,
+      "unverified": 118,
+      "value": 2,
+      "citation": 12,
+      "early_stop": 22,
+      "ok": 19,
+      "budget": 1
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "defer-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 75,
+    "executed": 73
+  },
+  "defer-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 110,
+    "executed": 104
+  },
+  "defer-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 112,
+    "executed": 109
+  },
+  "demo-123": {
+    "iterations": 40,
+    "skipped": [],
+    "updates": 40,
+    "requested": 133,
+    "executed": 133
+  },
+  "fp32-full": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 5,
+    "executed": 5
+  },
+  "fp32-gate": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 5,
+    "executed": 5
+  },
+  "full-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 5,
+    "executed": 5
+  },
+  "full-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 3,
+    "executed": 3
+  },
+  "full-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 7,
+    "executed": 7
+  },
+  "gate-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 5,
+    "executed": 5
+  },
+  "gate-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 6,
+    "executed": 6
+  },
+  "gate-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 5,
+    "executed": 5
+  },
+  "base-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 5,
+    "executed": 5
+  },
+  "base-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 3,
+    "executed": 3
+  },
+  "base-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 7,
+    "executed": 7
+  },
+  "baseplus-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 6,
+    "executed": 6
+  },
+  "baseplus-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 3,
+    "executed": 3
+  },
+  "baseplus-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 7,
+    "executed": 7
+  },
+  "externalplus-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 34,
+    "executed": 33
+  },
+  "externalplus-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 58,
+    "executed": 58
+  },
+  "externalplus-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 54,
+    "executed": 54
+  },
+  "fp32-externalplus": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 37,
+    "executed": 36
+  },
+  "fp32-self": {
+    "iterations": 32,
+    "skipped": [
+      0,
+      1
+    ],
+    "updates": 30,
+    "requested": 54,
+    "executed": 54
+  },
+  "fp32-selfplus": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 39,
+    "executed": 39
+  },
+  "self-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 55,
+    "executed": 55
+  },
+  "self-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 52,
+    "executed": 52
+  },
+  "self-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 51,
+    "executed": 51
+  },
+  "selfplus-123": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 36,
+    "executed": 36
+  },
+  "selfplus-456": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 44,
+    "executed": 44
+  },
+  "selfplus-789": {
+    "iterations": 32,
+    "skipped": [],
+    "updates": 32,
+    "requested": 40,
+    "executed": 40
+  }
+}

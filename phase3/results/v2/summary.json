@@ -1,0 +1,4159 @@
+{
+  "runs": {
+    "warm": {
+      "natural": {
+        "n": 144,
+        "ok": 80,
+        "first_correct": 102,
+        "wrong_first": 10,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 42,
+          "ok": 80,
+          "citation": 17,
+          "timeout": 2,
+          "budget": 2,
+          "disposition": 1
+        },
+        "by_kind": {
+          "direct": [
+            9,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            11,
+            36
+          ],
+          "link": [
+            29,
+            36
+          ],
+          "empty": [
+            9,
+            12
+          ],
+          "conflict": [
+            10,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 32,
+          "C": 18,
+          "D": 29
+        },
+        "calls": 175
+      },
+      "right": {
+        "n": 144,
+        "ok": 100,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 100,
+          "citation": 32,
+          "timeout": 2,
+          "budget": 9,
+          "disposition": 1
+        },
+        "by_kind": {
+          "direct": [
+            20,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            15,
+            36
+          ],
+          "link": [
+            32,
+            36
+          ],
+          "empty": [
+            10,
+            12
+          ],
+          "conflict": [
+            11,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 18,
+          "B": 32,
+          "C": 21,
+          "D": 29
+        },
+        "calls": 238
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 405,
+          "budget": 27
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 729
+      }
+    },
+    "fixed-123": {
+      "natural": {
+        "n": 144,
+        "ok": 11,
+        "first_correct": 22,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 122,
+          "timeout": 6,
+          "ok": 11,
+          "citation": 5
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            36
+          ],
+          "locked": [
+            5,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            2,
+            12
+          ],
+          "conflict": [
+            2,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 3,
+          "C": 8,
+          "D": 0
+        },
+        "calls": 23
+      },
+      "right": {
+        "n": 144,
+        "ok": 47,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 47,
+          "timeout": 32,
+          "no_followup": 34,
+          "citation": 18,
+          "disposition": 13
+        },
+        "by_kind": {
+          "direct": [
+            11,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            1,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            12,
+            12
+          ],
+          "conflict": [
+            11,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 7,
+          "B": 17,
+          "C": 15,
+          "D": 8
+        },
+        "calls": 151
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 430,
+          "budget": 2
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 452
+      }
+    },
+    "fixed-456": {
+      "natural": {
+        "n": 144,
+        "ok": 21,
+        "first_correct": 49,
+        "wrong_first": 1,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 95,
+          "timeout": 15,
+          "citation": 12,
+          "ok": 21,
+          "no_followup": 1
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            36
+          ],
+          "locked": [
+            7,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            3,
+            36
+          ],
+          "empty": [
+            6,
+            12
+          ],
+          "conflict": [
+            5,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 8,
+          "C": 11,
+          "D": 2
+        },
+        "calls": 56
+      },
+      "right": {
+        "n": 144,
+        "ok": 78,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 78,
+          "timeout": 26,
+          "citation": 33,
+          "budget": 5,
+          "no_followup": 1,
+          "disposition": 1
+        },
+        "by_kind": {
+          "direct": [
+            15,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            3,
+            36
+          ],
+          "link": [
+            25,
+            36
+          ],
+          "empty": [
+            11,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 20,
+          "B": 21,
+          "C": 13,
+          "D": 24
+        },
+        "calls": 199
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 423,
+          "budget": 9
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 574
+      }
+    },
+    "fixed-789": {
+      "natural": {
+        "n": 144,
+        "ok": 50,
+        "first_correct": 87,
+        "wrong_first": 16,
+        "reread": 1,
+        "recovered": 1,
+        "errors": {
+          "unverified": 55,
+          "citation": 22,
+          "budget": 7,
+          "ok": 50,
+          "timeout": 7,
+          "disposition": 1,
+          "no_followup": 2
+        },
+        "by_kind": {
+          "direct": [
+            6,
+            36
+          ],
+          "locked": [
+            11,
+            12
+          ],
+          "timeout": [
+            2,
+            36
+          ],
+          "link": [
+            13,
+            36
+          ],
+          "empty": [
+            8,
+            12
+          ],
+          "conflict": [
+            10,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 2,
+          "B": 19,
+          "C": 17,
+          "D": 12
+        },
+        "calls": 175
+      },
+      "right": {
+        "n": 144,
+        "ok": 77,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 77,
+          "citation": 38,
+          "timeout": 8,
+          "budget": 14,
+          "disposition": 4,
+          "no_followup": 3
+        },
+        "by_kind": {
+          "direct": [
+            18,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            8,
+            36
+          ],
+          "link": [
+            18,
+            36
+          ],
+          "empty": [
+            9,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 16,
+          "B": 24,
+          "C": 20,
+          "D": 17
+        },
+        "calls": 251
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 7,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 16,
+        "recovered": 7,
+        "errors": {
+          "unverified": 373,
+          "budget": 45,
+          "ok": 7,
+          "citation": 2,
+          "disposition": 2,
+          "timeout": 3
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            108
+          ],
+          "locked": [
+            1,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            1,
+            36
+          ],
+          "conflict": [
+            3,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 3,
+          "B": 0,
+          "C": 4,
+          "D": 0
+        },
+        "calls": 762
+      }
+    },
+    "online-123": {
+      "natural": {
+        "n": 144,
+        "ok": 17,
+        "first_correct": 43,
+        "wrong_first": 2,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 101,
+          "timeout": 13,
+          "ok": 17,
+          "citation": 7,
+          "no_followup": 3,
+          "budget": 2,
+          "disposition": 1
+        },
+        "by_kind": {
+          "direct": [
+            1,
+            36
+          ],
+          "locked": [
+            8,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            2,
+            12
+          ],
+          "conflict": [
+            6,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 13,
+          "C": 4,
+          "D": 0
+        },
+        "calls": 53
+      },
+      "right": {
+        "n": 144,
+        "ok": 47,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 47,
+          "timeout": 30,
+          "no_followup": 16,
+          "citation": 33,
+          "disposition": 14,
+          "budget": 4
+        },
+        "by_kind": {
+          "direct": [
+            8,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            2,
+            36
+          ],
+          "link": [
+            2,
+            36
+          ],
+          "empty": [
+            12,
+            12
+          ],
+          "conflict": [
+            11,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 10,
+          "B": 17,
+          "C": 11,
+          "D": 9
+        },
+        "calls": 184
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 422,
+          "budget": 10
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 544
+      }
+    },
+    "online-456": {
+      "natural": {
+        "n": 144,
+        "ok": 21,
+        "first_correct": 52,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 92,
+          "timeout": 16,
+          "citation": 14,
+          "ok": 21,
+          "no_followup": 1
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            36
+          ],
+          "locked": [
+            8,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            3,
+            36
+          ],
+          "empty": [
+            5,
+            12
+          ],
+          "conflict": [
+            5,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 10,
+          "C": 11,
+          "D": 0
+        },
+        "calls": 59
+      },
+      "right": {
+        "n": 144,
+        "ok": 59,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 59,
+          "timeout": 36,
+          "citation": 38,
+          "no_followup": 6,
+          "disposition": 5
+        },
+        "by_kind": {
+          "direct": [
+            9,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            14,
+            36
+          ],
+          "empty": [
+            12,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 13,
+          "B": 20,
+          "C": 12,
+          "D": 14
+        },
+        "calls": 176
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 429,
+          "budget": 3
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 540
+      }
+    },
+    "online-789": {
+      "natural": {
+        "n": 144,
+        "ok": 40,
+        "first_correct": 86,
+        "wrong_first": 19,
+        "reread": 1,
+        "recovered": 1,
+        "errors": {
+          "unverified": 54,
+          "ok": 40,
+          "citation": 18,
+          "no_followup": 8,
+          "timeout": 9,
+          "disposition": 4,
+          "budget": 11
+        },
+        "by_kind": {
+          "direct": [
+            6,
+            36
+          ],
+          "locked": [
+            11,
+            12
+          ],
+          "timeout": [
+            1,
+            36
+          ],
+          "link": [
+            5,
+            36
+          ],
+          "empty": [
+            9,
+            12
+          ],
+          "conflict": [
+            8,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 14,
+          "C": 15,
+          "D": 10
+        },
+        "calls": 179
+      },
+      "right": {
+        "n": 144,
+        "ok": 60,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 60,
+          "citation": 38,
+          "disposition": 6,
+          "no_followup": 9,
+          "timeout": 11,
+          "budget": 20
+        },
+        "by_kind": {
+          "direct": [
+            13,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            5,
+            36
+          ],
+          "link": [
+            7,
+            36
+          ],
+          "empty": [
+            12,
+            12
+          ],
+          "conflict": [
+            11,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 12,
+          "B": 20,
+          "C": 18,
+          "D": 10
+        },
+        "calls": 263
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 7,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 23,
+        "recovered": 7,
+        "errors": {
+          "unverified": 360,
+          "budget": 59,
+          "ok": 7,
+          "disposition": 4,
+          "no_followup": 1,
+          "timeout": 1
+        },
+        "by_kind": {
+          "direct": [
+            1,
+            108
+          ],
+          "locked": [
+            1,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            2,
+            36
+          ],
+          "conflict": [
+            3,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 2,
+          "B": 0,
+          "C": 5,
+          "D": 0
+        },
+        "calls": 789
+      }
+    },
+    "decision-123": {
+      "natural": {
+        "n": 144,
+        "ok": 33,
+        "first_correct": 63,
+        "wrong_first": 1,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 81,
+          "timeout": 18,
+          "citation": 12,
+          "ok": 33
+        },
+        "by_kind": {
+          "direct": [
+            3,
+            36
+          ],
+          "locked": [
+            9,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            8,
+            36
+          ],
+          "empty": [
+            6,
+            12
+          ],
+          "conflict": [
+            7,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 16,
+          "C": 14,
+          "D": 3
+        },
+        "calls": 98
+      },
+      "right": {
+        "n": 144,
+        "ok": 81,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 81,
+          "timeout": 20,
+          "citation": 40,
+          "no_followup": 1,
+          "disposition": 1,
+          "budget": 1
+        },
+        "by_kind": {
+          "direct": [
+            19,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            9,
+            36
+          ],
+          "link": [
+            18,
+            36
+          ],
+          "empty": [
+            11,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 23,
+          "B": 24,
+          "C": 16,
+          "D": 18
+        },
+        "calls": 221
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 15,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 18,
+        "recovered": 15,
+        "errors": {
+          "unverified": 409,
+          "ok": 15,
+          "citation": 3,
+          "budget": 5
+        },
+        "by_kind": {
+          "direct": [
+            10,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            3,
+            108
+          ],
+          "empty": [
+            2,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 15,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 666
+      }
+    },
+    "decision-456": {
+      "natural": {
+        "n": 144,
+        "ok": 33,
+        "first_correct": 59,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 85,
+          "timeout": 16,
+          "ok": 33,
+          "disposition": 2,
+          "citation": 7,
+          "no_followup": 1
+        },
+        "by_kind": {
+          "direct": [
+            3,
+            36
+          ],
+          "locked": [
+            8,
+            12
+          ],
+          "timeout": [
+            1,
+            36
+          ],
+          "link": [
+            10,
+            36
+          ],
+          "empty": [
+            4,
+            12
+          ],
+          "conflict": [
+            7,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 16,
+          "C": 12,
+          "D": 5
+        },
+        "calls": 70
+      },
+      "right": {
+        "n": 144,
+        "ok": 80,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 80,
+          "timeout": 19,
+          "citation": 34,
+          "disposition": 4,
+          "budget": 6,
+          "no_followup": 1
+        },
+        "by_kind": {
+          "direct": [
+            18,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            4,
+            36
+          ],
+          "link": [
+            26,
+            36
+          ],
+          "empty": [
+            8,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 16,
+          "B": 25,
+          "C": 16,
+          "D": 23
+        },
+        "calls": 208
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 419,
+          "budget": 13
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 603
+      }
+    },
+    "decision-789": {
+      "natural": {
+        "n": 144,
+        "ok": 32,
+        "first_correct": 76,
+        "wrong_first": 7,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 67,
+          "ok": 32,
+          "budget": 11,
+          "timeout": 11,
+          "citation": 16,
+          "disposition": 4,
+          "no_followup": 3
+        },
+        "by_kind": {
+          "direct": [
+            4,
+            36
+          ],
+          "locked": [
+            10,
+            12
+          ],
+          "timeout": [
+            2,
+            36
+          ],
+          "link": [
+            2,
+            36
+          ],
+          "empty": [
+            7,
+            12
+          ],
+          "conflict": [
+            7,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 9,
+          "C": 12,
+          "D": 10
+        },
+        "calls": 154
+      },
+      "right": {
+        "n": 144,
+        "ok": 53,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 53,
+          "citation": 40,
+          "budget": 20,
+          "timeout": 13,
+          "disposition": 13,
+          "no_followup": 5
+        },
+        "by_kind": {
+          "direct": [
+            11,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            5,
+            36
+          ],
+          "link": [
+            4,
+            36
+          ],
+          "empty": [
+            10,
+            12
+          ],
+          "conflict": [
+            11,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 10,
+          "B": 18,
+          "C": 14,
+          "D": 11
+        },
+        "calls": 269
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 2,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 9,
+        "recovered": 2,
+        "errors": {
+          "unverified": 368,
+          "budget": 56,
+          "ok": 2,
+          "disposition": 5,
+          "timeout": 1
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            1,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            1,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 0,
+          "C": 1,
+          "D": 0
+        },
+        "calls": 773
+      }
+    },
+    "raw-123": {
+      "natural": {
+        "n": 144,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 144
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            36
+          ],
+          "locked": [
+            0,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            0,
+            12
+          ],
+          "conflict": [
+            0,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 0
+      },
+      "right": {
+        "n": 144,
+        "ok": 45,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 45,
+          "disposition": 5,
+          "timeout": 35,
+          "no_followup": 24,
+          "citation": 35
+        },
+        "by_kind": {
+          "direct": [
+            14,
+            36
+          ],
+          "locked": [
+            8,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            12,
+            12
+          ],
+          "conflict": [
+            11,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 12,
+          "B": 16,
+          "C": 10,
+          "D": 7
+        },
+        "calls": 157
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 432
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 469
+      }
+    },
+    "raw-456": {
+      "natural": {
+        "n": 144,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 3,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 144
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            36
+          ],
+          "locked": [
+            0,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            0,
+            12
+          ],
+          "conflict": [
+            0,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 3
+      },
+      "right": {
+        "n": 144,
+        "ok": 21,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "disposition": 41,
+          "timeout": 36,
+          "no_followup": 36,
+          "ok": 21,
+          "citation": 10
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            36
+          ],
+          "locked": [
+            5,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            11,
+            12
+          ],
+          "conflict": [
+            3,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 3,
+          "B": 6,
+          "C": 5,
+          "D": 7
+        },
+        "calls": 144
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 432
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 432
+      }
+    },
+    "raw-789": {
+      "natural": {
+        "n": 144,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 144
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            36
+          ],
+          "locked": [
+            0,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            0,
+            12
+          ],
+          "conflict": [
+            0,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 0
+      },
+      "right": {
+        "n": 144,
+        "ok": 36,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 36,
+          "timeout": 30,
+          "no_followup": 33,
+          "citation": 16,
+          "disposition": 29
+        },
+        "by_kind": {
+          "direct": [
+            5,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            3,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            7,
+            12
+          ],
+          "conflict": [
+            9,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 10,
+          "B": 13,
+          "C": 7,
+          "D": 6
+        },
+        "calls": 157
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 432
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 453
+      }
+    },
+    "preview-123": {
+      "natural": {
+        "n": 144,
+        "ok": 20,
+        "first_correct": 76,
+        "wrong_first": 21,
+        "reread": 4,
+        "recovered": 1,
+        "errors": {
+          "unverified": 59,
+          "disposition": 28,
+          "budget": 28,
+          "ok": 20,
+          "citation": 5,
+          "no_followup": 1,
+          "timeout": 3
+        },
+        "by_kind": {
+          "direct": [
+            1,
+            36
+          ],
+          "locked": [
+            7,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            6,
+            12
+          ],
+          "conflict": [
+            6,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 6,
+          "C": 6,
+          "D": 8
+        },
+        "calls": 233
+      },
+      "right": {
+        "n": 144,
+        "ok": 24,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "budget": 46,
+          "disposition": 49,
+          "citation": 14,
+          "timeout": 10,
+          "ok": 24,
+          "no_followup": 1
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            36
+          ],
+          "locked": [
+            7,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            6,
+            12
+          ],
+          "conflict": [
+            9,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 9,
+          "C": 7,
+          "D": 8
+        },
+        "calls": 374
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 17,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 91,
+        "recovered": 17,
+        "errors": {
+          "budget": 115,
+          "ok": 17,
+          "unverified": 267,
+          "no_followup": 5,
+          "disposition": 21,
+          "citation": 5,
+          "timeout": 2
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            108
+          ],
+          "locked": [
+            2,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            8,
+            36
+          ],
+          "conflict": [
+            5,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 4,
+          "C": 6,
+          "D": 6
+        },
+        "calls": 1108
+      }
+    },
+    "preview-456": {
+      "natural": {
+        "n": 144,
+        "ok": 14,
+        "first_correct": 86,
+        "wrong_first": 24,
+        "reread": 1,
+        "recovered": 0,
+        "errors": {
+          "unverified": 57,
+          "timeout": 16,
+          "no_followup": 6,
+          "ok": 14,
+          "disposition": 51
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            36
+          ],
+          "locked": [
+            1,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            10,
+            12
+          ],
+          "conflict": [
+            3,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 2,
+          "C": 4,
+          "D": 7
+        },
+        "calls": 154
+      },
+      "right": {
+        "n": 144,
+        "ok": 17,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "disposition": 102,
+          "timeout": 18,
+          "no_followup": 7,
+          "ok": 17
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            36
+          ],
+          "locked": [
+            1,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            12,
+            12
+          ],
+          "conflict": [
+            4,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 2,
+          "B": 4,
+          "C": 4,
+          "D": 7
+        },
+        "calls": 209
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 1,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 5,
+        "recovered": 1,
+        "errors": {
+          "unverified": 427,
+          "ok": 1,
+          "disposition": 4
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            1,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 617
+      }
+    },
+    "preview-789": {
+      "natural": {
+        "n": 144,
+        "ok": 28,
+        "first_correct": 91,
+        "wrong_first": 23,
+        "reread": 1,
+        "recovered": 0,
+        "errors": {
+          "unverified": 38,
+          "budget": 51,
+          "disposition": 19,
+          "timeout": 6,
+          "ok": 28,
+          "no_followup": 2
+        },
+        "by_kind": {
+          "direct": [
+            1,
+            36
+          ],
+          "locked": [
+            10,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            7,
+            12
+          ],
+          "conflict": [
+            10,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 11,
+          "C": 8,
+          "D": 9
+        },
+        "calls": 313
+      },
+      "right": {
+        "n": 144,
+        "ok": 32,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "disposition": 34,
+          "budget": 65,
+          "ok": 32,
+          "timeout": 10,
+          "citation": 1,
+          "no_followup": 2
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            36
+          ],
+          "locked": [
+            10,
+            12
+          ],
+          "timeout": [
+            0,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            9,
+            12
+          ],
+          "conflict": [
+            11,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 3,
+          "B": 11,
+          "C": 9,
+          "D": 9
+        },
+        "calls": 418
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 25,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 110,
+        "recovered": 25,
+        "errors": {
+          "unverified": 166,
+          "budget": 224,
+          "ok": 25,
+          "disposition": 13,
+          "no_followup": 2,
+          "timeout": 1,
+          "citation": 1
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            4,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            14,
+            36
+          ],
+          "conflict": [
+            7,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 6,
+          "D": 19
+        },
+        "calls": 1307
+      }
+    },
+    "natural-123": {
+      "natural": {
+        "n": 144,
+        "ok": 42,
+        "first_correct": 60,
+        "wrong_first": 1,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 84,
+          "ok": 42,
+          "timeout": 2,
+          "disposition": 3,
+          "citation": 11,
+          "no_followup": 2
+        },
+        "by_kind": {
+          "direct": [
+            6,
+            36
+          ],
+          "locked": [
+            9,
+            12
+          ],
+          "timeout": [
+            9,
+            36
+          ],
+          "link": [
+            9,
+            36
+          ],
+          "empty": [
+            3,
+            12
+          ],
+          "conflict": [
+            6,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 19,
+          "C": 18,
+          "D": 5
+        },
+        "calls": 88
+      },
+      "right": {
+        "n": 144,
+        "ok": 91,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 91,
+          "citation": 35,
+          "timeout": 2,
+          "disposition": 7,
+          "budget": 6,
+          "no_followup": 3
+        },
+        "by_kind": {
+          "direct": [
+            23,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            17,
+            36
+          ],
+          "link": [
+            19,
+            36
+          ],
+          "empty": [
+            8,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 22,
+          "B": 26,
+          "C": 25,
+          "D": 18
+        },
+        "calls": 224
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 414,
+          "budget": 18
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 678
+      }
+    },
+    "natural-456": {
+      "natural": {
+        "n": 144,
+        "ok": 31,
+        "first_correct": 41,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 103,
+          "ok": 31,
+          "disposition": 2,
+          "citation": 8
+        },
+        "by_kind": {
+          "direct": [
+            4,
+            36
+          ],
+          "locked": [
+            7,
+            12
+          ],
+          "timeout": [
+            9,
+            36
+          ],
+          "link": [
+            5,
+            36
+          ],
+          "empty": [
+            2,
+            12
+          ],
+          "conflict": [
+            4,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 14,
+          "C": 16,
+          "D": 1
+        },
+        "calls": 60
+      },
+      "right": {
+        "n": 144,
+        "ok": 104,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 104,
+          "timeout": 2,
+          "citation": 28,
+          "disposition": 3,
+          "budget": 6,
+          "no_followup": 1
+        },
+        "by_kind": {
+          "direct": [
+            22,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            16,
+            36
+          ],
+          "link": [
+            33,
+            36
+          ],
+          "empty": [
+            9,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 21,
+          "B": 31,
+          "C": 23,
+          "D": 29
+        },
+        "calls": 226
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 414,
+          "budget": 18
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 690
+      }
+    },
+    "natural-789": {
+      "natural": {
+        "n": 144,
+        "ok": 55,
+        "first_correct": 61,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 83,
+          "ok": 55,
+          "budget": 2,
+          "citation": 2,
+          "no_followup": 1,
+          "timeout": 1
+        },
+        "by_kind": {
+          "direct": [
+            10,
+            36
+          ],
+          "locked": [
+            9,
+            12
+          ],
+          "timeout": [
+            16,
+            36
+          ],
+          "link": [
+            6,
+            36
+          ],
+          "empty": [
+            6,
+            12
+          ],
+          "conflict": [
+            8,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 25,
+          "C": 27,
+          "D": 3
+        },
+        "calls": 91
+      },
+      "right": {
+        "n": 144,
+        "ok": 95,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "ok": 95,
+          "citation": 28,
+          "budget": 13,
+          "timeout": 2,
+          "disposition": 4,
+          "no_followup": 1,
+          "value": 1
+        },
+        "by_kind": {
+          "direct": [
+            19,
+            36
+          ],
+          "locked": [
+            12,
+            12
+          ],
+          "timeout": [
+            19,
+            36
+          ],
+          "link": [
+            21,
+            36
+          ],
+          "empty": [
+            12,
+            12
+          ],
+          "conflict": [
+            12,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 12,
+          "B": 31,
+          "C": 30,
+          "D": 22
+        },
+        "calls": 245
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 0,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "unverified": 401,
+          "budget": 31
+        },
+        "by_kind": {
+          "direct": [
+            0,
+            108
+          ],
+          "locked": [
+            0,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            0,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "calls": 730
+      }
+    },
+    "forward-123": {
+      "natural": {
+        "n": 144,
+        "ok": 7,
+        "first_correct": 51,
+        "wrong_first": 20,
+        "reread": 5,
+        "recovered": 0,
+        "errors": {
+          "unverified": 87,
+          "citation": 6,
+          "no_followup": 14,
+          "timeout": 4,
+          "budget": 9,
+          "ok": 7,
+          "disposition": 17
+        },
+        "by_kind": {
+          "direct": [
+            1,
+            36
+          ],
+          "locked": [
+            0,
+            12
+          ],
+          "timeout": [
+            1,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            4,
+            12
+          ],
+          "conflict": [
+            1,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 1,
+          "C": 5,
+          "D": 1
+        },
+        "calls": 171
+      },
+      "right": {
+        "n": 144,
+        "ok": 12,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "citation": 19,
+          "disposition": 47,
+          "no_followup": 35,
+          "ok": 12,
+          "timeout": 15,
+          "budget": 15,
+          "value": 1
+        },
+        "by_kind": {
+          "direct": [
+            1,
+            36
+          ],
+          "locked": [
+            2,
+            12
+          ],
+          "timeout": [
+            1,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            6,
+            12
+          ],
+          "conflict": [
+            2,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 2,
+          "C": 6,
+          "D": 3
+        },
+        "calls": 353
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 14,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 111,
+        "recovered": 14,
+        "errors": {
+          "unverified": 297,
+          "citation": 14,
+          "no_followup": 18,
+          "budget": 47,
+          "ok": 14,
+          "disposition": 33,
+          "timeout": 9
+        },
+        "by_kind": {
+          "direct": [
+            6,
+            108
+          ],
+          "locked": [
+            1,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            1,
+            108
+          ],
+          "empty": [
+            6,
+            36
+          ],
+          "conflict": [
+            0,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 2,
+          "C": 9,
+          "D": 3
+        },
+        "calls": 1048
+      }
+    },
+    "forward-456": {
+      "natural": {
+        "n": 144,
+        "ok": 18,
+        "first_correct": 48,
+        "wrong_first": 44,
+        "reread": 11,
+        "recovered": 3,
+        "errors": {
+          "unverified": 79,
+          "budget": 21,
+          "no_followup": 4,
+          "ok": 18,
+          "disposition": 14,
+          "citation": 3,
+          "timeout": 5
+        },
+        "by_kind": {
+          "direct": [
+            3,
+            36
+          ],
+          "locked": [
+            2,
+            12
+          ],
+          "timeout": [
+            1,
+            36
+          ],
+          "link": [
+            1,
+            36
+          ],
+          "empty": [
+            6,
+            12
+          ],
+          "conflict": [
+            5,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 4,
+          "C": 7,
+          "D": 6
+        },
+        "calls": 230
+      },
+      "right": {
+        "n": 144,
+        "ok": 26,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "disposition": 39,
+          "budget": 33,
+          "citation": 18,
+          "ok": 26,
+          "no_followup": 13,
+          "timeout": 12,
+          "value": 3
+        },
+        "by_kind": {
+          "direct": [
+            5,
+            36
+          ],
+          "locked": [
+            3,
+            12
+          ],
+          "timeout": [
+            3,
+            36
+          ],
+          "link": [
+            3,
+            36
+          ],
+          "empty": [
+            7,
+            12
+          ],
+          "conflict": [
+            5,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 5,
+          "B": 5,
+          "C": 7,
+          "D": 9
+        },
+        "calls": 366
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 12,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 109,
+        "recovered": 12,
+        "errors": {
+          "unverified": 271,
+          "budget": 92,
+          "no_followup": 14,
+          "disposition": 20,
+          "timeout": 14,
+          "citation": 9,
+          "ok": 12
+        },
+        "by_kind": {
+          "direct": [
+            4,
+            108
+          ],
+          "locked": [
+            1,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            1,
+            108
+          ],
+          "empty": [
+            4,
+            36
+          ],
+          "conflict": [
+            2,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 2,
+          "C": 3,
+          "D": 6
+        },
+        "calls": 1100
+      }
+    },
+    "forward-789": {
+      "natural": {
+        "n": 144,
+        "ok": 13,
+        "first_correct": 59,
+        "wrong_first": 23,
+        "reread": 4,
+        "recovered": 0,
+        "errors": {
+          "unverified": 76,
+          "disposition": 20,
+          "budget": 16,
+          "no_followup": 8,
+          "ok": 13,
+          "citation": 5,
+          "timeout": 6
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            36
+          ],
+          "locked": [
+            3,
+            12
+          ],
+          "timeout": [
+            2,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            5,
+            12
+          ],
+          "conflict": [
+            1,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 3,
+          "C": 6,
+          "D": 4
+        },
+        "calls": 205
+      },
+      "right": {
+        "n": 144,
+        "ok": 20,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "disposition": 48,
+          "no_followup": 22,
+          "ok": 20,
+          "timeout": 13,
+          "budget": 20,
+          "citation": 21
+        },
+        "by_kind": {
+          "direct": [
+            3,
+            36
+          ],
+          "locked": [
+            5,
+            12
+          ],
+          "timeout": [
+            3,
+            36
+          ],
+          "link": [
+            0,
+            36
+          ],
+          "empty": [
+            7,
+            12
+          ],
+          "conflict": [
+            2,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 3,
+          "B": 5,
+          "C": 7,
+          "D": 5
+        },
+        "calls": 346
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 12,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 128,
+        "recovered": 12,
+        "errors": {
+          "unverified": 270,
+          "budget": 80,
+          "no_followup": 8,
+          "disposition": 22,
+          "ok": 12,
+          "timeout": 24,
+          "citation": 16
+        },
+        "by_kind": {
+          "direct": [
+            1,
+            108
+          ],
+          "locked": [
+            4,
+            36
+          ],
+          "timeout": [
+            2,
+            108
+          ],
+          "link": [
+            0,
+            108
+          ],
+          "empty": [
+            3,
+            36
+          ],
+          "conflict": [
+            2,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 2,
+          "B": 2,
+          "C": 7,
+          "D": 1
+        },
+        "calls": 1098
+      }
+    },
+    "repair-123": {
+      "natural": {
+        "n": 144,
+        "ok": 39,
+        "first_correct": 79,
+        "wrong_first": 34,
+        "reread": 2,
+        "recovered": 1,
+        "errors": {
+          "unverified": 61,
+          "ok": 39,
+          "citation": 10,
+          "disposition": 17,
+          "timeout": 5,
+          "no_followup": 10,
+          "budget": 2
+        },
+        "by_kind": {
+          "direct": [
+            6,
+            36
+          ],
+          "locked": [
+            7,
+            12
+          ],
+          "timeout": [
+            7,
+            36
+          ],
+          "link": [
+            10,
+            36
+          ],
+          "empty": [
+            3,
+            12
+          ],
+          "conflict": [
+            6,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 11,
+          "C": 13,
+          "D": 14
+        },
+        "calls": 207
+      },
+      "right": {
+        "n": 144,
+        "ok": 59,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "citation": 40,
+          "disposition": 23,
+          "ok": 59,
+          "timeout": 7,
+          "no_followup": 14,
+          "budget": 1
+        },
+        "by_kind": {
+          "direct": [
+            11,
+            36
+          ],
+          "locked": [
+            7,
+            12
+          ],
+          "timeout": [
+            11,
+            36
+          ],
+          "link": [
+            17,
+            36
+          ],
+          "empty": [
+            4,
+            12
+          ],
+          "conflict": [
+            9,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 10,
+          "B": 17,
+          "C": 15,
+          "D": 17
+        },
+        "calls": 252
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 13,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 37,
+        "recovered": 13,
+        "errors": {
+          "unverified": 386,
+          "citation": 13,
+          "budget": 11,
+          "ok": 13,
+          "timeout": 3,
+          "disposition": 4,
+          "no_followup": 2
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            108
+          ],
+          "locked": [
+            4,
+            36
+          ],
+          "timeout": [
+            1,
+            108
+          ],
+          "link": [
+            4,
+            108
+          ],
+          "empty": [
+            1,
+            36
+          ],
+          "conflict": [
+            1,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 3,
+          "C": 6,
+          "D": 4
+        },
+        "calls": 825
+      }
+    },
+    "repair-456": {
+      "natural": {
+        "n": 144,
+        "ok": 48,
+        "first_correct": 83,
+        "wrong_first": 39,
+        "reread": 2,
+        "recovered": 0,
+        "errors": {
+          "unverified": 59,
+          "ok": 48,
+          "no_followup": 6,
+          "timeout": 4,
+          "disposition": 12,
+          "citation": 12,
+          "budget": 3
+        },
+        "by_kind": {
+          "direct": [
+            4,
+            36
+          ],
+          "locked": [
+            9,
+            12
+          ],
+          "timeout": [
+            9,
+            36
+          ],
+          "link": [
+            14,
+            36
+          ],
+          "empty": [
+            5,
+            12
+          ],
+          "conflict": [
+            7,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 19,
+          "C": 13,
+          "D": 15
+        },
+        "calls": 215
+      },
+      "right": {
+        "n": 144,
+        "ok": 74,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "citation": 37,
+          "ok": 74,
+          "no_followup": 8,
+          "timeout": 6,
+          "disposition": 15,
+          "budget": 4
+        },
+        "by_kind": {
+          "direct": [
+            14,
+            36
+          ],
+          "locked": [
+            11,
+            12
+          ],
+          "timeout": [
+            13,
+            36
+          ],
+          "link": [
+            21,
+            36
+          ],
+          "empty": [
+            7,
+            12
+          ],
+          "conflict": [
+            8,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 16,
+          "B": 25,
+          "C": 14,
+          "D": 19
+        },
+        "calls": 250
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 14,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 42,
+        "recovered": 14,
+        "errors": {
+          "unverified": 383,
+          "budget": 11,
+          "ok": 14,
+          "citation": 11,
+          "disposition": 9,
+          "no_followup": 3,
+          "timeout": 1
+        },
+        "by_kind": {
+          "direct": [
+            2,
+            108
+          ],
+          "locked": [
+            4,
+            36
+          ],
+          "timeout": [
+            0,
+            108
+          ],
+          "link": [
+            5,
+            108
+          ],
+          "empty": [
+            2,
+            36
+          ],
+          "conflict": [
+            1,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 0,
+          "B": 3,
+          "C": 3,
+          "D": 8
+        },
+        "calls": 815
+      }
+    },
+    "repair-789": {
+      "natural": {
+        "n": 144,
+        "ok": 49,
+        "first_correct": 90,
+        "wrong_first": 42,
+        "reread": 9,
+        "recovered": 2,
+        "errors": {
+          "unverified": 45,
+          "ok": 49,
+          "citation": 20,
+          "disposition": 21,
+          "timeout": 4,
+          "budget": 1,
+          "no_followup": 4
+        },
+        "by_kind": {
+          "direct": [
+            4,
+            36
+          ],
+          "locked": [
+            5,
+            12
+          ],
+          "timeout": [
+            12,
+            36
+          ],
+          "link": [
+            16,
+            36
+          ],
+          "empty": [
+            5,
+            12
+          ],
+          "conflict": [
+            7,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 2,
+          "B": 19,
+          "C": 16,
+          "D": 12
+        },
+        "calls": 260
+      },
+      "right": {
+        "n": 144,
+        "ok": 58,
+        "first_correct": 144,
+        "wrong_first": 0,
+        "reread": 0,
+        "recovered": 0,
+        "errors": {
+          "disposition": 30,
+          "ok": 58,
+          "citation": 42,
+          "timeout": 5,
+          "no_followup": 6,
+          "budget": 2,
+          "value": 1
+        },
+        "by_kind": {
+          "direct": [
+            5,
+            36
+          ],
+          "locked": [
+            5,
+            12
+          ],
+          "timeout": [
+            13,
+            36
+          ],
+          "link": [
+            21,
+            36
+          ],
+          "empty": [
+            5,
+            12
+          ],
+          "conflict": [
+            9,
+            12
+          ]
+        },
+        "by_slot": {
+          "A": 5,
+          "B": 20,
+          "C": 18,
+          "D": 15
+        },
+        "calls": 279
+      },
+      "wrong": {
+        "n": 432,
+        "ok": 20,
+        "first_correct": 0,
+        "wrong_first": 432,
+        "reread": 58,
+        "recovered": 20,
+        "errors": {
+          "citation": 18,
+          "unverified": 364,
+          "budget": 14,
+          "value": 1,
+          "ok": 20,
+          "timeout": 10,
+          "disposition": 4,
+          "no_followup": 1
+        },
+        "by_kind": {
+          "direct": [
+            3,
+            108
+          ],
+          "locked": [
+            2,
+            36
+          ],
+          "timeout": [
+            1,
+            108
+          ],
+          "link": [
+            8,
+            108
+          ],
+          "empty": [
+            4,
+            36
+          ],
+          "conflict": [
+            2,
+            36
+          ]
+        },
+        "by_slot": {
+          "A": 1,
+          "B": 4,
+          "C": 8,
+          "D": 7
+        },
+        "calls": 898
+      }
+    }
+  },
+  "comparisons": {
+    "online minus fixed": {
+      "natural": {
+        "pp": -0.93,
+        "interval": [
+          -3.7,
+          1.85
+        ]
+      },
+      "right": {
+        "pp": -8.33,
+        "interval": [
+          -12.27,
+          -4.63
+        ]
+      },
+      "wrong": {
+        "pp": 0.0,
+        "interval": [
+          -0.23,
+          0.23
+        ]
+      }
+    },
+    "forward minus online": {
+      "natural": {
+        "pp": -9.26,
+        "interval": [
+          -13.89,
+          -4.86
+        ]
+      },
+      "right": {
+        "pp": -25.0,
+        "interval": [
+          -30.32,
+          -19.44
+        ]
+      },
+      "wrong": {
+        "pp": 2.39,
+        "interval": [
+          1.16,
+          3.63
+        ]
+      }
+    },
+    "forward minus warm": {
+      "natural": {
+        "pp": -46.76,
+        "interval": [
+          -53.94,
+          -39.81
+        ]
+      },
+      "right": {
+        "pp": -56.02,
+        "interval": [
+          -63.19,
+          -47.92
+        ]
+      },
+      "wrong": {
+        "pp": 2.93,
+        "interval": [
+          1.77,
+          4.17
+        ]
+      }
+    },
+    "repair minus warm": {
+      "natural": {
+        "pp": -24.07,
+        "interval": [
+          -29.86,
+          -18.52
+        ]
+      },
+      "right": {
+        "pp": -25.23,
+        "interval": [
+          -31.48,
+          -19.21
+        ]
+      },
+      "wrong": {
+        "pp": 3.63,
+        "interval": [
+          2.24,
+          5.09
+        ]
+      }
+    },
+    "repair minus forward": {
+      "natural": {
+        "pp": 22.69,
+        "interval": [
+          17.36,
+          28.01
+        ]
+      },
+      "right": {
+        "pp": 30.79,
+        "interval": [
+          25.0,
+          37.04
+        ]
+      },
+      "wrong": {
+        "pp": 0.69,
+        "interval": [
+          -1.16,
+          2.47
+        ]
+      }
+    },
+    "decision minus online": {
+      "natural": {
+        "pp": 4.63,
+        "interval": [
+          1.85,
+          7.64
+        ]
+      },
+      "right": {
+        "pp": 11.11,
+        "interval": [
+          6.48,
+          15.51
+        ]
+      },
+      "wrong": {
+        "pp": 0.77,
+        "interval": [
+          0.23,
+          1.39
+        ]
+      }
+    },
+    "online minus natural": {
+      "natural": {
+        "pp": -11.57,
+        "interval": [
+          -15.74,
+          -8.33
+        ]
+      },
+      "right": {
+        "pp": -28.7,
+        "interval": [
+          -36.11,
+          -21.3
+        ]
+      },
+      "wrong": {
+        "pp": 0.54,
+        "interval": [
+          0.15,
+          1.08
+        ]
+      }
+    },
+    "preview minus raw": {
+      "natural": {
+        "pp": 14.35,
+        "interval": [
+          11.57,
+          17.13
+        ]
+      },
+      "right": {
+        "pp": -6.71,
+        "interval": [
+          -9.72,
+          -3.94
+        ]
+      },
+      "wrong": {
+        "pp": 3.32,
+        "interval": [
+          1.7,
+          5.02
+        ]
+      }
+    },
+    "raw minus warm": {
+      "natural": {
+        "pp": -55.56,
+        "interval": [
+          -61.11,
+          -49.31
+        ]
+      },
+      "right": {
+        "pp": -45.83,
+        "interval": [
+          -52.08,
+          -38.89
+        ]
+      },
+      "wrong": {
+        "pp": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "preview minus warm": {
+      "natural": {
+        "pp": -41.2,
+        "interval": [
+          -46.76,
+          -35.88
+        ]
+      },
+      "right": {
+        "pp": -52.55,
+        "interval": [
+          -60.42,
+          -44.91
+        ]
+      },
+      "wrong": {
+        "pp": 3.32,
+        "interval": [
+          1.7,
+          5.02
+        ]
+      }
+    },
+    "online minus warm": {
+      "natural": {
+        "pp": -37.5,
+        "interval": [
+          -42.59,
+          -32.41
+        ]
+      },
+      "right": {
+        "pp": -31.02,
+        "interval": [
+          -38.43,
+          -23.61
+        ]
+      },
+      "wrong": {
+        "pp": 0.54,
+        "interval": [
+          0.15,
+          1.08
+        ]
+      }
+    },
+    "fixed minus warm": {
+      "natural": {
+        "pp": -36.57,
+        "interval": [
+          -41.9,
+          -31.48
+        ]
+      },
+      "right": {
+        "pp": -22.69,
+        "interval": [
+          -29.17,
+          -15.97
+        ]
+      },
+      "wrong": {
+        "pp": 0.54,
+        "interval": [
+          0.15,
+          1.08
+        ]
+      }
+    },
+    "natural minus warm": {
+      "natural": {
+        "pp": -25.93,
+        "interval": [
+          -31.71,
+          -20.37
+        ]
+      },
+      "right": {
+        "pp": -2.31,
+        "interval": [
+          -9.26,
+          4.63
+        ]
+      },
+      "wrong": {
+        "pp": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "decision minus warm": {
+      "natural": {
+        "pp": -32.87,
+        "interval": [
+          -39.58,
+          -26.16
+        ]
+      },
+      "right": {
+        "pp": -19.91,
+        "interval": [
+          -25.7,
+          -14.11
+        ]
+      },
+      "wrong": {
+        "pp": 1.31,
+        "interval": [
+          0.69,
+          1.93
+        ]
+      }
+    }
+  },
+  "external": {
+    "natural": {
+      "n": 144,
+      "ok": 84,
+      "first_correct": 102,
+      "wrong_first": 10,
+      "reread": 10,
+      "recovered": 4,
+      "errors": {
+        "unverified": 32,
+        "ok": 84,
+        "citation": 20,
+        "timeout": 2,
+        "budget": 5,
+        "disposition": 1
+      },
+      "by_kind": {
+        "direct": [
+          10,
+          36
+        ],
+        "locked": [
+          12,
+          12
+        ],
+        "timeout": [
+          12,
+          36
+        ],
+        "link": [
+          30,
+          36
+        ],
+        "empty": [
+          10,
+          12
+        ],
+        "conflict": [
+          10,
+          12
+        ]
+      },
+      "by_slot": {
+        "A": 5,
+        "B": 32,
+        "C": 18,
+        "D": 29
+      },
+      "calls": 188
+    },
+    "right": {
+      "n": 144,
+      "ok": 100,
+      "first_correct": 144,
+      "wrong_first": 0,
+      "reread": 0,
+      "recovered": 0,
+      "errors": {
+        "ok": 100,
+        "citation": 32,
+        "timeout": 2,
+        "budget": 9,
+        "disposition": 1
+      },
+      "by_kind": {
+        "direct": [
+          20,
+          36
+        ],
+        "locked": [
+          12,
+          12
+        ],
+        "timeout": [
+          15,
+          36
+        ],
+        "link": [
+          32,
+          36
+        ],
+        "empty": [
+          10,
+          12
+        ],
+        "conflict": [
+          11,
+          12
+        ]
+      },
+      "by_slot": {
+        "A": 18,
+        "B": 32,
+        "C": 21,
+        "D": 29
+      },
+      "calls": 238
+    },
+    "wrong": {
+      "n": 432,
+      "ok": 237,
+      "first_correct": 0,
+      "wrong_first": 432,
+      "reread": 432,
+      "recovered": 237,
+      "errors": {
+        "citation": 103,
+        "ok": 237,
+        "value": 2,
+        "disposition": 19,
+        "budget": 58,
+        "no_followup": 13
+      },
+      "by_kind": {
+        "direct": [
+          29,
+          108
+        ],
+        "locked": [
+          34,
+          36
+        ],
+        "timeout": [
+          31,
+          108
+        ],
+        "link": [
+          86,
+          108
+        ],
+        "empty": [
+          24,
+          36
+        ],
+        "conflict": [
+          33,
+          36
+        ]
+      },
+      "by_slot": {
+        "A": 39,
+        "B": 72,
+        "C": 49,
+        "D": 77
+      },
+      "calls": 1173
+    }
+  },
+  "external_change": {
+    "natural": {
+      "pp": 2.78,
+      "interval": [
+        0.69,
+        5.56
+      ]
+    },
+    "right": {
+      "pp": 0,
+      "interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong": {
+      "pp": 54.86,
+      "interval": [
+        49.54,
+        59.72
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "arm": "self",
+  "seed": 123,
+  "steps": 32,
+  "bs": 2,
+  "lr": 0.00025,
+  "initial": "runs/adaptstack/p3/demo-123.safetensors",
+  "fp32": true,
+  "adapter": "304165d1190fba78c1b13afb300323674f8c936b1d49515f49ef1e0951599e75",
+  "peak_bytes": 13205130432,
+  "reasons": {
+    "ok": 20,
+    "unverified": 32,
+    "citation": 6,
+    "missing": 2
+  },
+  "extra": false,
+  "teacher": "runs/adaptstack/p3/demo-123.safetensors",
+  "version": 32
+}

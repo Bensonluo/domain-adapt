@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123744}
+\definecolor{sea}{HTML}{00745D}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{sea}{\textbf{AdaptStack}}\quad FIELD EXPERIMENTS}
+\fancyhead[R]{\small ON-POLICY DISTILLATION}\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\topic}[1]{\par\bigskip{\color{ink}\Large\bfseries #1}\par}
+\newcommand{\head}[1]{\par\smallskip{\color{sea}\bfseries #1}\par}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\textcolor{ink}{\textbf{Records.} #1}\par}}
+\newcommand{\pp}{\text{ pp}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.16}
+\hypersetup{pdftitle={When should a student read again?},pdfsubject={AdaptStack Phase 3 technical addendum}}
+\begin{document}
+{\color{sea}\small PHASE 3 \quad / \quad TECHNICAL ADDENDUM \quad / \quad WEEKS 35--44}\par
+{\fontsize{25}{30}\selectfont\color{ink}\bfseries When should a student read again?\par}
+{\large A controlled study of evidence, stopping and recovery}\par
+\head{The decision}
+A student must find the requested site and version in a synthetic registry. A correct code with an unseen source fails. In the first design (v1), a parser passed all 100 held-out tasks. Ignoring the request also worked on the original 396 tasks. The paired redesign (v2, pp. 6--8) tests request dependence, tool failures and recovery separately.
+\head{What counts as evidence in v1}
+Each task has a current record, an archive and a neighboring site. Initial retrieval can return the requested record, an archive, both versions, nothing, a timeout or a neighbor. The policy sees the directory and retrieved text. It can request document A, B or C up to six times. D reports verified absence. E submits a source number and a code. A deterministic checker reconstructs which documents were seen and allows different valid paths. A seventh read request is denied.
+
+The training, development, held-out and regression splits use 200, 60, 100 and 36 disjoint site pairs. The template stays fixed. On 60 development tasks with three draws each, the Phase 2 medical SFT student matched the field or absence flag 50 times. Only 15 submissions passed the full check. In 118 attempts the target remained unseen.
+\head{Change one decision and let the policy continue}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Intervention & Pass / 180 & Gains & Losses & Paired 95\% interval (pp)\\
+\midrule
+Replay original & 15 & 0 & 0 & 0.00\\
+Replace initial result & 71 & 56 & 0 & $[23.89,38.89]$\\
+Force target read & 50 & 46 & 11 & $[10.00,28.33]$\\
+Force adjacent slot & 14 & 9 & 10 & $[-6.11,5.00]$\\
+Fill correct terminal fields & 62 & 47 & 0 & $[16.11,36.67]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All 180 control paths reproduced. Intervals resample 60 tasks 4,000 times, keeping three draws together. Of 56 lookup gains, 45 add missing evidence and 11 remove a distractor. Adjacent reads repeat visible material in 27/120 initially missed draws. Terminal replacement uses the reference and retains executed reads.
+\head{A timeout at site 556, version 4}
+On dev-028 the original student declined. Filling E3X still failed for lack of evidence. Reading the archive produced E3Y. Reading document C produced E3X and passed. Swapping a 3B judge's labels flipped 41/60 first draws and 49/71 after adding 11 successes. Always predicting failure agrees with the checker on 56/60 first draws. No human labels were collected.
+\source{Under phase3/results see week35/dev.jsonl and week36/sft.jsonl. Week 37 includes replay.jsonl, judge.jsonl and summary.json. The offline viewer opens at dev-028.}
+\newpage
+\topic{01 \quad Can supervision recover a missed read?}
+Qwen2.5-1.5B-Instruct starts with the Phase 2 medical adapter. Forty Adam steps (batch 5, $10^{-3}$) on 200 demonstrations raise development completions from 15 to 53 in 180 attempts. Only 5 of 60 tasks pass all three draws. We freeze this starting point for comparisons. Of the first draw's 60 tasks, 25 lack the target initially and start with a wrong read. Replacing that slot changes 0 to 25 successes on this selected subset.
+\head{Online student trajectories and a frozen teacher}
+For seeds 123, 456 and 789 the student generates two trajectories per step for 32 steps. We align Qwen2.5-3B-Instruct on task, turn and field. For legal symbols $V_i$ at position $i$, we minimize
+\[
+ L=\frac{1}{\sum_i m_i}\sum_i m_i\sum_{a\in V_i} q_\theta(a\mid h_i)
+ \log\frac{q_\theta(a\mid h_i)}{p(a\mid h'_i)} .
+\]
+Both distributions are normalized within the active alphabet. Gradients flow through the conditional student probabilities at fixed sampled histories. The full mask includes action, citation and value tokens. The decision mask keeps the first token of each turn. Both exclude tool results and prompts. Adam updates rank-8 adapters at $2.5\times10^{-4}$.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Development, evaluation seed 123 & Pass / 60 & Initial miss / 40 & Reads\\
+\midrule
+Demonstration checkpoint & 16 & 7 & 48\\
+Full action KL & 5 / 4 / 5 & 0 / 0 / 0 & 1 / 1 / 0\\
+Decision KL & 4 / 6 / 4 & 0 / 0 / 0 & 2 / 1 / 6\\
+Delay stopping & 9 / 9 / 7 & 2 / 4 / 1 & 64 / 65 / 13\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The initial-miss column includes successes with correct first reads. Of 41 unseen decisions among 103 active positions in full KL seed 123, 39 were initial choices and only two followed mistakes. Mean teacher probability was 92.0\% for D or E and 3.9\% for the target read. Subtracting six from both stop logits while unseen increased reads. Of 24 wrong first reads, 2/18 initial misses and 2/6 initial hits ended correctly, all via D. The unmodified demonstration student recovered 1/75 natural wrong reads on initial misses across three draws.
+\head{A measurement issue}
+The sampler and differentiated forward pass used different numerical paths. Using sampler probabilities to reconstruct the first full run's losses gave a maximum discrepancy of 0.1264. We logged the differentiated student distribution in follow-up runs. The FP32 full and decision runs retained 5 and 4 successes. Recomputed masked losses match the stored values within $5\times10^{-6}$ where both distributions are recorded.
+\source{week37/warm-pairs.jsonl, week38/full-123, gate-123, defer-123 and their development trajectories. The multiturn OPD notebook reconstructs both FP32 losses.}
+\newpage
+\topic{02 \quad What does extra evidence teach?}
+A teacher can answer from privileged text while the student still has to open a document. We keep the student's input unchanged and append all three documents to the teacher, including distractors. The teacher receives no reference action. This intervention changes both information and prompt length.
+\head{Hold the state before the first choice fixed}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Teacher on 40 initially unseen tasks & Mean stop probability & Correct first choice\\
+\midrule
+1.5B Instruct & 99.1\% $\to$ 98.1\% & 0 $\to$ 0\\
+3B Instruct & 94.9\% $\to$ 62.0\% & 0 $\to$ 10\\
+Frozen demonstration student & 13.2\% $\to$ 43.4\% & 16 $\to$ 13\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Arrows compare plain and augmented inputs. All ten augmented 3B hits were A. Always reading A hits 14/40. Rotating the slots gives 26/120 hits, all A. Reversing just the appended documents at equal length drops 10 hits to three. Two teacher-only top choices, dev-016 and dev-052, led to declines in all three trained runs. On dev-052 the starting student already sampled A successfully despite ranking C first.
+\head{Remove the teacher and evaluate each saved student}
+The comparison uses 100 held-out tasks, batch size eight, training and evaluation seed 123. The unchanged demonstration checkpoint completed 24. Gains and losses use that checkpoint as the paired reference. Intervals describe task sampling under one training seed, with 4,000 resamples and no multiplicity adjustment.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Training & Pass / 100 & Gains & Losses & 95\% interval (pp)\\
+\midrule
+Full action KL & 14 & 9 & 19 & $[-20,0]$\\
+Decision KL & 12 & 8 & 20 & $[-22,-2]$\\
+Delay stopping & 16 & 13 & 21 & $[-20,3]$\\
+3B with documents & 15 & 9 & 18 & $[-19,1]$\\
+Student copy with documents & 6 & 4 & 22 & $[-28,-9]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Relative to full KL, the differences are $-2$ pp $[-7,3]$ for decision KL, $+2$ $[-3,8]$ for delayed stopping and $+1$ $[-6,8]$ for 3B with documents. Full KL passes 6/80 valued records and 8/20 absences. The demonstration checkpoint passes 24/80 and 0/20.
+\head{Check the identical-teacher control}
+Across three first batches, FP32 reduced the differentiated vs. ordinary gap from 0.01712 to below $1.14\times10^{-6}$. Sampling vs. packed scoring differed by up to $2.56\times10^{-6}$. Adam still updated 30/32 times, so 20/60 mixes in numerical drift. Shared logits with a detached teacher gave zero KL. The frozen checkpoint is the control.
+\source{week39 material includes fixed-prefix scores, disagreements.jsonl, identity.json, numerics.jsonl, updates.json and test-*.jsonl. Original runs and precision reruns have separate paths.}
+\newpage
+\topic{03 \quad Where should the extra budget go?}
+\head{Training on one shared accelerator}
+A rollout worker samples an immutable student snapshot. The learner scores that trajectory at current weights. Queue depth determines the age of the sample. No importance correction is applied. Each run uses the same sixteen training tasks with a fresh demonstration checkpoint on a 64 GiB M3 Max. Timings below exclude warm-up and include checkpoint writes.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Queue & Mean lag & Wait (s) & 16 steps (s) & Step P95 (s) & Steps in budget\\
+\midrule
+Synchronous & 0 & 1.890 & 5.404 & 0.529 & 15\\
+Depth 1 & 0.94 & 0.396 & 5.357 & 0.485 & 16\\
+Depth 3 & 2.63 & 0.454 & 5.520 & 0.549 & 15\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The original budget used the fastest observed run. The corresponding checkpoints completed 4, 6 and 6 of 60 development tasks. A first pass with concurrent workloads took 9.919, 8.762 and 9.046 seconds. Isolated replay reproduced the actions and losses. Depth one saved 1.49 seconds waiting but only 0.047 seconds overall as scoring and updating took longer. In three new order-balanced blocks with a preset four-second window the counts were 14/14/14, 16/16/15 and 14/14/14. Restoring step eight reproduced the next update exactly in all nine runs.
+\head{Inference with one optional second attempt}
+On development data we compared structural triggers alone and two additional confidence thresholds. The selected rule retries on missing evidence, inconsistent citation, refusal or budget exhaustion. The second attempt replaces the first. No outcome label enters this decision. The six policies below share measured branches on the same 100 held-out requests. Three were timed again serially with resident models.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & Pass & Attempts & Tool calls & Tokens & Serial P95 (s)\\
+\midrule
+Small model & 23 & 100 & 186 & 372 & 0.340\\
+3B model & 16 & 100 & 127 & 183 & 0.674\\
+Resample & 40 & 175 & 325 & 641 & 0.626\\
+Retrieve and restart & 34 & 175 & 325 & 651 & ---\\
+Escalate to 3B & 32 & 175 & 287 & 515 & ---\\
+Route by evidence & 35 & 175 & 325 & 653 & ---\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Serial replay reproduced all 300 paths. Four paths differed from batch eight, changing one result (test-044). The draw 0.530261 fell between 0.529955 and 0.535693. FP32 aligned all four. The baseline here is 23 vs. 24 on p. 3. Matching the second seed at 456 changes retrieval from 34 to 50. Reversing draws loses six verified absences under retry. Keeping those declarations changes 36 to 42. With rules frozen, 60 new site pairs saved 4--5 retries and preserved 2--3 more successes per seed order. No new latency measurements were taken.
+\source{week40, isolated/week40, week41, v2/timing and v2/routes.}
+\newpage
+\topic{04 \quad Narrow the repair to a wrong read}
+\head{A regression that changed the design}
+On 36 additional tasks, filling in the correct document whenever initial retrieval missed improved total completions from 10 to 14. This hid five gains and one loss. In new-035 the requested record at site 890, version 3, explicitly lacks the field. The original student opened A and declined correctly. With the record already supplied it still opened B, a neighbor, and submitted E2Z.
+
+The revised policy preserves the initial result. If the first sampled action requests a read, the requested site and version are absent from the initial hits, and the directory has a unique exact match, it redirects that read to the match. The model still chooses whether to read, stop or submit and generates all subsequent fields. A missing or ambiguous match leaves the original decision intact.
+\head{Paired changes at evaluation seed 123, one request at a time}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Split & Original & Prefill & Redirect first read & Redirect gains / losses\\
+\midrule
+Development (60) & 16 & 22 & 41 & 25 / 0\\
+Regression (36) & 10 & 14 & 26 & 16 / 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\head{How sensitive is the result to directory position?}
+Cycle the directory through three orders for each regression task, reconstruct citations and run three sampling seeds in batches of eight. Each pair shares the same random draws. The 36 tasks were reused after examining the prefill regression.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Cyclic shift & Attempts & Original & Redirect & Changed reads\\
+\midrule
+0 & 108 & 33 & 75 & 44\\
+1 & 108 & 36 & 75 & 41\\
+2 & 108 & 48 & 80 & 32\\
+\midrule
+Combined & 324 & 117 & 230 & 117\\
+\bottomrule
+\end{tabular*}
+\end{center}
+There were 113 gains and zero losses, a difference of 34.88 percentage points. Resampling whole tasks with nine pairs each gives a 95\% interval of $[25.93,43.52]$ points. Four redirected reads still failed, three on missing fields and one on citation. Other failures include early stops and submissions with unseen evidence.
+\head{Engineering implication}
+A post hoc deterministic baseline uses only the requested key, public directory and returned text. Exact matching and parsing the fixed field passed all 100 held-out cases, including 20 verified absences, with 66 reads beyond the initial lookups and zero model calls. Direct parsing suffices under these guarantees. Model comparisons diagnose policy behavior in this controlled setting. The experiment cannot establish reliability for open-ended tools, ambiguous records, or clinical decisions. For initial misses, A/B/C pass counts changed from 37/6/22 to 60/58/60 out of 72 each. Exchanging the two initial texts alone on 27 dual-hit tasks reduced demonstration passes from 39 to 11 in 81 paired draws. The retry and redirect policies were evaluated separately.
+\source{week42/new.jsonl, guard-new.jsonl, rotation.jsonl, summary.json and rule.jsonl. See week43 for the isolated package check and phase3/demo/index.html for matched development paths.}
+\newpage
+\topic{05 \quad What makes a request necessary?}
+\head{An input ablation changed the task}
+Each original directory included the same site twice and the same version twice. Taking each mode identified the requested record without reading the question. The shortcut reproduced all 396 reference paths. All 66 dual-hit cases presented the archive first because the alternating-order branch was tied to an always-even index. Every reference path required at most one follow-up call.
+\head{Read the wrong record and keep it in context}
+The 25 corrected first reads on p. 2 remove the mistake. For a separate test, fix a correct read or either incorrect read on each of 40 initially missed tasks. Continue from the actual response at seed 123. All checkpoints use training seed 123. The 80 wrong starts share 40 tasks.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+v1 checkpoint & Pass after hit /40 & Revisit /80 & Pass after error /80 & Via D\\
+\midrule
+Demonstrations &38&0&0&0\\
+Full KL &22&1&0&0\\
+Decision KL &19&5&2&0\\
+Delay stopping &10&28&7&5\\
+3B with documents &25&8&6&0\\
+Copy with documents &8&0&0&0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Delaying stops recovered access 28 times. Only seven ended correctly. On the right starts with an available value it passed 3/32. All six augmented 3B successes followed A and cited C. This motivated testing all wrong primary slots on each request.
+\head{The paired registry (v2)}
+Each directory holds two sites crossed with two versions. The same four main documents and two supplements serve four different requests. A--D open a main record. I and J read supplements 5 and 6. E requires a final source and code. F verifies an empty field, G reports a sealed record and H flags a same-priority conflict. Four read attempts fit in the budget, including an injected mistake. A timeout consumes a call.
+
+Each directory has a direct value, a transient timeout, a pointer and an exceptional disposition. The first timeout needs a retry. A pointer requires a subsequent read of its specified supplement even if another record has the same code. The scoring function independently checks order, access, outcome and citation. Directory order, exceptional state and pointer choice are shuffled. No initial full text is supplied.
+
+Training, development and test use 60, 12 and 18 disjoint directories with two distinct question templates per split. A request-blind strategy can pass only one of four distinct terminal answers. Reading A and following its evidence passes 18/72. Parsing the public request and tool returns passes 72/72. This remains a structured workflow with an exact key, a fixed schema and a fixed mixture per directory.
+\source{week35/registry.py, results/review, results/v2/train.jsonl, dev.jsonl, test.jsonl and v2/order.jsonl.}
+\newpage
+\topic{06 \quad Choose supervision by decision state}
+\head{First test the teacher on the same prefixes}
+The v2 demonstration student starts from Week 23 medical SFT and learns 240 shortest public-policy trajectories in 60 Adam steps (batch four, seed 123, learning rate $10^{-3}$). Freeze that checkpoint. Compare the next action with an unadapted 3B model on the same 48 development requests. The wrong start uses the next main slot cyclically. The final row includes only the 24 pointer and timeout tasks, after the required second call.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Top choice matches & Student & 3B & + preview & Reversed & Filler \\
+\midrule
+Before reading /48 &39&6&12&5&4\\
+After wrong read /48 &0&1&11&8&0\\
+After right read /48 &47&20&13&7&21\\
+After two checks /24 &24&9&4&0&12\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The three extended prompts have identical token counts per prefix. Filler appends question-mark tokens and can itself affect behavior. Preview adds all six bodies without replacing the verification requirement. On wrong starts mean target probability rises from 1.4\% to 22.1\% for 3B. After right starts it falls from 38.6\% to 27.8\%. E here measures entry to submission. Citation and value are graded separately.
+\head{Match tasks, updates and the opportunity to recover}
+Each arm starts from the same saved adapter. Each training seed (123, 456, 789) draws 96 training requests without replacement, four per update for 24 steps, Adam at $2.5\times10^{-4}$. Each mixed batch has two natural starts and two forced wrong first reads, cycling through the three alternatives. The injected token, tool text and prompt receive no loss. Training uses native model precision with FP32 action projections. Rollouts refresh after every update except for frozen paths and scripted continuations.
+
+The plain and preview arms use the full 3B distribution on every generated field. For a second comparison, an explicit public policy proposes a next symbol $a^*$ from observed evidence. The guided target is $p'=0.8\,\delta_{a^*}+0.2\,p_{3B}$. We mask downstream fields after an incompatible partial submission. This changes supervision and masking together. The decision arm retains only the first token per turn. The natural arm removes forced starts entirely. The fixed arm samples all suffixes at version zero before training. It shares tasks, starts, target function and update count with refreshed reverse KL. Active token counts differ.
+
+Two exploratory additions test forward KL with the same guided target and cross-entropy on scripted repairs. For reverse KL the per-logit gradient is $q_i(\log(q_i/p'_i)-D_{\rm KL}(q\Vert p'))$. When the student gives a useful action very little mass this can be small. Forward KL gives $q_i-p'_i$. Later sampled states can differ, so the comparison covers the full training procedure.
+\source{week39/probe.py, week38/paired.py, results/v2/probe.jsonl and each run's steps.jsonl.}
+\newpage
+\topic{07 \quad Can the student recover without help?}
+\head{Keep the mistake and charge for it}
+Each saved student runs in FP32 without a teacher. We batch 12 requests, sharing each initial forward across two draws (123, 456) and five starts. One start is natural. The other four force a first read, retaining its response and cost. We match random draws by request, turn and field. Each triple reports final successes in training seed order (123, 456, 789). The demonstration checkpoint is shared.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Training & Natural /144 & Correct first /144 & Wrong first /432\\
+\midrule
+Demonstrations &80 &100 &0\\
+Plain 3B &0 / 0 / 0 &45 / 21 / 36 &0 / 0 / 0\\
+3B with preview &20 / 14 / 28 &24 / 17 / 32 &17 / 1 / 25\\
+Guided, fixed paths &11 / 21 / 50 &47 / 78 / 77 &0 / 0 / 7\\
+Guided, refreshed &17 / 21 / 40 &47 / 59 / 60 &0 / 0 / 7\\
+Decisions only &33 / 33 / 32 &81 / 80 / 53 &15 / 0 / 2\\
+Natural training starts &42 / 31 / 55 &91 / 104 / 95 &0 / 0 / 0\\
+Guided, forward KL &7 / 18 / 13 &12 / 26 / 20 &14 / 12 / 12\\
+Scripted repairs &39 / 48 / 49 &59 / 74 / 58 &13 / 14 / 20\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\head{Which gains survive the full task?}
+Refreshed and fixed paths each recovered 7/1,296 attempts. The paired difference was $0.00$ pp $[-0.23,0.23]$ after errors, $-0.93$ $[-3.70,1.85]$ on natural starts and $-8.33$ $[-12.27,-4.63]$ after correct reads. The two arms used 614 and 745 supervised positions. With preview, all four requests had the correct top-ranked first action in 15 of 54 directory and training-seed pairs, versus zero with plain 3B. Of 62 natural successes, 60 involved empty, sealed or conflicting records. Only two required a source and code.
+
+Forward KL raised target revisits from 23 to 348 after errors compared with refreshed reverse KL. Only 38 ended correctly. Scripted repairs gained $3.63$ pp $[2.24,5.09]$ after errors versus demonstrations but lost $24.07$ pp $[18.52,29.86]$ on natural starts. They recovered only 3 of 115 spontaneous misreads.
+\head{A workflow change with the same student}
+After a mismatched read, an external lookup forces one read of the requested key. The demonstration student then continues. This rescued 237/432 induced errors. There were still 103 citation failures and 58 exhausted budgets. In natural operation only 10/144 attempts triggered the lookup. Success rose from 80 to 84, reads from 175 to 188. All four gains had target A. The 32 immediate stops were untouched.
+
+We resample 18 directories 4,000 times, keeping requests, slots and seeds together. The paired 95\% percentile intervals condition on the training runs. Comparisons are exploratory, with shared test data and no multiplicity adjustment. The exact key makes direct parsing viable. These estimates apply to this structured registry.
+\source{week38/results.py, results/v2/summary.json, per-run test.jsonl and results/v2/recover.jsonl.}
+\end{document}

@@ -1,0 +1,50 @@
+{
+  "0": {
+    "n": 108,
+    "before": 33,
+    "after": 75,
+    "gain": 42,
+    "loss": 0,
+    "interval_pp": [
+      25.93,
+      51.85
+    ],
+    "interventions": 44
+  },
+  "1": {
+    "n": 108,
+    "before": 36,
+    "after": 75,
+    "gain": 39,
+    "loss": 0,
+    "interval_pp": [
+      25.0,
+      47.22
+    ],
+    "interventions": 41
+  },
+  "2": {
+    "n": 108,
+    "before": 48,
+    "after": 80,
+    "gain": 32,
+    "loss": 0,
+    "interval_pp": [
+      19.44,
+      40.74
+    ],
+    "interventions": 32
+  },
+  "combined": {
+    "n": 324,
+    "before": 117,
+    "after": 230,
+    "gain": 113,
+    "loss": 0,
+    "interval_pp": [
+      25.93,
+      43.52
+    ],
+    "interventions": 117
+  }
+}

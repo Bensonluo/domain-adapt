@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adaptstack"
-version = "0.1.0.dev0"
+version = "0.2.0rc1"
 description = "A domain-agnostic methodology and toolchain for adapting small language models."
 readme = "README.md"
 requires-python = ">=3.10"

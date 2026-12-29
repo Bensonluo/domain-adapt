@@ -1,0 +1,20 @@
+{
+  "arm": "demo",
+  "seed": 123,
+  "steps": 40,
+  "bs": 5,
+  "lr": 0.001,
+  "initial": "sft",
+  "adapter": "8317b7c94aa28614878ee71438125e89de22543e3bed787a2eda6912d6c34f3a",
+  "peak_bytes": 3991684794,
+  "reasons": {
+    "missing": 11,
+    "unverified": 91,
+    "ok": 53,
+    "citation": 23,
+    "early_stop": 2
+  },
+  "extra": false,
+  "teacher": null,
+  "version": 40
+}

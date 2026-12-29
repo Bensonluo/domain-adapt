@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 123,
+    "loss": 0.0,
+    "norm": 2.748001861618832e-07,
+    "updated": false
+  },
+  {
+    "seed": 456,
+    "loss": 0.0,
+    "norm": 3.9418702613147616e-07,
+    "updated": false
+  },
+  {
+    "seed": 789,
+    "loss": 0.0,
+    "norm": 8.46206717142195e-07,
+    "updated": false
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "arm": "externalplus",
+  "seed": 456,
+  "steps": 32,
+  "bs": 2,
+  "lr": 0.00025,
+  "initial": "runs/adaptstack/p3/demo-123.safetensors",
+  "adapter": "ca62ccdaaa6d032f3c4d63d0a5b39e45df9bf8807635bf6ee57f6e65d0b36fdd",
+  "peak_bytes": 9825918180,
+  "reasons": {
+    "ok": 7,
+    "unverified": 32,
+    "early_stop": 9,
+    "citation": 9,
+    "value": 3
+  },
+  "extra": true,
+  "teacher": "teacher",
+  "version": 32
+}

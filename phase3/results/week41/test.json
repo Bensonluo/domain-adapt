@@ -1,0 +1,125 @@
+[
+  {
+    "policy": "small",
+    "threshold": 0,
+    "n": 100,
+    "ok": 23,
+    "covered": 100,
+    "calls": 186,
+    "attempts": 100,
+    "tokens": 372,
+    "strong": 0,
+    "seconds": 69.01083199897403,
+    "p95": 1.0996029667003313,
+    "by_kind": {
+      "timeout": 5,
+      "conflict": 7,
+      "clean": 6,
+      "neighbor": 1,
+      "empty": 2,
+      "stale": 2
+    }
+  },
+  {
+    "policy": "strong",
+    "threshold": 0,
+    "n": 100,
+    "ok": 16,
+    "covered": 100,
+    "calls": 127,
+    "attempts": 100,
+    "tokens": 183,
+    "strong": 100,
+    "seconds": 56.979807908050134,
+    "p95": 1.340254029803691,
+    "by_kind": {
+      "clean": 8,
+      "conflict": 7,
+      "neighbor": 1
+    }
+  },
+  {
+    "policy": "retry",
+    "threshold": 0,
+    "n": 100,
+    "ok": 40,
+    "covered": 100,
+    "calls": 325,
+    "attempts": 175,
+    "tokens": 641,
+    "strong": 0,
+    "seconds": 119.4346035419876,
+    "p95": 2.1251333761516435,
+    "by_kind": {
+      "stale": 6,
+      "timeout": 6,
+      "conflict": 9,
+      "clean": 8,
+      "empty": 7,
+      "neighbor": 4
+    }
+  },
+  {
+    "policy": "lookup",
+    "threshold": 0,
+    "n": 100,
+    "ok": 34,
+    "covered": 100,
+    "calls": 325,
+    "attempts": 175,
+    "tokens": 651,
+    "strong": 0,
+    "seconds": 121.50858925301145,
+    "p95": 2.1118471229507123,
+    "by_kind": {
+      "timeout": 7,
+      "conflict": 7,
+      "clean": 6,
+      "empty": 5,
+      "neighbor": 5,
+      "stale": 4
+    }
+  },
+  {
+    "policy": "escalate",
+    "threshold": 0,
+    "n": 100,
+    "ok": 32,
+    "covered": 100,
+    "calls": 287,
+    "attempts": 175,
+    "tokens": 515,
+    "strong": 75,
+    "seconds": 114.13623332502175,
+    "p95": 2.2318614881096437,
+    "by_kind": {
+      "clean": 11,
+      "timeout": 5,
+      "conflict": 10,
+      "neighbor": 2,
+      "empty": 2,
+      "stale": 2
+    }
+  },
+  {
+    "policy": "hybrid",
+    "threshold": 0,
+    "n": 100,
+    "ok": 35,
+    "covered": 100,
+    "calls": 325,
+    "attempts": 175,
+    "tokens": 653,
+    "strong": 1,
+    "seconds": 122.24354542000219,
+    "p95": 2.1118471229507123,
+    "by_kind": {
+      "timeout": 7,
+      "conflict": 7,
+      "clean": 7,
+      "empty": 5,
+      "neighbor": 5,
+      "stale": 4
+    }
+  }
+]

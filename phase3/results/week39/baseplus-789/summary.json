@@ -1,0 +1,22 @@
+{
+  "arm": "baseplus",
+  "seed": 789,
+  "steps": 32,
+  "bs": 2,
+  "lr": 0.00025,
+  "initial": "runs/adaptstack/p3/demo-123.safetensors",
+  "fp32": false,
+  "adapter": "fcec68ea0fd84e1961fabc3ccca7b7a1e239f61e1c5158abecf845994b8b93e7",
+  "peak_bytes": 6669791870,
+  "reasons": {
+    "missing": 2,
+    "unverified": 40,
+    "citation": 3,
+    "early_stop": 12,
+    "value": 1,
+    "ok": 2
+  },
+  "extra": true,
+  "teacher": "base",
+  "version": 32
+}
