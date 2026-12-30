@@ -1,7 +1,7 @@
 # Phase 0 评估报告
 
-> 数据来源: [4bit-QLoRA-post-training @ 9267c7c](https://github.com/luopeng/4bit-QLoRA-post-training/tree/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/master_data) 项目 master_data 领域评估（2026-05-31）
-> 评估脚本: [`domains/master_data/eval/evaluate.py`](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/master_data/eval/evaluate.py)
+> 数据来源: [TuneSmith @ 9267c7c](https://github.com/Bensonluo/TuneSmith/tree/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/master_data) 项目 master_data 领域评估（2026-05-31）
+> 评估脚本: [`domains/master_data/eval/evaluate.py`](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/master_data/eval/evaluate.py)
 > 评估集: 800 条（institution 400 + product 400）；这是独立 `master_data/Gemma 26B` 案例，不是 Week 6 `medical_entity/Qwen` 模型的后续评估
 
 > **2026-08-28 方法论纠错**：以下数值保留为历史观测，但旧评估集经过多轮迭代后应视为 dev。base 与 finetuned 的 runtime、temperature、max tokens 不完全一致，因此差异代表两条完整推理链路之差，不能全部归因于 LoRA/SFT。数据来自同源合成生成流程，真实业务外部效度尚未验证。详见 [CORRECTIONS.md](CORRECTIONS.md)。

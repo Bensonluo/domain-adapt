@@ -4,6 +4,12 @@
 
 [离线回放](demo/index.html) · [技术报告增补](paper/addendum.pdf) · [训练、推理与回归设计](week44/README.md) · [30 分钟分享](week44/talk.md) · [技术文章](week44/articles.md) · [运行与复核](#运行与复核)
 
+## 规则能查对编号，换成顾客的说法呢？
+
+[工单回放](demo/index.html#tickets) · [任务与规则](week37/README.md) · [17 次训练](week38/README.md) · [政策与双来源复测](week39/README.md) · [结果](results/v4/audit.json)
+
+12 项模拟业务政策，每项 8 件，覆盖同单多件、口语指代、政策例外和冲突记录。熟悉词表的规则完成 88/96。只改顾客说法完成 50 件，只改跟进完成 25 件，两处都改完成 10 件。3B 双改写完成 32 件，统一标点后完成 31 件。只换政策时，48 个案例里只在一个案例的两版政策下都判对。下文保留原查档实验的满分结果与逐次修改依据。
+
 ## 同一个目录，换一个请求会怎样？
 
 第一轮的规则能完成 100/100。更有解释力的发现是，遮住请求也能完成最初的 396 题。候选里重复次数最多的站点和版本正好就是目标。第二轮把每份目录配成四种请求，加入重试、更正指针、同值异源和无法核实的记录。保留集上，固定查 A 完成 18/72，按请求执行的规则完成 72/72。
@@ -338,3 +344,58 @@ export PYTHONPATH=phase2/adaptstack/src:phase3 HF_HUB_OFFLINE=1
 ```
 
 第一轮原始结果、第一轮追加探查和第二轮实验分别位于各周结果目录、[review](results/review/) 和 [v2](results/v2/)。v2 下的 timing、routes 与 order.jsonl 沿用第一轮任务格式。routes 下的 fresh 记录另含 60 道新请求。第二轮配对任务按目录和槽位编号，模型提示不包含任务 ID。
+
+## 追加复测
+
+[Week 37 同题轮换](week37/README.md) · [Week 38 监督与错读比例](week38/README.md) · [Week 39 教师探针](week39/README.md) · [回放](demo/index.html#rotation) · [逐项复算](results/v3/audit.json)
+
+只改展示顺序，三种轮换的成功数为 36、22、39，原序为 80/144。给教师预览正文后，指定错读时下一步命中由 3 增至 38/144，限定到三个未读主槽时由 57 降到 53。更常继续读与选对目标可以分开测量。在公开键唯一的条件下，规则直接解析可完成全部请求。保留模型续写并在调用前仅改写错读请求，80/144 提升到 88/144，读数 175→174。
+
+以下使用已有 v2 示范权重和本地模型，每次写入独立目录。原训练结果与新增结果分别保存在 v2、v3。只需复算现有数据时，执行最后一行即可。
+
+```bash
+export PYTHONPATH=phase3:phase2/adaptstack/src HF_HUB_OFFLINE=1
+(
+  set -e
+  work=$(mktemp -d)
+  export P3_OUT="$work/results" P3_CACHE="$work/cache"
+  mkdir -p "$P3_OUT" "$P3_CACHE"
+  cp -R phase3/results/v2 "$P3_OUT/"
+  cp runs/adaptstack/p3/v2-warm.safetensors "$P3_CACHE/"
+  .venv/bin/python -m week37.counterfactual
+  .venv/bin/python -c 'from week39.probe import run; run(True)'
+  .venv/bin/python -m week38.paired rule_ce uniform dose10
+  .venv/bin/python -m week37.paired_eval {rule_ce,uniform,dose10}-{123,456,789}
+  .venv/bin/python -m week39.paired_audit
+)
+.venv/bin/python -m pytest -q phase3/tests/test_paired.py
+```
+
+<a id="tickets-run"></a>
+
+## 工单复现 · v4
+
+从仓库根目录运行。归档复算使用现有 JSONL，只在汇总文件缺失时新建。重跑实验需要本地 Qwen2.5 1.5B 与 3B Instruct、MLX 和 Metal。训练与评测使用新目录，保留原始归档。
+
+```bash
+export PYTHONPATH=phase3:phase2/adaptstack/src HF_HUB_OFFLINE=1
+.venv/bin/python -m week39.ticket_audit
+.venv/bin/python -m pytest -q phase3/tests/test_tickets.py
+.venv/bin/python phase3/demo/build.py
+
+(
+  set -e
+  work=$(mktemp -d)
+  export P3_OUT="$work/results" P3_CACHE="$work/cache"
+  .venv/bin/python -m week37.tickets
+  .venv/bin/python -m week37.fresh
+  for run in train fresh factorial checks independent normalized matched precision retrain
+  do
+    .venv/bin/python -m week38.ticket_opd "$run"
+  done
+  .venv/bin/python -m week39.ticket_audit
+  echo "$work"
+)
+```
+
+每个模型目录的 test、fresh 分别保存原版与同案改写。main 记录按工单 ID 和已读顺序查表，空串为首读决策，1、2 为只读一件，12、21 为两种补查顺序。原生精度主组枚举所有前缀，FP32 复测和单项改写只保留自然路径。A/B/C/D 依次为办理、不予办理、补充信息和人工核查，R 为改查另一件。规则只读公开字段，评分时才核对目标与动作。部分旧实验也使用 fresh 作为文件名，v4 中的 fresh 专指同一工单改写。

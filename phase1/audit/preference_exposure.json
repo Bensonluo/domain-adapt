@@ -1,0 +1,32 @@
+{
+  "configs": 9,
+  "full_overlap": 50,
+  "used_overlap": 0,
+  "dev_groups": 100,
+  "grouped_dev_groups": 79,
+  "grouped_overlap": 0,
+  "used": {
+    "n": 300,
+    "chosen_over": 190,
+    "rejected_over": 1,
+    "either_over": 190,
+    "changed": 75,
+    "skewed->skewed": 58,
+    "matched->matched": 30,
+    "mid->mid": 137,
+    "skewed->mid": 64,
+    "mid->matched": 11
+  },
+  "holdout": {
+    "n": 100,
+    "chosen_over": 57,
+    "rejected_over": 0,
+    "either_over": 57,
+    "changed": 29,
+    "skewed->mid": 26,
+    "skewed->skewed": 18,
+    "matched->matched": 10,
+    "mid->mid": 43,
+    "mid->matched": 3
+  }
+}

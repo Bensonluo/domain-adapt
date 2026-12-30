@@ -11,7 +11,7 @@ Phase 1 Week 19: Teacher 答案批量生成 (mlx_lm 直跑, 不依赖 LM Studio)
   - **resume**: 读已有输出, 跳过已答 question_id (4-7h 长跑必备)
   - **增量落盘**: 每答一题 append+flush, crash-safe
   - **<think> 兜底**: strip_think 剥除残留思考块 (thinking-off 后通常无, 兜底)
-  - **字母合规 + 准确率统计**: extract teacher_letter, 报 letter_matches_gold (蒸馏天花板)
+  - **字母合规 + 准确率统计**: extract teacher_letter, 报 letter_matches_gold (生成训练答案匹配率)
   - **smoke**: --limit 50 先测吞吐 → 决定 N
   - **MTL_TIMEOUT=0**: 防 Apple Silicon Metal 超时 (week11 CPT 同款坑)
 
@@ -147,7 +147,7 @@ def main():
     print(f"\n[teacher] ✓ 本次生成 {n_done} 条 → {args.out}", flush=True)
     if n_done:
         print(f"[teacher] tok/s={tps:.1f} | compliant={n_compliant/n_done:.3f} | "
-              f"★ teacher_acc(对gold)={n_correct/n_done:.3f} (= distill 臂天花板) | wall={wall:.0f}s", flush=True)
+              f"训练回答与 gold 匹配率={n_correct/n_done:.4f} | wall={wall:.0f}s", flush=True)
         avg_dt = tot_elapsed / n_done
         for N in (500, 1000, 2000):
             print(f"[teacher]   外推 N={N} ≈ {N*avg_dt/3600:.1f}h (单题均值 {avg_dt:.1f}s)", flush=True)

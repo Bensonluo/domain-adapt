@@ -13,7 +13,7 @@
 
 ### 1. DistilBERT (Sanh 2019)
 - 链接: https://arxiv.org/abs/1910.01108
-- 核心贡献: 蒸馏奠基 — 用 teacher 的 soft label 训练 student
+- 核心贡献: 结合教师软标签、掩码语言建模和表示对齐
 - 关注点: Knowledge distillation loss (KL divergence on logits)、Layer loss
 
 ### 2. Self-Instruct (Wang 2022)
@@ -23,19 +23,24 @@
 
 ### 3. Zephyr 7B (Tunstall 2023)
 - 链接: https://arxiv.org/abs/2310.16944
-- 核心贡献: 用 GPT-4 蒸馏到 7B 的完整范式
-- 关注点: AIF (Alignment Instruction Feedback) 数据 + DPO 对齐
+- 核心贡献: 先用示范回答训练，再利用教师对多个候选的排序优化偏好
+- 关注点: AI Feedback（AIF）与蒸馏式直接偏好优化（dDPO）
 
 ---
 
-## 三种蒸馏方法对比
+## 监督目标和前缀来源
 
-| 维度 | Response | Feature | On-Policy |
-|------|----------|---------|-----------|
-| **做法** | 大模型答→小模型学 | 对齐中间层表示 | 小模型生成→大模型评分 |
-| **成本** | 低（API 费用） | 中（需访问 hidden） | 高（多轮交互） |
-| **深度** | 浅（只学输出） | 中（学内部表示） | 深（学策略） |
-| **适用** | 快速验证 | 有 teacher 权重时 | 最终优化 |
+回答、表示和逐词分布描述学生学什么。On-policy 描述训练时由哪一个策略产生当前前缀。两项可以组合，例如学生采样后既可用教师分布监督，也可筛选完整回答。
+
+| 对照 | 前缀来源 | 学习信号 | 主要成本与适用条件 |
+|---|---|---|---|
+| 回答蒸馏 | 固定示范 | 教师生成的文本，用交叉熵拟合 | 生成与验证示范，见 Week 19 |
+| 表示蒸馏 | 可选固定或学生生成 | 隐状态或其映射之间的距离 | 需要中间激活及层间对齐 |
+| 离线 logit KD | 固定训练回答 | 教师 Top-20 内的条件分布 | 离线提取和保存 logits，见 Week 20 A |
+| 单轮拒绝采样 | 固定学生生成八个候选 | 按分数或规则选回答，再做 SFT | 候选生成、筛选与回退，见 Week 20 B |
+| 在线逐 token 蒸馏 | 当前学生生成 | 教师在同一前缀下的动作分布 | 学生采样、教师前向与更新，见 [Week 24](../../phase2/week24/README.md) |
+
+[监督与采样方式对照](../notes/week18_distillation_comparison.md) · [GKD 原文](https://arxiv.org/abs/2306.13649)
 
 ---
 
@@ -44,8 +49,8 @@
 - [x] [`../notes/week18_distilbert.md`](../notes/week18_distilbert.md) — 论文精读笔记（triple loss + 初始化 ablation + feature distillation 本质）
 - [x] [`../notes/week18_self_instruct.md`](../notes/week18_self_instruct.md) — 论文精读笔记（四步自举 + 合成数据 trade-off）
 - [x] [`../notes/week18_zephyr.md`](../notes/week18_zephyr.md) — 论文精读笔记（dSFT + AIF + dDPO 三步管线）
-- [x] [`../notes/week18_distillation_comparison.md`](../notes/week18_distillation_comparison.md) — 三种方法对比表 + 决策框架 + 自测题解答
-- [x] 3 篇论文 PDF（对照用）— [papers/](papers/)
+- [x] [`../notes/week18_distillation_comparison.md`](../notes/week18_distillation_comparison.md) — 监督与采样方式对比表 + 决策框架 + 自测题解答
+- [x] 3 篇论文 PDF（对照用）— 本地 `papers/` 阅读副本，公开入口见本周论文笔记
 
 ---
 
@@ -62,5 +67,5 @@
 ## 验收清单
 
 - [x] 3 篇论文精读完成（DistilBERT / Self-Instruct / Zephyr）
-- [x] 三种蒸馏方法对比表完成（Response / Feature / On-Policy + 决策框架）
+- [x] 完成 Response、Feature 与 On-Policy 对照，补充固定前缀 KD 和单轮筛选
 - [x] 能解释每种方法的适用场景 → 见 [comparison 第四节](../notes/week18_distillation_comparison.md)

@@ -1,5 +1,5 @@
 """
-Phase1 Week20: 蒸馏深度专题结果汇总 (Part A Logit-KD + Part B On-Policy)
+Phase1 Week20: 蒸馏深度专题结果汇总 (Part A Logit-KD + Part B 单轮拒绝采样 SFT)
 
 读各臂 eval 产物 → week20_summary.json + 对照表 (含 base + week19 response + GRPO).
 
@@ -12,7 +12,7 @@ Phase1 Week20: 蒸馏深度专题结果汇总 (Part A Logit-KD + Part B On-Polic
 
 输出:
   {sweep}/week20_summary.json  — arms[] schema 镜像 week19 distill_summary.json (逐字段可比)
-  stdout — 大对照表 (Part A KD / Part B on-policy / week19 response / GRPO)
+  stdout — 大对照表 (Part A KD / Part B 单轮拒绝采样 SFT / week19 response / GRPO)
 
 Usage:
   python phase1/week20/summarize_week20.py --sweep phase1/results/week20_distill \
@@ -39,6 +39,28 @@ W19 = {  # week19 response 蒸馏 (hard label), 从 distill_summary.json 读, �
 def read_json(p):
     p = Path(p)
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def teacher_top1(sweep):
+    """Decode the first completion position using the shared Qwen tokenizer."""
+    path = sweep / "data/teacher_topk_logits.jsonl"
+    if not path.exists():
+        return {}
+    from tokenizers import Tokenizer
+
+    results = Path(__file__).resolve().parents[1] / "results"
+    tok = Tokenizer.from_file(str(results / "week12_lora_cpt/50_50_fused/tokenizer.json"))
+    scores = {}
+    with path.open(encoding="utf-8") as rows:
+        for line in rows:
+            row = json.loads(line)
+            first = row["positions"][0]
+            q = row["question_id"]
+            if first["pos"] != 0 or q in scores:
+                raise ValueError(f"Unexpected training record {q}")
+            text = tok.decode(first["topk_tokens"][:1]).strip().upper()
+            scores[q] = (row["gold"].upper(), text)
+    return scores
 
 
 def kd_hyperparams(sweep, v):
@@ -115,13 +137,17 @@ def main():
             arm["teacher_fallback_rate"] = fallback_rate(sweep, v)
         arms.append(arm)
 
+    matches = teacher_top1(sweep)
+    first = sum(text[:1] == gold for gold, text in matches.values())
+    exact = sum(text == gold for gold, text in matches.values())
     summary = {
         "base": "phase1/results/week12_lora_cpt/50_50_fused",
-        "method": "week20_distillation_deep_dive (PartA logit_KD + PartB on_policy)",
+        "method": "week20_distillation_deep_dive (PartA logit_KD + PartB rejection_sampling_SFT)",
         "teacher": "Qwen3-30B-A3B-Instruct-2507-MLX-4bit (mlx_lm, 4bit)",
         "n_train": 2000,
         "base_metrics": {"cmexam_holdout": base_cmexam, "cmmlu_medical": base_med, "cmmlu_general": base_gen},
-        "teacher_train_acc_vs_gold": 0.892,   # extract_teacher_logits top1==gold (天花板参考)
+        "teacher_train_acc_vs_gold": first / len(matches) if matches else None,
+        "teacher_train_top1": dict(n=len(matches), first_character=first, exact_letter=exact),
         "references": {"grpo": GRPO_REF, "week19_response": W19},
         "arms": arms,
     }
@@ -166,7 +192,8 @@ def main():
     row(GRPO_REF["label"], GRPO_REF["cmexam"], GRPO_REF["d_cm"], GRPO_REF["med"],
         GRPO_REF["d_med"], GRPO_REF["gen"], GRPO_REF["d_gen"], "(RL 对照)")
     print("=" * 96)
-    print("  teacher train acc vs gold = 0.892 (Part A 天花板参考; holdout teacher acc ≈0.865 week19)")
+    if matches:
+        print(f"  教师训练题 Top-1 首字符匹配 {first}/{len(matches)}，完整字母匹配 {exact}/{len(matches)}")
     print(f"\n[✓] week20_summary.json → {sweep}/week20_summary.json")
 
 

@@ -13,11 +13,11 @@
 
 **评估管线接通 + base vs CPT-fused 对比，并用真数据补完闭环**。
 
-week11 已证：15 条 fake-tokenizer 合成数据 CPT 只学「医疗腔调」（form）不学「知识」（fact）。本周先把**评估能力**搭起来，用现成的 base + week11 假数据 CPT 产物跑一次，结果比预期更极端：**假数据 CPT 不仅没带来领域提升，反而全面退化**（医疗 −20%、通用遗忘 +42%）。
+Week 11 使用合成小样本。沿用该模型并接入 CMMLU 后，医学指标下降约 0.20，通用遗忘指标约 +42%。
 
-随后用**真数据（5684 条真实医学/通用语料，70-30 配比）重训同一套 200 iter 全量 CPT**，与假数据并列对比，闭环检验「假数据是否退化根因」——结论见下方[「真数据闭环」](#真数据闭环week12-补完假数据-vs-真数据对照)。
+随后用**真数据（5684 条真实医学/通用语料，70-30 配比）重训同一套 200 iter full 模式 CPT**，与假数据并列对比，闭环检验「假数据是否退化根因」——结论见下方[「真数据闭环」](#真数据闭环week12-补完假数据-vs-真数据对照)。
 
-**多配比 ablation（纯领域/70-30/50-50 trade-off）留 week13**：那需要真数据重训出多个模型才有对照意义。
+**配比对照**在本周后半段使用 Qwen3-1.7B 和 LoRA 完成，见下文。
 
 ---
 
@@ -145,7 +145,7 @@ CMMLU 是 4 选 1，**随机基线 25%**。0.8B 在 CMMLU 绝对分通常 25-40%
 
 ## 真数据闭环（week12 补完：假数据 vs 真数据对照）
 
-> 用真数据（70-30，5684 train / 631 val 真实文本）重训**同一套** 200 iter 全量 CPT（lr 1e-5，batch 1，与 week11 假数据严格对齐），fuse 后评估，与假数据并列。检验「假数据是否退化根因、真数据能否学到 fact 且不退化」。
+> 用真数据（70-30，5684 train / 631 val 真实文本）重训**同一套** 200 iter full 模式 CPT（lr 1e-5，batch 1，与 week11 假数据严格对齐），fuse 后评估，与假数据并列。检验「假数据是否退化根因、真数据能否学到 fact 且不退化」。
 
 ### 训练行为对照（关键）
 
@@ -184,11 +184,11 @@ CMMLU 是 4 选 1，**随机基线 25%**。0.8B 在 CMMLU 绝对分通常 25-40%
 
 ### 闭环结论：假数据确实更糟，但真数据也没转正
 
-1. **「假数据是退化根因」部分成立**：真数据在两条轴上都明显更轻——domain 退化 −0.086 vs −0.199（约 **2.3×** 轻）、遗忘 +13.3% vs +41.9%（约 **3.2×** 轻）。假数据的过拟合（loss 0.012）确实在**额外破坏** base 能力。方向性印证了原假设。
+1. **真实文本组下降较少**。领域 −0.086 对 −0.199，通用遗忘 +13.3% 对 +41.9%。语料规模、分段和内容同时变化，暂时难以拆出单独贡献。
 
-2. **但真数据 domain gain 仍未转正**（8/8 还是 regressed，只是幅度小）。结合训练 loss 持平 3.18 → 真数据这轮**根本没学到医疗 fact**，所以谈不上「领域提升」。退化 −0.086 更像是「全量微调扰动权重导致的轻微漂移」，而非「学了新的忘了旧的」。
+2. **真实文本组领域指标仍下降**。该次训练 loss 约 3.18，八项均下降。步数不足、更新幅度与评估匹配程度都可能影响结果。
 
-3. **200 iter 全量 CPT 的结果与后续方向**：当前配置未出现正 domain gain，医疗与通用指标仍下降（约 −9% 医疗 / −13% 通用）。训练步数、lr 与参数更新方式是可能的影响因素，后续可比较两类调整：
+3. **200 iter full 模式 CPT 的结果与后续方向**：当前配置未出现正 domain gain，医疗与通用指标仍下降（约 −9% 医疗 / −13% 通用）。训练步数、lr 与参数更新方式是可能的影响因素，后续可比较两类调整：
    - **增加 iter / 调整 lr**（同时观察遗忘与 domain/general 数据配比的影响）
    - **采用 PEFT（LoRA）** 将可训练参数限制在 adapter，冻结 base 权重
 
@@ -202,7 +202,7 @@ CMMLU 是 4 选 1，**随机基线 25%**。0.8B 在 CMMLU 绝对分通常 25-40%
 
 ## Week12 补完：换模型 + LoRA-CPT 比例 sweep（→ 正 domain gain 基线）
 
-> 真数据闭环的结论是「200 iter 全量 CPT underfit 且漂移，domain gain −0.086 未转正」。补完方向原列在「留 week13」（LoRA + 加 iter + 配比 ablation），这里直接执行——目标是产出一个 **domain gain > 0 的 CPT 基线**作 week15 DPO 起点，替换那个负 gain 的 `real_cpt_fused`。
+> 真数据闭环的结论是「200 iter full 模式 CPT 在该配置下domain gain −0.086 未转正」。补完方向原列在「留 week13」（LoRA + 加 iter + 配比 ablation），这里直接执行——目标是产出一个 **domain gain > 0 的 CPT 基线**作 week15 DPO 起点，替换那个负 gain 的 `real_cpt_fused`。
 
 ### 为什么换模型：Qwen3.5-0.8B 其实是个慢速 exotic 多模态底座
 
@@ -228,14 +228,14 @@ CMMLU 是 4 选 1，**随机基线 25%**。0.8B 在 CMMLU 绝对分通常 25-40%
 
 ### 结果（三比例在当前 development benchmark 上均为正 domain gain，未观察到所测子集下降）
 
-**总览（vs base；旧 Qwen3.5 全量 FT 70-30 作历史锚，不同模型仅看进度方向）**
+**总览（vs base；旧 Qwen3.5 full 模式 70-30 作历史锚，不同模型仅看进度方向）**
 
 | 比例 | medical_cn 平均 gain | general_cn 平均遗忘率 | 备注 |
 |------|----------------------|----------------------|------|
 | 100-0 | **+0.033** | **−8.2%**（通用反升） | 纯领域 |
 | 70-30 | **+0.041** | **−10.4%**（通用反升） | |
 | **50-50** | **+0.043** ← 本次最高点估计 | **−11.9%**（通用反升） | 后续操作性基线；未证实最优 |
-| *旧 Qwen3.5 全量 FT 70-30* | *−0.086* | *+13.3%* | *week12 历史（不同模型）* |
+| *旧 Qwen3.5 full 模式 70-30* | *−0.086* | *+13.3%* | *week12 历史（不同模型）* |
 
 > 遗忘率为负 = CPT 后通用**不降反升**（`forgetting = (base−cpt)/base`，负即 cpt>base）。三比例在当前 CMMLU development 子集上均略涨，因此本次运行**未观察到所测能力下降**。这不能证明其他能力没有遗忘，也不能单独归因给 LoRA：相对旧 run，模型、训练方式、步数和数据处理同时改变。
 
@@ -290,7 +290,7 @@ phase1/results/week12_lora_cpt/50_50_fused/   ← week15 DPO baseline (替换负
 - [x] cmmlu 本地化（绕开 hub 1.x 国内连不上）— `phase1/data/cmmlu_local/`（curl hf-mirror + monkeypatch）
 - [x] base + CPT 对比脚本 — [`eval_cpt.py`](eval_cpt.py) / [`eval_forgetting.py`](eval_forgetting.py)
 - [x] 假数据量化结果 — [`results/week12_eval/domain_gain.json`](../results/week12_eval/domain_gain.json) / [`forgetting.json`](../results/week12_eval/forgetting.json)
-- [x] **真数据闭环**（70-30 真实语料 200 iter 全量 CPT，与假数据严格对齐）— 训练产物 [`results/week12_real_cpt/`](../results/week12_real_cpt/)（adapters/loss_log/loss_curve/run_config）+ 量化 [`domain_gain_real.json`](../results/week12_eval/domain_gain_real.json) / [`forgetting_real.json`](../results/week12_eval/forgetting_real.json) + 只评估 fused 的薄脚本 [`run_real_eval.py`](run_real_eval.py)
+- [x] **真数据闭环**（70-30 真实语料 200 iter full 模式 CPT，与合成组对齐步数与学习率）— 训练产物 [`results/week12_real_cpt/`](../results/week12_real_cpt/)（adapters/loss_log/loss_curve/run_config）+ 量化 [`domain_gain_real.json`](../results/week12_eval/domain_gain_real.json) / [`forgetting_real.json`](../results/week12_eval/forgetting_real.json) + 只评估 fused 的薄脚本 [`run_real_eval.py`](run_real_eval.py)
 - [x] **LoRA-CPT 比例 sweep**（换 Qwen3-1.7B + LoRA + 2500 iter，domain gain 转正）— 一条龙脚本 [`run_lora_sweep.sh`](run_lora_sweep.sh)（train×3→fuse+eval→summary，幂等续跑）+ eval/summary [`run_lora_sweep_eval.py`](run_lora_sweep_eval.py) / [`lora_sweep_summary.py`](lora_sweep_summary.py) + LoRA 配置 [`../week11/lora_cpt_config.yaml`](../week11/lora_cpt_config.yaml) + 产物 [`results/week12_lora_cpt/`](../results/week12_lora_cpt/)（`sweep_summary.json` + 三比例 `{tag}_fused/` + 逐科 gain/forgetting JSON）→ **50-50 fused = week15 DPO baseline**
 
 ---

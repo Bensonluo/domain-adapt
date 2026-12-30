@@ -1,14 +1,14 @@
 """
 Phase 1 Week 17: CMExam holdout 答对率 eval
 
-对 fused GRPO 模型在 CMExam holdout (500, 全程未训) 上算 MCQ 答对率。
+对 fused GRPO 模型在 CMExam holdout (500 题开发集，其中 8 个归一化题干与训练池相同) 上算 MCQ 答对率。
 与训练同口径: RAW 格式 prompt (末尾 "答案："), greedy 解码, max_new_tokens=48。
 
 设计:
   - 用 reward_functions.extract_answer 解析 (与训练 reward 完全一致 → 评估口径 = 训练信号)
   - greedy (do_sample=False) 确定性评估
-  - 报告: accuracy / unparseable 率 (extract_answer 返回 None 的占比, 判模型是否乖乖出字母)
-  - base baseline 同脚本跑 → GRPO 的 Δ 是干净的提升
+  - 报告: accuracy / unparseable 率 (extract_answer 返回 None 的占比, 检查答案格式)
+  - base baseline 同脚本跑 → 计算同一开发集上的成对变化
 
 Usage:
     # GRPO fused 模型
@@ -43,7 +43,10 @@ def main():
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--limit", type=int, default=0, help="只评前 N 题 (debug, 0=全部)")
     p.add_argument("--output", required=True, help="结果 json 路径")
+    p.add_argument("--labels-only", action="store_true", help="保存逐题索引、标签和判分，省略生成原文")
     args = p.parse_args()
+    if args.labels_only and (Path(args.output).exists() or Path(args.output + ".preds.jsonl").exists()):
+        raise FileExistsError("Choose a fresh output path for rescoring")
 
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -86,7 +89,7 @@ def main():
                     "gold": gold,
                     "pred": pred,
                     "correct": ok,
-                    "gen_head": text[:120],
+                    **({} if args.labels_only else {"gen_head": text[:120]}),
                 })
             if (i // args.batch_size) % 10 == 0:
                 acc = correct / (i + len(batch))
@@ -101,7 +104,7 @@ def main():
     }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    # 全量逐题预测是配对统计、泄漏剔除和失败分析所需的证据，不得只保留样本。
+    # 保留全部题号，便于配对统计和按题干排除重复项。
     Path(args.output + ".preds.jsonl").write_text(
         "".join(json.dumps(p, ensure_ascii=False) + "\n" for p in preds), encoding="utf-8")
     print(f"\n[eval] ✓ accuracy={acc:.3f} ({correct}/{n}) unparseable={unparseable} ({unparseable/n:.1%})")

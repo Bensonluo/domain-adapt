@@ -22,7 +22,7 @@
 {\fontsize{25}{30}\selectfont\color{ink}\bfseries When should a student read again?\par}
 {\large A controlled study of evidence, stopping and recovery}\par
 \head{The decision}
-A student must find the requested site and version in a synthetic registry. A correct code with an unseen source fails. In the first design (v1), a parser passed all 100 held-out tasks. Ignoring the request also worked on the original 396 tasks. The paired redesign (v2, pp. 6--8) tests request dependence, tool failures and recovery separately.
+A student must find the requested site and version in a synthetic registry. A correct code with an unseen source fails. In the first design (v1), a parser passed all 100 held-out tasks. Ignoring the request also worked on the original 396 tasks. The paired redesign (pp. 6--8) tests request dependence. Checking the first call before execution raised success from 80 to 88/144 with one fewer read overall (p. 9). New support tickets isolate the cost of interpreting requests and changing policies (pp. 10--12).
 \head{What counts as evidence in v1}
 Each task has a current record, an archive and a neighboring site. Initial retrieval can return the requested record, an archive, both versions, nothing, a timeout or a neighbor. The policy sees the directory and retrieved text. It can request document A, B or C up to six times. D reports verified absence. E submits a source number and a code. A deterministic checker reconstructs which documents were seen and allows different valid paths. A seventh read request is denied.
 
@@ -44,7 +44,7 @@ Fill correct terminal fields & 62 & 47 & 0 & $[16.11,36.67]$\\
 All 180 control paths reproduced. Intervals resample 60 tasks 4,000 times, keeping three draws together. Of 56 lookup gains, 45 add missing evidence and 11 remove a distractor. Adjacent reads repeat visible material in 27/120 initially missed draws. Terminal replacement uses the reference and retains executed reads.
 \head{A timeout at site 556, version 4}
 On dev-028 the original student declined. Filling E3X still failed for lack of evidence. Reading the archive produced E3Y. Reading document C produced E3X and passed. Swapping a 3B judge's labels flipped 41/60 first draws and 49/71 after adding 11 successes. Always predicting failure agrees with the checker on 56/60 first draws. No human labels were collected.
-\source{Under phase3/results see week35/dev.jsonl and week36/sft.jsonl. Week 37 includes replay.jsonl, judge.jsonl and summary.json. The offline viewer opens at dev-028.}
+\source{Under phase3/results see week35/dev.jsonl and week36/sft.jsonl. Week 37 includes replay.jsonl, judge.jsonl and summary.json. The timeout section starts with dev-028.}
 \newpage
 \topic{01 \quad Can supervision recover a missed read?}
 Qwen2.5-1.5B-Instruct starts with the Phase 2 medical adapter. Forty Adam steps (batch 5, $10^{-3}$) on 200 demonstrations raise development completions from 15 to 53 in 180 attempts. Only 5 of 60 tasks pass all three draws. We freeze this starting point for comparisons. Of the first draw's 60 tasks, 25 lack the target initially and start with a wrong read. Replacing that slot changes 0 to 25 successes on this selected subset.
@@ -258,4 +258,137 @@ After a mismatched read, an external lookup forces one read of the requested key
 
 We resample 18 directories 4,000 times, keeping requests, slots and seeds together. The paired 95\% percentile intervals condition on the training runs. Comparisons are exploratory, with shared test data and no multiplicity adjustment. The exact key makes direct parsing viable. These estimates apply to this structured registry.
 \source{week38/results.py, results/v2/summary.json, per-run test.jsonl and results/v2/recover.jsonl.}
+\newpage
+\topic{08 \quad What changed under tighter controls?}
+\head{Move the record, the label or both}
+We kept 72 requests, their evidence and two draws fixed. Moving records also moved their timeouts and source references. Each original order reproduced all 144 trajectories. In every order a parser using public fields solved every request. After an induced error it solved all 216 request and wrong-slot pairs. This synthetic registry tests a policy under format changes. Direct lookup remains a useful implementation for exact keys.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Demonstration student, successes /144 & Original & Shift 1 & Shift 2 & Shift 3\\
+\midrule
+Change display order, keep record labels &80&36&22&39\\
+Change labels, keep record order &80&37&20&28\\
+Move records within ordered A--D slots &80&62&72&63\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\head{Separate the decision to read from the choice of record}
+The old wrong-start probe always moved one slot forward. Picking the previous letter solved all 48 prefixes. Across all three offsets it solves 48/144. With a preview the 3B teacher chose to read on 129 rather than 13 prefixes. Correct actions rose from 3 to 38, but when ranking only the three unread primary slots, hits fell from 57 to 53 (26 gains, 30 losses). Equal-length masking gave 2 correct actions and reversal gave 33. After correct reads, preview helped follow pointers (0 to 10 of 12) but suppressed valid submissions (9 to 0 of 12).
+\head{Remove the teacher or vary the training mixture}
+Three more arms share the same 24 updates, task order and seeds as p. 8. Rule CE uses public targets on sampled prefixes. Uniform replaces the teacher's 20\% with uniform mass over legal actions in reverse KL. The low-dose arm keeps every fifth injected start. Later sampled prefixes and active fields can differ.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Added control & Forced /96 & Natural /144 & Wrong first /432\\
+\midrule
+Rule CE &48 &14 / 19 / 21 &7 / 10 / 13\\
+Rule + uniform &48 &19 / 21 / 12 &7 / 4 / 11\\
+Rule + teacher, low dose &10 &65 / 23 / 41 &0 / 0 / 2\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Replacing uniform mass with the teacher gained $6.02\pp$ on natural starts ($-2,0,+28$ successes by seed) and lost $1.16\pp$ after forced errors. Reducing injections to ten gave 129/432 natural successes vs. 128 with none, $+0.23\pp$ $[-3.01,3.47]$. All continued-training arms trailed the common demonstration start.
+\head{Correct the intended call before spending it}
+Of 144 natural trials, 102 started correctly, 32 stopped and 10 misread a target A. Redirecting just these 10 calls by public key rescued eight, giving 88/144 at 174 reads, $+5.56\pp$ $[2.08,9.72]$ vs. baseline. Forcing a read after early stops accounts for another 12 potential gains. Intervals use the same 18 directories as p. 8. The triggers are concentrated on one slot.
+\source{Results v3: per-draw logs, probe.jsonl and audit.json. Week 39 paired audit.}
+\newpage
+\topic{09 \quad When a catalog match stops working}
+\head{A request that changes which evidence matters}
+The first registry parser solved 100/100 held-out tasks. In the paired registry it could still use an exact key. A support ticket can instead refer to one of two products by use, negate an earlier request, or describe a policy exception. Consider a customer keeping the illustrated subscription and cancelling the one that reads stories aloud. The device shows only an automatic download. The account says someone finished the chapter. Two equally authoritative reports disagree. Replacing the follow-up with an incomplete sync log changes the correct action from review to asking for more information.
+
+\head{Keep the case fixed and change the language}
+There are eight training policies, two development policies and twelve test policies. Each has two products and four outcomes per product. Each test outcome occurs 24 times. The customer request and two titles appear first. One lookup returns a registration and a follow-up. The store policy is visible at that step. The agent can switch once, retaining the first record. Success requires seeing the intended product and taking the correct action. Choosing by title order alone can find at most 48 of 96 targets on the first read.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Correct first read} & \multicolumn{2}{c}{Completed /96}\\
+Wording & Rules & 3B & Rules & 3B\\
+\midrule
+Original &92&82&88&29\\
+Request rewritten &52&74&50&26\\
+Follow-ups rewritten &92&82&25&36\\
+Both rewritten &52&74&10&32\\
+Both, punctuation normalized &52&74&10&31\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The hand-built rules knew the original product aliases and policy vocabulary. They were frozen before rewriting the requests and both products' follow-ups. On the original wording, lexical overlap followed by the same rules completed 32 tickets. Replacing the decision rules with character TF-IDF centroids trained on 64 tickets completed 13. With 3B routing and rules for decisions, completions went from 78 to 18 under the joint rewrite. Rules alone asked for more information 92 times after the rewrite.
+
+\head{What this comparison can establish}
+On the joint rewrite 3B gained 30 cases over the rules and lost eight, a difference of $22.92\pp$ $[6.25,41.67]$. On original wording the difference was $-61.46\pp$ $[-72.92,-47.92]$. Intervals resample twelve policies in pairs 4,000 times. These hand-authored variants share cases and outcomes. They show sensitivity to wording in this catalog. No customer traffic or independent annotation was used.
+\source{Week 37 tickets.py, fresh.py and ticket\_rules.py. Results v4, test and fresh.}
+
+\newpage
+\topic{10 \quad Does a refreshed read survive retraining?}
+\head{Only the first two decisions receive supervision}
+The Qwen2.5-1.5B-Instruct student chooses a product, then approves, declines, asks for more information, refers for review or switches products. A final action after switching is evaluated but has no training loss. CE uses the training annotation, including a switch after a wrong first read. Reverse KL uses the frozen 3B teacher distribution over legal actions at the visited training prefixes. An exhaustive cache supplies the teacher. The fixed arm samples from the initial student. The refreshed arm samples from the current student before each update.
+
+Each run uses 64 tickets once, 16 Adam updates of four tickets, two equally weighted positions per ticket, and rank-eight LoRA on query and value projections in the last four layers. The learning rate is 0.00025. Initialization is fixed. Seeds 123, 456 and 789 vary order and draws, paired across arms. Evaluation uses greedy legal actions.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Completions per seed /96 & Original & Both rewritten\\
+\midrule
+Frozen 1.5B &24&22\\
+Annotation CE &21 / 25 / 25&21 / 30 / 21\\
+Fixed reverse KL &16 / 14 / 17&18 / 15 / 13\\
+Refreshed reverse KL &16 / 14 / 20&18 / 15 / 15\\
+Fixed, aligned route batch &16 / 16 / 19&18 / 18 / 14\\
+Refreshed, aligned route batch &16 / 16 / 21&17 / 18 / 16\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Refresh changed 12, 11 and 19 of 64 sampled reads. Original gains were 0, 0 and 3 completions, $+1.04\pp$ $[0,2.78]$. The paired interval holds seeds fixed. On rewrites, aligned batches gave $+0.35\pp$ $[-1.04,2.08]$. The repeated cases supply no additional independent policies.
+
+\head{Separate batch shape from numerical precision}
+Sampling used shorter batches than the gradient pass. Reusing the same draws with gradient-pass probabilities changed 12/192 refreshed reads. Matching route batch shapes still changed 10/192. Holding the initial model, input and projection fixed, plain and differentiated forwards changed 3/64 draws with native weights and FP32 projection. Full FP32 reduced the largest probability gap from 0.2411 to 0.0000381 and changed zero draws.
+
+For seed 789, selected after seeing the gains, we retrained both students in FP32 with the same teacher cache. Refresh changed 18/64 reads and the draw check agreed on all 64. Frozen, fixed and refreshed completed 24, 18 and 20 original cases and 18, 13 and 16 rewrites. Refresh retained a small advantage over fixed training. Both trailed the same-precision starting point.
+\source{Week 38 ticket\_opd.py. Results v4, 17 training runs and 272 updates.}
+
+\newpage
+\topic{11 \quad Would the teacher enforce a changed policy?}
+\head{The cost of a conservative decision}
+The 3B model completed 29/96 original tickets. It made no unsupported approvals, yet directly rejected 20 of 24 eligible requests and completed just one of them. Of 39 correct final labels on rewritten requests, seven referred to an unseen product. Four extra lookups occurred after correct starts. On a deliberately wrong first read the teacher recovered once in 96 original trials.
+
+\head{Change one input after the right product is known}
+For 48 otherwise decisive cases a new policy reverses eligibility. For example, a promotion can allow a first-chapter trial without forfeiting cancellation. A change in output counts separately from getting both decisions right. The rules explicitly encoded the alternate policy vocabulary and got both versions right on all 48 pairs given the right record.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Probe &1.5B &3B\\
+\midrule
+Agrees with original label, full evidence /96 &33&36\\
+Registration withheld /96 &39&33\\
+Follow-up withheld /96 &24&26\\
+Policy withheld /96 &29&42\\
+Changed next action under a new policy /48 &14&10\\
+Both policy decisions correct /48 &0&1\\
+Decision changed after editing the other item, read first /96 &19&20\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Missing evidence can make the original decision unjustified. Agreement on masked inputs is a sensitivity measure. The last row fixes two lookups and changes only the distractor.
+
+\head{A punctuation cue led to a second test}
+All 24 rewritten conflicts had a distinctive separator. Removing it changed 3B conflict hits from 12 to 11 given the right item. We then held source count, punctuation and registration fixed. For each of 24 products two sources agreed on eligibility, agreed on denial, or disagreed in either order. Each score uses the first action after a correct read.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & Agreement correct & False conflicts & Conflicts found & Both orders\\
+ & /48 & /48 & /48 & /24\\
+\midrule
+Frozen rules &18&8&8&4\\
+1.5B &22&13&29&13\\
+3B &22&1&13&1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+No method passed all four variants on any product. Literal equality of the two conclusions classified conflict versus agreement in 96/96 cases. Rewording just the platform report reduced this shortcut to 48/96. The 3B model then found 8/48 conflicts and caught both directions on 0/24 products. The 1.5B model found 24/48 but falsely flagged 20/48 agreements.
+
+A policy of accepting matching one-read rule and 3B decisions covered 27 original cases, all correct. On rewrites it covered 14 cases with only two correct. All 14 asked for more information.
+\source{Week 39 ticket\_audit.py. Results v4, checks.jsonl and audit.json.}
 \end{document}

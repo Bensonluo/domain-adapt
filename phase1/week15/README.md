@@ -2,10 +2,12 @@
 
 > 方法学纠错见 [`CORRECTIONS.md`](CORRECTIONS.md)。beta=0.1 仅是 n=13 matched bucket 上的点估计候选，“最优 beta”声明已撤回。
 
-> 目标：在 week12 CPT baseline（`50_50_fused`，domain gain +0.043、通用无遗忘）上跑 **DPO**，
+> 目标：在 week12 CPT baseline（`50_50_fused`，domain gain +0.043、所测通用指标未下降）上跑 **DPO**，
 > 扫 β ∈ {0.1, 0.3, 0.5}，回答「对齐强度 vs 通用遗忘的 trade-off 最优点」，产出 DPO 模型 + 偏好胜率 + reward margin。
 >
 > **思考锚点**："DPO 的 beta 参数控制什么？beta 太大和太小各有什么后果？"
+
+> **输入复核**　实际训练的前 300 对与开发集交叉 0 组。2,048 上限使 29/100 对改变长度分桶，详见 [复测](CORRECTIONS.md)。
 
 ---
 
@@ -76,7 +78,7 @@ base 绝对分：medical_cn 0.566 / general_cn 0.668。
 | mid (20–50%) | 69 | 0.348 | 0.391 |
 | skewed (>50%) | 18 | **0.056** | **0.056** |
 
-sum-WR 在 mid/skewed 两档**全部 ≈ 0**（chosen 更长 → Σlogp 必输），仅 matched 13 对非零。
+sum-WR 在 mid/skewed 两档**全部 ≈ 0**（较长回答累积更多负对数项），仅 matched 13 对非零。
 
 ### 解读（不美化）
 
@@ -86,11 +88,11 @@ medical_cn Δ 全在 −0.003~−0.006，general_cn Δ 全 +0.005。这些是单
 **② CMMLU 几乎不动——符合预期，不是失败**
 DPO 优化的是「偏好」（chosen vs rejected 整段回答），不是事实知识。CMMLU 是 4 选 1 事实召回，DPO 本就不该动它。三个 β 在 CMMLU 上不可区分 = 正常。
 
-**③ holdout 胜率几乎没涨——DPO 严重过拟合 300 对 ⚠️（本轮核心发现）**
-训练 acc=1.0、margin 飙到 +13~23（背完 300 对），但 holdout sum-WR 仅 0.01→0.02、mean-WR 0.27→0.31。**训练集 memorize ≠ holdout 泛化**：300 对 + LoRA 的高漂移容量 → epoch 0.3 就收敛 → 学到的是这 300 对的表面，不是「医疗证据偏好」的可迁移信号。三 β 在 holdout 上**统计不可区分**（n=100，差 0.02 在噪声内）。
+**③ 训练奖励与偏好排序**
+训练 reward accuracy 达到 1.0，margin 约 +13 至 +23。开发集 sum-WR 0.01→0.02，mean-WR 0.27→0.31。前者采用相对参考策略的奖励，后者比较模型本身的回答概率。要判断过拟合程度，需要对训练与开发集计算相同指标。
 
 **④ 长度偏差主导，DPO 没解决 ⚠️（week14 QC 预测，本周实证）**
-week14 发现 chosen 更长 93.5% → 本周实测：sum-WR 全 ≈ 0（chosen 长必输 Σlogp）；skewed 档（长度差>50%）mean-WR 0.056——模型 95% 偏好更短的 rejected。这正是长度黑客风险的实锤，sigmoid DPO（Σlogp 目标）治不了。
+Week 14 中 93.5% 的 chosen 更长。开发集 skewed 档 mean-WR 0.056，长度、内容与截断相互关联。见 [实际输入复核](../audit/preference_exposure.json)。
 
 ### 候选配置选择（弱信号）
 
@@ -98,7 +100,7 @@ week14 发现 chosen 更长 93.5% → 本周实测：sum-WR 全 ≈ 0（chosen �
 
 ### → week16 行动项（本轮负结果直接驱动）
 
-1. **加数据**：300 对瞬间过拟合 → 用全量 1299（或更多），300 子集只够定方向不够泛化
+1. **加数据**：对照 300 对与分组后 1299 对（或更多），300 子集只够定方向不够泛化
 2. **比较 IPO / length-normalized DPO**（`loss_type="ipo"`）：当前 sigmoid Σlogp 配置未改善所观察的长度偏差；IPO 的长度归一 score 可用于进一步比较训练目标的影响。比较时同时查看长度分桶与独立任务指标，以区分评分形式变化和任务表现变化。
 3. **`--noise` 失败模式**：钩子已埋，系统跑验证「数据噪声 vs 过拟合」的可分离性
 4. β 扫描本身**已答完**：在 300 对 + sigmoid 设定下，β 不是关键变量（三 β 不可分），关键变量是数据量 + loss 形式
@@ -124,8 +126,8 @@ week14 发现 chosen 更长 93.5% → 本周实测：sum-WR 全 ≈ 0（chosen �
 - [x] 数据切分（1299 train + 100 holdout）
 - [x] 下游 eval/winrate/summarize 脚本就绪（compile + import + merge 路径全验证）
 - [x] 3 个 β 训练完成（reward margin chosen>rejected，acc=1.0；drift 0.1>0.3>0.5 符合理论）
-- [x] merge + CMMLU 评估（medical_cn Δ ≈ −0.005 噪声内 = 没崩；general_cn Δ +0.005 = 无遗忘）
-- [x] holdout 胜率 + 长度分桶（**胜率几乎没涨 = 过拟合**；长度偏差主导 sum-WR≈0）
+- [x] merge + CMMLU 评估（medical_cn Δ ≈ −0.005 噪声内 = 没崩；general_cn Δ +0.005，当前未见下降）
+- [x] holdout 胜率 + 长度分桶（胜率变化有限，复核截断与长度分布）
 - [x] 按点估计选择后续候选 β=0.1；三 β holdout 不可区分，“最优”未验证
 
 ---

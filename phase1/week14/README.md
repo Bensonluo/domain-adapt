@@ -1,6 +1,6 @@
 # Week 14：DPO + GRPO 实战准备
 
-> 方法学纠错见 [`CORRECTIONS.md`](CORRECTIONS.md)。偏好数据存在显著长度偏差；随机样本切分尚未证明同 prompt/source 不跨 train/holdout。
+> 方法学纠错见 [`CORRECTIONS.md`](CORRECTIONS.md)。完整训练池与开发集有 50 个规范化提示组交叉。九个配置实际使用前 300 对，交叉 0 组。[输入复查](../audit/preference_exposure.json) 另列长度截断。
 
 > 目标: 构建偏好数据集，阅读 TRL 源码，设计实验矩阵。
 > 预计时间: 12-16 小时
@@ -13,11 +13,11 @@
 
 ## 本周做了什么（实际执行）
 
-三件准备全部交付，**按真实约束（0.8B / Apple Silicon / 已有资产）校准**，不照搬课程 plan 文本里 3B 的假设：
+初稿以 0.8B 估算资源。Week 12 比较后，后续训练选用 Qwen3-1.7B 的 50/50 LoRA-CPT 合并权重。
 
-1. **偏好数据集 + QC**（[`build_pref_data.py`](build_pref_data.py)）—— 用公开 in-domain 数据集（魔搭 `medical_evidence_DPO`）替代 prep 阶段 stub 的 teacher/student 生成。**免 teacher API、免下载大模型**。1399 对干净 `{prompt, chosen, rejected}`，QC 发现**严重长度偏差**（chosen 更长 93.5%）。
+1. **偏好数据集 + QC**（[`build_pref_data.py`](build_pref_data.py)）—— 用公开 in-domain 数据集（魔搭 `medical_evidence_DPO`）替代 prep 阶段 stub 的 teacher/student 生成。**免 teacher API、免下载大模型**。1,399 对去重后的 `{prompt, chosen, rejected}`，QC 发现**严重长度偏差**（chosen 更长 93.5%）。
 2. **TRL 源码阅读**（[`trl_source_notes.md`](trl_source_notes.md)）—— 读 `dpo_trainer.py` + `grpo_trainer.py` main 分支，补全 week13 的「为什么」→「代码怎么实现」。确认 GRPO **无 critic**、找到 reward 归一化的真实代码、IPO 的 length-normalized loss（直接对应本周长度偏差发现）。
-3. **实验矩阵 + SFT 决策**（[`experiment_matrix.md`](experiment_matrix.md)）—— 6 行实验按 0.8B 校准；把「Phase 1 从未跑过 SFT 但矩阵假设 CPT+SFT 基线」这一最大课程缺口变成显式决策（方案 A CPT-only 默认 / 方案 B 先补 SFT 备选）。
+3. **实验矩阵 + SFT 决策**（[`experiment_matrix.md`](experiment_matrix.md)）—— 六项设计分别比较基线、三档 β 和两种奖励方案。CPT-only 与先补 SFT 两条路线分开记录。
 
 ---
 
@@ -27,7 +27,7 @@
 
 prep 阶段 [`build_preference_data.py`](../prep/build_preference_data.py) 是**纯 stub**（`generate_preference_pairs` 函数体 `pass`，main 只 print TODO），且依赖不存在的 `phase1/data/raw/questions.jsonl` + teacher/student 大模型生成（付费 API / 下载大模型）。本周用**公开数据集替代**：
 
-- **魔搭 `modelzhang/medical_evidence_DPO`**（中文医疗循证 DPO）—— in-domain 匹配 CPT 医疗语料，魔搭国内可达（memory [[modelscope-qwen-download]]），专家生成 `{prompt, chosen, rejected}` 三元组，免 teacher API。
+- **魔搭 `modelzhang/medical_evidence_DPO`**（中文医疗循证 DPO）—— in-domain 匹配 CPT 医疗语料，魔搭国内可达，专家生成 `{prompt, chosen, rejected}` 三元组，免 teacher API。
 - teacher/student 生成（`deepseek_vs_qwen6B_DPO.jsonl`，2099 条 chat-message 格式）作为**已考虑的备选**记录在 QC 报告里，不执行（数据集已自带预生成版本）。
 
 ### 跑
@@ -42,7 +42,7 @@ python phase1/week14/build_pref_data.py
 ```
 
 产物：
-- [`phase1/data/processed/preference/train.jsonl`](../data/processed/preference/train.jsonl)（1399 对，gitignored）
+- 本地 `phase1/data/processed/preference/train.jsonl`，见 [构建脚本](build_pref_data.py)（1399 对，gitignored）
 - [`pref_qc_report.json`](pref_qc_report.json)（QC 统计）
 - [`sampled_100.jsonl`](sampled_100.jsonl)（100 对人工抽检）
 
@@ -63,7 +63,7 @@ python phase1/week14/build_pref_data.py
 - per-token logprob 用 `selective_log_softmax` + `completion_mask` 屏蔽 + `sum(dim=1)`，batch 顺序写死 `[chosen, rejected]`。
 - loss = `-F.logsigmoid(beta * (chosen_logratios - rejected_logratios))`，与 week13 公式逐项对应。
 - reference 三选一：预计算 / PEFT-disable-adapter / 独立 ref 模型。
-- **IPO 用 length-normalized score**（除以 completion token 数）—— 直接缓解本周长度偏差发现。
+- **IPO 用 length-normalized score**，通过回答长度归一化。截断导致的分桶与评分变化见 [Week 16](../week16/CORRECTIONS.md)。
 
 **GRPO**：
 - `RepeatSampler` 把每个 prompt 连采 G 次；reward 归一化 `advantages = (rewards − group_mean) / (group_std + 1e-4)`，`rewards.view(-1, num_generations)` 是核心。
@@ -75,18 +75,18 @@ python phase1/week14/build_pref_data.py
 
 ## Day 5: 实验矩阵设计
 
-6 行实验，按 0.8B 真实约束校准（不照搬 plan 里 3B 的 batch/reward 假设）。详见 [`experiment_matrix.md`](experiment_matrix.md)。
+以下为设计阶段的六项对照。Week 15 运行前三档 β，Week 16 加入 IPO，Week 17 将开放式奖励方案调整为选择题判分。详见 [`experiment_matrix.md`](experiment_matrix.md)。
 
 | # | 基线 | 方法 | 关键超参 | 预期信号 |
 |---|------|------|----------|----------|
 | 0 | A:CPT-only / B:CPT+SFT | —（对照组） | — | 基线分；DPO/GRPO 的 delta 都相对它 |
-| 1 | 同上 | DPO | β=0.1（弱） | 轻微偏好提升，遗忘最小 |
-| 2 | 同上 | DPO | β=0.3（中） | 对齐/遗忘甜点区候选 |
-| 3 | 同上 | DPO | β=0.5（强） | 偏好提升最大但医疗可能崩 |
-| 4 | 同上 | GRPO | rule reward（医学关键词+长度惩罚+结构分） | 验证 GRPO 在 0.8B 可跑 |
+| 1 | 同上 | DPO | β=0.1 | 记录低 β 下的偏好胜率和医学得分 |
+| 2 | 同上 | DPO | β=0.3 | 用作 Week 16 对照 |
+| 3 | 同上 | DPO | β=0.5 | 检验较高 β 下的偏好胜率和医学得分 |
+| 4 | 同上 | GRPO | rule reward（医学关键词+长度惩罚+结构分） | 观察组内奖励方差与输出格式 |
 | 5 | 同上 | GRPO | reward ablation（去长度惩罚/换纯格式） | 量化 reward 各项贡献，**直接验证长度黑客** |
 
-**SFT 缺口决策**（本周最大产出之一）：Phase 1 从未跑过 SFT，但矩阵 + week15 都假设 CPT+SFT 基线。方案 A（推荐，默认）首轮用 **CPT-only 基线**（`real_cpt_fused` 已 fuse-ready，立即可跑）；方案 B（备选）week15 先补 SFT 再 DPO。决策权留给进入 week15 时定。
+**基线选择**　初版候选为 `real_cpt_fused`。Week 15–17 采用方案 A，从 [50_50_fused](../results/week12_lora_cpt/50_50_fused/) 开始训练。先进行 SFT 的方案 B 留作后续比较。
 
 **评估**复用 [`week12/_eval_core.py`](../week12/_eval_core.py)：CMMLU `medical_cn`/`general_cn`（领域保留 + 通用遗忘）+ 偏好胜率（logprob，无 LLM judge）+ **长度控制胜率**（长度黑客检测，本周 QC 驱动）。
 
@@ -116,7 +116,7 @@ python phase1/week14/build_pref_data.py
 | plan 假设 | 实际 | 处理 |
 |-----------|------|------|
 | prep `build_preference_data.py` 跑 teacher/student 生成 | 纯 stub + 无 questions.jsonl | 用公开数据集 `medical_evidence_DPO` 替代，免 API |
-| 基座 3B | 真实 `Qwen3.5-0.8B-Base-ms` | 矩阵 batch/reward/显存按 0.8B 校准 |
+| 基座 3B | 真实 `Qwen3.5-0.8B-Base-ms` | 初版资源估算采用 0.8B，后续改用 1.7B |
 | 矩阵基线 = CPT+SFT | Phase 1 从未跑 SFT | 显式决策方案 A(CPT-only)/B(先 SFT)，不擅自扩范围 |
 | 本地装 TRL/torch | 国内 + Apple Silicon + 偏重 | 本周纯 GitHub raw 读源码，week15 才装 |
 | `mlx_lm` 跑 DPO | `mlx_lm` 无 DPO 子命令（已确认） | 主路线 TRL，MLX-DPO footnote 备选 |
@@ -125,8 +125,8 @@ python phase1/week14/build_pref_data.py
 
 ## 不在本周范围（留 week15+）
 
-- 实际跑 DPO/GRPO 训练（week15，`phase1/week15/train_dpo.py` 已存在）
+- DPO 在 Week 15–16 训练，GRPO 在 Week 17 训练
 - 本地装 torch/TRL（week15 才需要）
 - 跑 SFT（本周**决策**，week15 视方案 A/B 执行）
 - teacher/student 偏好生成（public 数据集替代，备选记录在 QC 报告）
-- GRPO reward function 的真实实现（本周只在矩阵里设计，week15/16 跑）
+- [Week 17 实际奖励](../week17/reward_functions.py) 按提取的答案字母计分

@@ -15,3 +15,11 @@
 
 - 为什么错：历史 hard、teacher response 与 soft logits 跨周使用了不同 completion/筛选链路，不能把差异归因于监督形式。
 - 修复：确认规范要求 hard CE、mixed 与 pure KL 使用相同 prompt/completion ID、相同训练 token/步数和 3 个 seed；Week 19 机制解释继续只作为假设。
+
+## 复核记录 · 教师准确率分母
+
+**问题和原因**　教师评分使用训练题，学生使用开发题，原表述把两个比例直接相减。
+
+**调整**　核对每个 question_id 的教师输出和训练 gold，单列学生同组对照。
+
+**复测**　[逐题重算](../results/week20_distill/selection_v2/replay.json) 共 1,729 条匹配，271 条不匹配。教师生成质量不能用作学生开发集上界。

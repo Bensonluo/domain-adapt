@@ -1,0 +1,47 @@
+{
+  "tokenizer": "Qwen/Qwen3-1.7B",
+  "source": "local",
+  "seq_length": 2048,
+  "overlap": 0,
+  "domain_tokens_available": 10080058,
+  "general_tokens_available": 5535125,
+  "configs": [
+    {
+      "ratio": "100-0",
+      "tokenizer": "Qwen/Qwen3-1.7B",
+      "seq_length": 2048,
+      "overlap": 0,
+      "n_chunks": 4921,
+      "total_tokens": 10078208,
+      "domain_tokens": 10080058,
+      "general_tokens": 0,
+      "actual_domain_ratio": 1.0,
+      "target_domain_ratio": 1.0
+    },
+    {
+      "ratio": "70-30",
+      "tokenizer": "Qwen/Qwen3-1.7B",
+      "seq_length": 2048,
+      "overlap": 0,
+      "n_chunks": 7031,
+      "total_tokens": 14399488,
+      "domain_tokens": 10080058,
+      "general_tokens": 4320024,
+      "actual_domain_ratio": 0.7,
+      "target_domain_ratio": 0.7
+    },
+    {
+      "ratio": "50-50",
+      "tokenizer": "Qwen/Qwen3-1.7B",
+      "seq_length": 2048,
+      "overlap": 0,
+      "n_chunks": 5405,
+      "total_tokens": 11069440,
+      "domain_tokens": 5535125,
+      "general_tokens": 5535125,
+      "actual_domain_ratio": 0.5,
+      "target_domain_ratio": 0.5
+    }
+  ],
+  "note": "真实 Qwen tokenizer 统计。"
+}

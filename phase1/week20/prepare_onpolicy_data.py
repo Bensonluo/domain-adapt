@@ -10,7 +10,7 @@ join student_samples.jsonl (N=8/question) ⊕ judge_scores.jsonl (teacher 1-5) �
   rs_both   : correctness 硬筛 ∩ teacher 精排. 仅在 correct 里选最高分; 无 correct → 回退 teacher.
   dpo_onpolicy: chosen = best (rs_both 逻辑) / rejected = worst (min score, 错的优先).
 
-★ 与 Part A / week19 同 base 同题集同 eval → on-policy vs off-policy 干净对照.
+★ 与 Part A / week19 同 base 同题集同 eval → 前缀、目标及采样策略均有差异，分臂报告.
 ★ 选择信号对比: rule (客观, =GRPO 同信号) vs teacher (软, 主观认同) vs 混合.
 
 输出 (phase1/results/week20_distill/data/):
@@ -107,6 +107,7 @@ def main():
     # selection keys (sort desc, pick [0])
     def mcq_key(s):
         return (s["correct"], s["lead"], -s["len"])
+    # Historical ranking. replay_selection.py removes correctness for the tie control.
     def teacher_key(s):
         sc = s["score"] if s["score"] is not None else -1
         return (sc, s["correct"], s["lead"], -s["len"])

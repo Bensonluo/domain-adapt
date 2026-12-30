@@ -8,7 +8,7 @@ Phase 1 Week 19: 蒸馏三对照结果汇总
   {sweep}/forgetting.json    — {base_general_cn, runs:{variant: gen_delta}}
   {sweep}/{variant}_fused/cmexam_holdout.json — {accuracy, n, unparseable}
   {sweep}/base_cmexam_holdout.json — base CMExam acc (0.512)
-  {sweep}/data/teacher_answers.jsonl — teacher 对 gold 准确率 (distill 臂天花板)
+  {sweep}/data/teacher_answers.jsonl — 教师生成的训练回答与 gold 匹配率
 
 输出:
   {sweep}/distill_summary.json — 结构镜像 week17 grpo_summary.json
@@ -93,7 +93,7 @@ def main():
         "teacher": "Qwen3-30B-A3B-Instruct-2507-MLX-4bit (mlx_lm direct, greedy)",
         "n_train": 2000,
         "base_metrics": {"cmexam_holdout": base_cmexam, "cmmlu_medical": base_med, "cmmlu_general": base_gen},
-        "teacher_accuracy_vs_gold": teacher,    # = distill 臂天花板 (insight #1)
+        "teacher_accuracy_vs_gold": teacher,    # 训练集回答匹配率
         "grpo_reference": GRPO_REF,             # 同 holdout 口径, 蒸馏 vs RL
         "arms": arms,
     }
@@ -123,8 +123,7 @@ def main():
     print("-" * 78)
     print(f"{GRPO_REF['label']:<10} {GRPO_REF['cmexam_holdout']:>8.4f} {GRPO_REF['cmexam_delta']:+8.4f}  (同 holdout 口径, 蒸馏 vs RL)")
     if teacher:
-        print(f"\n  ★ teacher 对 gold 准确率 = {teacher['acc']} ({teacher['n']} 题, compliant={teacher['compliant']}) "
-              f"→ distill 臂天花板")
+        print(f"\n  教师生成的训练回答与 gold 匹配率 = {teacher['acc']} ({teacher['n']} 题, compliant={teacher['compliant']})")
     print(f"\n[✓] distill_summary.json → {sweep}/distill_summary.json")
 
 

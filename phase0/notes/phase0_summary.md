@@ -50,7 +50,7 @@ Phase 0 已建立 Transformer、训练循环、LoRA/QLoRA、SFT 数据目标和�
 
 ### Week 6：领域 SFT 替代案例
 
-外部 `4bit-QLoRA-post-training/medical_entity` 提供了药品实体匹配数据、训练和结构化评估案例。实际交付由原先设想的开放式任务调整为结构化实体匹配，展示数据、SFT 和评估流程。
+外部 `TuneSmith/medical_entity` 提供了药品实体匹配数据、训练和结构化评估案例。实际交付由原先设想的开放式任务调整为结构化实体匹配，展示数据、SFT 和评估流程。
 
 ### Week 7：数学推导
 

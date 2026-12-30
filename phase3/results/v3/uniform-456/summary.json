@@ -1,0 +1,12 @@
+{
+  "seed": 456,
+  "arm": "uniform",
+  "updates": 24,
+  "bs": 4,
+  "lr": 0.00025,
+  "adapter": "3b9638ede00b374dd8d6da55a6c4c99bf4a284f5470c7054da974c84fd7bf4ea",
+  "initial": "89f15c9b72d14d98e7368e3c3020480a2addd8d867785e4ca3ace814c439f2b9",
+  "teacher": null,
+  "guide_mass": 0.8,
+  "target": "rule+uniform"
+}

@@ -137,19 +137,19 @@ python phase0/week6/eval_manual.py \
 
 ## 成果
 
-Week 6 的实践交付来自 [4bit-QLoRA-post-training](https://github.com/luopeng/4bit-QLoRA-post-training/tree/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126)，证据固定到 commit `9267c7c569eeb9f2b14d0a1cf0faa67c831d7126`。已完成结构化实体匹配 SFT 案例；模型、数据、任务和评估与原计划不完全一致，人工评估交付物仍缺失。
+Week 6 的实践交付来自 [TuneSmith](https://github.com/Bensonluo/TuneSmith/tree/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126)，证据固定到 commit `9267c7c569eeb9f2b14d0a1cf0faa67c831d7126`。已完成结构化实体匹配 SFT 案例；模型、数据、任务和评估与原计划不完全一致，人工评估交付物仍缺失。
 
-**数据准备** — 从 14K+ 药品知识库生成 58K+ Alpaca 格式训练样本，含硬负采样、噪声注入，并按药品编码分组划分 train/val/test。该规则降低了实体编码层面的直接重叠，但不等于已经排除模板、归一化 query、候选集合和同生成器分布重合。见 [prepare_data.py](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/prepare_data.py) 和 [train.json](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/train/train.json)。
+**数据准备** — 从 14K+ 药品知识库生成 58K+ Alpaca 格式训练样本，含硬负采样、噪声注入，并按药品编码分组划分 train/val/test。该规则降低了实体编码层面的直接重叠，但不等于已经排除模板、归一化 query、候选集合和同生成器分布重合。见 [prepare_data.py](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/prepare_data.py) 和 [train.json](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/train/train.json)。
 
-**QLoRA 训练** — 支持 7 个预设（mac/poc/full 等），覆盖 Qwen3-1.7B 到 Qwen3-14B，含 MLflow + TensorBoard 追踪。见 [train_medical_entity.py](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/scripts/train_medical_entity.py) 和 [训练配置](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/config/domains/medical_entity.py)。
+**QLoRA 训练** — 支持 7 个预设（mac/poc/full 等），覆盖 Qwen3-1.7B 到 Qwen3-14B，含 MLflow + TensorBoard 追踪。见 [train_medical_entity.py](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/scripts/train_medical_entity.py) 和 [训练配置](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/config/domains/medical_entity.py)。
 
-**评估** — 分难度 accuracy 对比（base vs finetuned），10+ 次评估迭代。该 commit 中记录的最新结果为 hard 难度 66.7%。见 [evaluate.py](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/evaluate.py) 和 [评估结果](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/results/executive_summary_20260528_193258.md)。
+**评估** — 分难度 accuracy 对比（base vs finetuned），10+ 次评估迭代。该 commit 中记录的最新结果为 hard 难度 66.7%。见 [evaluate.py](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/evaluate.py) 和 下文的历史评估摘录（原运行目录未随快照发布）。
 
 ### 详细说明
 
 #### 数据工程
 
-[prepare_data.py](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/prepare_data.py) 从 14K+ 药品知识库 (`drug_knowledge_base.json`) 动态生成训练样本。每条样本包含一个查询实体和多个候选实体，模型需要从候选中选出正确的标准名称。
+[prepare_data.py](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/prepare_data.py) 从 14K+ 药品知识库 (`drug_knowledge_base.json`) 动态生成训练样本。每条样本包含一个查询实体和多个候选实体，模型需要从候选中选出正确的标准名称。
 
 负采样策略分三层：
 1. **同通用名不同剂型**（最强硬负例）— 如"恩替卡韦片" vs "恩替卡韦胶囊"
@@ -158,11 +158,11 @@ Week 6 的实践交付来自 [4bit-QLoRA-post-training](https://github.com/luope
 
 数据增强包括噪声注入（随机替换/删除/插入字符），模拟真实场景中的错别字。按药品编码划分 train/val/test，用于控制目标实体编码层面的直接重叠；进一步分析可检查 normalized query、模板和候选集合 overlap，不能把单层分组笼统称为“零泄漏”。
 
-最终产出 [train.json](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/train/train.json)（58K+ 条）、[val.json](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/val/val.json)（7K+ 条）、[test_instruction.json](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/test/test_instruction.json)（7K+ 条），远超 Week 6 要求的 2000-5000 条。
+最终产出 [train.json](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/train/train.json)（58K+ 条）、[val.json](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/val/val.json)（7K+ 条）、[test_instruction.json](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/data/test/test_instruction.json)（7K+ 条），远超 Week 6 要求的 2000-5000 条。
 
 #### QLoRA 训练
 
-[训练配置](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/config/domains/medical_entity.py) 提供 7 个预设，适配不同硬件和模型规模：
+[训练配置](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/config/domains/medical_entity.py) 提供 7 个预设，适配不同硬件和模型规模：
 
 | 预设 | 模型 | LoRA r/alpha | 硬件 |
 |---|---|---|---|
@@ -174,10 +174,10 @@ Week 6 的实践交付来自 [4bit-QLoRA-post-training](https://github.com/luope
 | mac-1b | Qwen3-1.7B | 16/32 | Mac 64GB |
 | poc | Qwen3-4B 4bit | 32/64 | 8GB GPU |
 
-所有预设的 target_modules 包含 `q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj`，覆盖注意力层和 FFN 层。训练使用 cosine LR scheduler + 5% warmup，集成 [MLflow](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/src/tracking/mlflow_tracker.py) 和 TensorBoard 追踪。Adapter 合并通过 [merge_lora.py](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/scripts/merge_lora.py) 完成。
+所有预设的 target_modules 包含 `q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj`，覆盖注意力层和 FFN 层。训练使用 cosine LR scheduler + 5% warmup，集成 [MLflow](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/src/tracking/mlflow_tracker.py) 和 TensorBoard 追踪。Adapter 合并通过 [merge_lora.py](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/scripts/merge_lora.py) 完成。
 
 #### 评估
 
-[evaluate.py](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/evaluate.py) 对测试集逐条推理，与启发式基线对比。评估报告由 [report.py](https://github.com/luopeng/4bit-QLoRA-post-training/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/eval/report.py) 自动生成，包含分难度 accuracy、成本估算（延迟/吞吐量/日处理量）。
+[evaluate.py](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/evaluate.py) 对测试集逐条推理，与启发式基线对比。评估报告由 [report.py](https://github.com/Bensonluo/TuneSmith/blob/9267c7c569eeb9f2b14d0a1cf0faa67c831d7126/domains/medical_entity/eval/report.py) 自动生成，包含分难度 accuracy、成本估算（延迟/吞吐量/日处理量）。
 
 最新评估（2026-05-28）：finetuned model hard 难度 accuracy 66.7%，与启发式基线 67.3% 接近。当前瓶颈在困难样本（错别字/口语化表述），后续可通过增强噪声注入、增加训练轮次或升级基座模型来提升。

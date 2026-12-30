@@ -1,0 +1,10 @@
+{
+  "arm": "fp32_online",
+  "seed": 789,
+  "init": "Qwen2.5-1.5B-Instruct",
+  "init_seed": 123,
+  "lr": 0.00025,
+  "bs": 4,
+  "updates": 16,
+  "adapter": "e64d16e4ab7627bd8f47fe4e814e78de440fc441862c7e2798f3dbe3558ffedb"
+}

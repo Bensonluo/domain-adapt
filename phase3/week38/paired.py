@@ -9,7 +9,15 @@ import mlx.nn as nn
 import mlx.optimizers as optim
 from mlx.utils import tree_flatten
 from adaptstack.agent.distill import objective, distribution
-from adaptstack.agent.policy import load, logits, choose, token_ids, CFG, TEACHER, load_config
+from adaptstack.agent.policy import (
+    load,
+    logits,
+    choose,
+    token_ids,
+    CFG,
+    TEACHER,
+    load_config,
+)
 from adaptstack.training.distill.opd import check_tokens, digest
 from adaptstack.training.pipeline import save
 from study import CACHE, OUT, SEEDS, write
@@ -17,6 +25,7 @@ from week35.registry import FIELDS, LIMIT, READ, next_action, solve, tasks, wron
 
 WARM = CACHE / "v2-warm.safetensors"
 ARMS = ("fixed", "online", "decision", "raw", "preview", "natural", "forward", "repair")
+CONTROLS = ("rule_ce", "uniform", "dose10")
 N = 24
 B = 4
 
@@ -37,7 +46,9 @@ def prefix(tok, c, h, extra="none"):
                 dict(role="user", content=f"{a}号 {body}。下一动作？"),
             ]
         )
-    return list(tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True))
+    return list(
+        tok.apply_chat_template(messages, tokenize=True, add_generation_prompt=True)
+    )
 
 
 def play(net, items, histories, seed):
@@ -64,7 +75,9 @@ def play(net, items, histories, seed):
             pending = [i for i in pending if actions[i][0] == "E"]
         for i in active:
             paths[i].append(actions[i])
-        active = [i for i in active if len(paths[i]) <= LIMIT and actions[i] in tuple(READ)]
+        active = [
+            i for i in active if len(paths[i]) <= LIMIT and actions[i] in tuple(READ)
+        ]
     return [
         dict(uid=c.uid, seed=seed, actions=a, reason=c.grade(a), tokens=t)
         for c, a, t in zip(items, paths, traces, strict=True)
@@ -89,7 +102,10 @@ def pack(tok, items, paths, starts, arm, extra="none"):
                 # A sampled E may be premature. Do not supervise an impossible field.
                 valid = path[i][:j] == guide[:j] and j < len(guide)
                 rule = FIELDS[j].index(guide[j]) if valid else -1
-                active = int(arm in ("raw", "preview") or (valid and (arm != "decision" or j == 0)))
+                active = int(
+                    arm in ("raw", "preview")
+                    or (valid and (arm != "decision" or j == 0))
+                )
                 keys.append((b, i, j, len(seq) - 1, k, rule, active))
                 seq.append(ids[j][k])
         seqs.append(seq)
@@ -118,13 +134,20 @@ def step(net, teacher, opt, items, starts, rows, arm):
     data, keys = pack(tok, items, paths, starts, arm)
     info = {}
     logp = None
-    if teacher:
+    if arm == "rule_ce":
+        # On-policy prefixes, public action labels. Masked targets use a safe gather index.
+        labels = mx.array([max(0, k[5]) for k in keys])
+        data = (*data[:4], labels, data[-1])
+    if teacher or arm == "uniform":
         teacher_data = data
         if arm == "preview":
             teacher_data, tkeys = pack(teacher[1], items, paths, starts, arm, "preview")
             assert [k[:3] + k[4:] for k in keys] == [k[:3] + k[4:] for k in tkeys]
             info["teacher_offset"] = [k[3] for k in tkeys]
-        scores = distribution(teacher[0], teacher_data)
+        if arm == "uniform":
+            scores = mx.where(data[3] > 0, 0.0, -1e9)
+        else:
+            scores = distribution(teacher[0], teacher_data)
         lp = nn.log_softmax(scores, axis=-1)
         logp = lp
         if arm not in ("raw", "preview"):
@@ -158,8 +181,9 @@ def step(net, teacher, opt, items, starts, rows, arm):
 def train(arm, seed):
     warm = arm == "warm"
     name = "warm" if warm else f"{arm}-{seed}"
-    dest = f"v2/{name}"
-    path = CACHE / f"v2-{name}.safetensors"
+    version = "v3" if arm in CONTROLS else "v2"
+    dest = f"{version}/{name}"
+    path = CACHE / f"{version}-{name}.safetensors"
     if (OUT / dest / "summary.json").exists():
         assert path.exists()
         return
@@ -172,7 +196,9 @@ def train(arm, seed):
     lr = 0.001 if warm else 0.00025
     begin = "sft" if warm else str(WARM)
     net = load(begin)
-    teacher = None if warm or arm == "repair" else load("teacher")
+    teacher = (
+        None if warm or arm in ("repair", "rule_ce", "uniform") else load("teacher")
+    )
     opt = optim.Adam(learning_rate=lr)
     history = []
     frozen = []
@@ -183,9 +209,16 @@ def train(arm, seed):
             frozen.append(play(net, subset, starts, seed + i))
     for i in range(steps):
         subset = data[i * B : (i + 1) * B]
-        starts = [[] for _ in subset] if warm or arm == "natural" else initial(subset, i)
+        starts = (
+            [[] for _ in subset] if warm or arm == "natural" else initial(subset, i)
+        )
+        if arm == "dose10":
+            starts = sparse(starts, i)
         if warm or arm == "repair":
-            rows = [dict(actions=solve(c, start)) for c, start in zip(subset, starts, strict=True)]
+            rows = [
+                dict(actions=solve(c, start))
+                for c, start in zip(subset, starts, strict=True)
+            ]
         elif frozen:
             rows = frozen[i]
         else:
@@ -212,14 +245,39 @@ def train(arm, seed):
             lr=lr,
             adapter=digest(path),
             initial="sft" if warm else digest(WARM),
-            teacher=None if warm or arm == "repair" else TEACHER,
-            guide_mass=0 if arm in ("raw", "preview") else 1 if warm or arm == "repair" else 0.8,
+            teacher=TEACHER if teacher else None,
+            guide_mass=0
+            if arm in ("raw", "preview")
+            else 1
+            if warm or arm in ("repair", "rule_ce")
+            else 0.8,
+            **(
+                {
+                    "target": {
+                        "rule_ce": "rule",
+                        "uniform": "rule+uniform",
+                        "dose10": "rule+teacher",
+                    }[arm]
+                }
+                if arm in CONTROLS
+                else {}
+            ),
         ),
     )
 
 
+def sparse(starts, step):
+    # Take 10 of the same 48 forced starts, before observing any outcomes.
+    return [h if (2 * step + i - 2) % 5 == 0 else [] for i, h in enumerate(starts)]
+
+
 def initial(items, step):
-    return [[], [], [wrong(items[2], 1 + step % 3)], [wrong(items[3], 1 + (step + 1) % 3)]]
+    return [
+        [],
+        [],
+        [wrong(items[2], 1 + step % 3)],
+        [wrong(items[3], 1 + (step + 1) % 3)],
+    ]
 
 
 if __name__ == "__main__":
@@ -228,6 +286,6 @@ if __name__ == "__main__":
     train("warm", 123)
     for seed in SEEDS:
         for key in sys.argv[1:]:
-            if key not in ARMS:
+            if key not in ARMS + CONTROLS:
                 raise ValueError(key)
             train(key, seed)

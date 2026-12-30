@@ -43,9 +43,9 @@ python phase1/week10/data_prep_cpt.py --corpus phase1/data/processed/cpt/ --toke
 
 ## 交付物
 
-- [x] 真实 CPT 语料已接通（魔搭：医学百科 905 万 + 中文维基 509 万 token，4 配比就绪）— [`data/processed/cpt_ready/cpt_*.jsonl`](../data/processed/cpt_ready/)（demo synthetic 数据已被真实数据替换）
+- [x] 真实 CPT 语料已接通（魔搭：医学百科 905 万 + 中文维基 509 万 token，4 配比就绪）— 本地输出 `data/processed/cpt_ready/cpt_*.jsonl`（[生成脚本](data_prep_cpt.py)）（demo synthetic 数据已被真实数据替换）
 - [x] 4 种混合比例配置文件（100-0 / 70-30 / 50-50 / 30-70）— 实际 token 比例精确命中目标
-- [x] Token 统计报告 — [`token_report.json`](../data/processed/cpt_ready/token_report.json)
+- [x] Token 统计报告 — [Qwen3-1.7B 分词统计](token_report_qwen3.json)
 - [x] 数据清洗管线跑通 — [`prep/clean_pipeline.py`](../prep/clean_pipeline.py)（200 条带脏数据 → 13 条干净，验证 boilerplate/exact-dedup 逻辑）
 
 ---
@@ -65,12 +65,12 @@ python phase1/week10/data_prep_cpt.py --corpus phase1/data/processed/cpt/ --toke
 
 > **Tokenizer 与 week11 的关系**：week10 的 `--tokenizer` 生成 `ids` 字段 + 统计 token 数。
 > week11 的 MLX 训练**只用 `text` 字段**，用目标模型（Qwen3.5-0.8B-Base）自己的 tokenizer 在线重编码——
-> 所以 tokenizer 选错**不影响训练正确性**。但 ⚠️ `token_report.json` 的规模数字必须用**目标模型同源 tokenizer** 才准:
+> 在线重编码隔离了旧 token ID，原分段边界仍会影响上下文。但 ⚠️ `token_report.json` 的规模数字必须用**目标模型同源 tokenizer** 才准:
 > 实测同一句中文「本章介绍了临床药理学的概念与发展概况。」fake(字节级)= 57 token，Qwen3.5 BPE = 9 token（**压缩 6.3x**）。
 > 跨代 tokenizer（Qwen2.5→3.5）词表也不同——用错则统计的 token 数差几倍，步数/显存预算全错。
 
-**真实数据（week12 已接通）**：用魔搭 ModelScope 真实中文语料替换合成数据，让 CPT 真正能学到领域知识
-（week11 已证：16 条 fake-tokenizer 合成数据只学「医疗腔调」form，学不到 fact）。
+**真实数据（week12 已接通）**：用魔搭 ModelScope 真实中文语料替换合成数据，检查真实文本对领域评估的影响。
+Week 11 的 16 条合成样本只用于链路测试。
 
 | 源 | 内容 | 条数 | tokens |
 |----|------|------|--------|
@@ -88,4 +88,4 @@ python phase1/week10/data_prep_cpt.py --source local --corpus phase1/data/raw \
 
 产出（vs week11 假数据 16 条 / 3.3 万 token）：4 配比 chunk 数 70-30=6315 / 100-0=4420 / 50-50=4971 / 30-70=3551，
 token 比精确命中目标（实测 70-30 实际 0.70 / 目标 0.70），**真实 token 量提升 ~200 倍**（905 万医疗 + 509 万维基）。
-重训验证（mlx venv）留 week13。
+后续 full 模式和 LoRA 结果见 [Week 12](../week12/README.md)。

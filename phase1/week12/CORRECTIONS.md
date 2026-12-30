@@ -26,3 +26,11 @@
 
 - 原问题：首版确认合同把 no-CPT、LoRA-CPT、full-CPT 放在一个三臂比较里，却称唯一处理变量是 adaptation mode；no-CPT 实际还改变了 CPT exposure 和优化预算。
 - 修复：拆成两个 estimand。A 只检验 no-CPT vs LoRA-CPT 的 exposure 效应，明确优化 token 不可能固定；B 在相同数据与 token 预算下比较 LoRA-CPT vs full-CPT 的 adaptation-mode 效应。两者分别报告并做 Holm 校正，不互相替代。
+
+## 复核记录 · 跨配置比较
+
+**问题和原因**　模型、分词、参数更新与训练步数同时改变，单独归因会混淆变量。
+
+**调整**　按基座分表读结果，在新基座内比较比例。
+
+**复测**　同一 LoRA sweep 的领域增益 +0.033、+0.041、+0.043。50/50 用于后续开发，首尾仅差 1 个百分点。

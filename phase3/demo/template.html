@@ -12,7 +12,7 @@ h2{font-size:19px}small,label,.hint{font-size:13px;color:#4a6464}small{font:600 
 select,button{font:inherit;color:inherit;border:1px solid #a0b5b0;background:white;min-height:43px;border-radius:8px;padding:6px 10px;max-width:100%}
 label{display:flex;flex-direction:column;gap:4px}select{font-size:15px;color:var(--ink)}button{cursor:pointer;background:var(--mint);color:white;border-color:var(--mint)}
 button:hover{background:#034b43}button:disabled{opacity:.45;cursor:default}
-nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end}nav label{min-width:130px;flex:1}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;align-items:end}nav label{min-width:130px;flex:1}#tickets nav label{min-width:min(100%,205px)}#tickets{margin:20px 0 32px}#tickets summary{color:var(--mint);cursor:pointer}#ticketResult{margin-top:14px}
 #question{background:var(--ink);color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px}
 #question small{color:#a8dacf}.docs{display:flex;flex-wrap:wrap;gap:5px 20px;font-size:13px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -26,9 +26,30 @@ li::marker{color:#53726d;font-weight:600}.flag{color:var(--red);font-weight:700}
 </style>
 <main>
 <header><div><small>ADAPTSTACK / 03　·　TRAJECTORY REPLAY</small>
-<h1>一次超时之后，模型做了什么？</h1>
-<p class="hint">第一轮 60 道开发题 · 第二轮 72 道配对请求 · 固定种子 123 的轨迹回放</p></div>
-<button id="reset">回到超时案例</button></header>
+<h1>顾客换种说法，处置会变吗？</h1>
+<p class="hint">96 件模拟工单 · 12 项政策 · 可对照改写、跟进记录和政策变化</p></div>
+<button id="reset">查看超时案例</button></header>
+<section id="tickets" class="cost">
+<small>V4　/　同一件事，四种表达组合</small>
+<h2>先选商品，再核对两条记录</h2>
+<p class="hint">手写规则已覆盖原版商品词表，改写后沿用原规则。每次只能查一件，补查计一次。完成需要查到目标且处置正确。所有结果来自本地记录。</p>
+<nav><label>模拟工单<select id="ticketId"></select></label>
+<label>表达方式<select id="wording"><option value="test">原版</option><option value="request">只改顾客说法</option><option value="records">只改跟进记录</option><option value="fresh">两处都改</option><option value="normalized">双改写 · 统一标点</option></select></label>
+<button id="twin">只换目标的跟进记录</button></nav>
+<div id="ticketInfo"></div>
+<div class="cols"><article><label>路径一<select id="methodA"></select></label><div id="traceA"></div></article>
+<article><label>路径二<select id="methodB"></select></label><div id="traceB"></div></article></div>
+<div id="ticketResult" aria-live="polite"></div>
+<div id="policyProbe"></div>
+<details id="confirm"><summary>同一商品，两方复核意见相同会怎样？</summary>
+<p class="hint">固定这件商品的可办理案例，指定首读正确。只替换两份复核意见，看第一步处置。两方同级，意见冲突时转人工。</p>
+<label>复核用语<select id="sourceStyle"><option value="independent">平台另行表述</option><option value="source">两方共用措辞</option></select></label>
+<label>来源组合<select id="sources"><option value="AA">双方均支持</option><option value="BB">双方均不支持</option><option value="AB">门店支持，平台不支持</option><option value="BA">门店不支持，平台支持</option></select></label>
+<p id="checkResult" aria-live="polite"></p></details>
+<p class="hint">两种单项改写只测了规则与 3B。固定和刷新指训练时的首次读取策略，数字为训练种子。“同批次”组在采样和训练时对齐了首读输入形状。</p>
+</section>
+<h2 id="timeout">一次超时之后，模型做了什么？</h2>
+<p class="hint">第一轮 60 道开发题 · 第二轮 72 道配对请求 · 第三轮同题轮换与调用前校正</p>
 <nav>
 <label>初检条件<select id="kind"></select></label>
 <label>结果变化<select id="filter"><option value="all">全部</option><option value="up">从错到对</option><option value="down">从对到错</option><option value="same">正误不变</option></select></label>
@@ -47,7 +68,21 @@ li::marker{color:#53726d;font-weight:600}.flag{color:var(--red);font-weight:700}
 <h2 id="pairQuestion"></h2><p id="directory" class="hint"></p>
 <div class="cols"><article><b>示范起点</b><div id="basePath"></div></article><article><b id="armTitle"></b><div id="armPath"></div></article></div>
 <p id="pairCounts" class="hint" aria-live="polite"></p>
-<p class="hint">指定首读保留工具返回，占用一次读取额度。外部补查组仅在首读错误时指定第二次读取，其余续写由学生生成。完整的三个训练种子与两次抽样见 <a href="../week38/README.md">Week 38</a>。</p></section>
+<p id="seedDelta" class="hint"></p>
+<p class="hint">指定首读保留工具返回，占用一次读取额度。外部补查组仅在首读错误时指定第二次读取，其余续写由学生生成。八组训练的初始设计与扩展对照见 <a href="../week38/README.md">Week 38</a>。</p></section>
+<section class="cost" id="rotation">
+<small>V3　/　同一请求，两次抽样</small>
+<h2>改变展示位置、动作字母，还是调用时机？</h2>
+<p>原序完成 80/144。先看被错误路由到其他记录的请求，再切换顺序。字母指向的记录变化时，引用编号也要随之变化。</p>
+<nav><label>请求与抽样<select id="rotationCase"></select></label><label>干预<select id="rotationMode"><option value="redirect">调用前校正</option><option value="display">仅改变展示顺序</option><option value="label">仅改变动作字母</option><option value="joint">固定字母顺序移动记录</option></select></label><label>偏移<select id="offset"></select></label></nav>
+<h2 id="caseQuestion"></h2>
+<div class="cols"><article id="reference"></article><article id="variant"></article></div>
+<p id="caseTotal" aria-live="polite"></p>
+<p class="hint">原序 10 次错读的目标都是 A。调用前只改写错误读取，不干预直接停止。两次抽样共享 72 个请求，区间按 18 个目录重采样。</p>
+<h2>教师在选择哪条记录？</h2>
+<label>3B 教师所见内容<select id="probe"><option value="none">原始上下文</option><option value="preview">附加正文</option><option value="reverse">正文倒序</option><option value="mask">等长遮盖</option></select></label>
+<p id="probeText" aria-live="polite"></p><p class="hint">开发集 48 个请求，每个指定三种错读。限定候选时只在另外三个主槽内排名。这里观察下一步动作，任务完成率需看完整续写。</p>
+</section>
 <section class="cost"><h2>第一轮同一批保留任务，换一条推理路径</h2>
 <p class="hint">100 题 · 条形长度为成功比例 · 右侧为成功数与共享负载下的首轮 P95 秒数。按所选分支的实测时长相加，不含外部网络与排队。隔离复测中，小模型、重试与 3B 的 P95 分别为 0.340、0.626 和 0.674 秒。</p>
 <div id="bars"></div>
@@ -62,6 +97,50 @@ function fill(id,entries){el(id).replaceChildren(...entries.map(([k,v])=>new Opt
 fill('kind',Object.entries(kinds));
 for(const side of ['left','right'])fill(side,Object.keys(tasks[0].choices).map(x=>[x,x]));
 const get=id=>el(id).value;
+function initTickets(){
+ const {items,fresh,paths,examples,scores}=data.tickets;
+ const verdict={A:'办理',B:'不予办理',C:'补充信息',D:'人工核查',R:'补查另一件'};
+ const labels={fp32_base:'FP32 · 原始模型',fp32_fixed:'FP32 · 固定 KL',fp32_online:'FP32 · 刷新 KL',teacher:'3B 教师',rule:'商品词表与业务规则',base:'1.5B 原始模型',lexical:'字面匹配 + 规则',centroid:'字面匹配 + 文本质心',teacher_rule:'3B 选商品 + 规则处置',rule_teacher:'规则选商品 + 3B 处置',ce:'示范 CE',fixed:'固定 KL',online:'刷新 KL',matched_fixed:'同批次 · 固定 KL',matched_online:'同批次 · 刷新 KL'};
+ const name=k=>k.split('-').map(p=>labels[p]||p).join(' · ');
+ fill('ticketId',items.map((c,i)=>[i,c.id+' · '+c.group]));
+ el('ticketId').value=String(items.findIndex(c=>c.id==='test-004'));
+ function selectModels(){
+  for(const side of ['A','B']){
+   const id='method'+side,prev=get(id),available=Object.keys(paths[get('wording')]);
+   fill(id,available.map(k=>[k,name(k)]));
+   el(id).value=available.includes(prev)?prev:side==='A'?'rule':'teacher';
+  }
+  renderCase();
+ }
+ function renderCase(){
+  const i=Number(get('ticketId')),view=get('wording'),c=items[i],f=fresh[i];
+  const cards=view==='normalized'?f.cards.map(r=>({...r,records:r.records.map(s=>s.replaceAll('；','，'))})):['records','fresh'].includes(view)?f.cards:c.cards;
+  const query=['request','fresh','normalized'].includes(view)?f.query:c.query;
+  el('ticketInfo').innerHTML='<h2>“'+query+'”</h2><p>'+cards.map((x,j)=>(j+1)+' 号 '+x.title).join('　·　')+'</p><p>政策　'+c.policy+'</p>';
+  for(const side of ['A','B']){
+   const m=get('method'+side),p=paths[view][m][i],first=Number(p[0])-1,action=p.at(-1);
+   const reads=p.length===3?[first,1-first]:[first];
+   const seen=reads.includes(c.target),ok=seen&&action===c.gold;
+   const why=ok?'完成':!seen?(action===c.gold?'标签相同，未查到目标':'未查到目标'):'处置错误';
+   el('trace'+side).innerHTML='<p class="hint">该组完成 '+scores[view][m]+'/96</p><ol>'+reads.map((j,t)=>'<li><b>'+(t?'补查':'首读')+' '+cards[j].title+'</b><br>'+cards[j].records.join('<br>')+'</li>').join('')+'</ol><div class="'+(ok?'good':'bad')+'">'+verdict[action]+' · '+why+'</div>';
+  }
+  el('ticketResult').innerHTML='<p><b>核对依据　'+cards[c.target].title+' → '+verdict[c.gold]+'</b><br>'+cards[c.target].records.join(' ')+'</p><p class="hint">满足条件可办理，明确不满足则不予办理。缺少依据时补充信息，同级结论冲突时转人工核查。</p>';
+  const {items:checks,choices}=data.tickets[get('sourceStyle')];
+  const check=checks.find(r=>r.group===c.group&&r.subject===c.subject&&r.id.endsWith('-'+get('sources')));
+  el('checkResult').textContent=check.cards[check.target].records.join(' ')+' 预期为'+verdict[check.gold]+'。'+['rule','base','teacher'].map(m=>name(m)+' → '+verdict[choices[m][check.id]]).join('，')+'。';
+  const x=examples.teacher[c.id];
+  el('policyProbe').innerHTML=view==='test'&&c.alternate?'<details><summary>只换政策，3B 会改判吗？</summary><p>'+c.alternate+'</p><p>指定首读正确，只看下一步。3B 的选择为 '+verdict[x.given_target]+' → '+verdict[x.alternate]+'，预期为'+verdict[c.gold]+' → '+verdict[c.gold==='A'?'B':'A']+'。</p></details>':'<p class="hint">在原版的办理或不予办理案例中可对照替换政策，例如 test-064。</p>';
+ }
+ el('twin').onclick=()=>{
+  const c=items[Number(get('ticketId'))];
+  el('ticketId').value=String(items.findIndex(r=>r.group===c.group&&r.subject===c.subject&&r.gold===({A:'B',B:'A',C:'D',D:'C'})[c.gold]));
+  renderCase()
+ };
+ for(const id of ['ticketId','methodA','methodB','sources','sourceStyle'])el(id).onchange=renderCase;
+ el('wording').onchange=selectModels;
+ selectModels()
+}
+initTickets();
 function draw(t,key){
  const r=t.choices[key],seen=new Set(r.seen),list=[((key==='替换初检'||(key==='目录补检'&&!t.choices['多轮示范'].seen.includes(t.slot)))?'[干预] ':'')+'初检 · '+(r.seen.map(i=>t.docs[i-1]).join('，')||kinds[t.kind])];
  let flagged=false;
@@ -96,10 +175,11 @@ function reset(){
 for(const id of ['left','right','filter','kind'])el(id).onchange=refresh;
 el('item').onchange=show;el('next').onclick=()=>{const s=el('item');s.selectedIndex=(s.selectedIndex+1)%s.length;show()};
 el('swap').onclick=()=>{const a=get('left');el('left').value=get('right');el('right').value=a;refresh()};
-el('reset').onclick=reset;
+el('reset').onclick=()=>{reset();el('timeout').scrollIntoView()};
 fill('pair',data.paired.map(t=>[t.id,t.id]));
 fill('start',[['natural','自然运行'],['right','指定正确'],['wrong1','错读 · 顺移一位'],['wrong2','错读 · 顺移两位'],['wrong3','错读 · 顺移三位']]);
 fill('arm',Object.keys(data.paired[0].choices.natural).slice(1).map(a=>[a,a]));
+el('seedDelta').textContent='汇总两次抽样，每个训练种子有 144 次自然尝试。在线反向 KL 中保留 80% 规则权重，另 20% 从均匀分布换成教师分布。种子 123、456、789 的成功次数变化分别为 '+data.teacher_delta.map(v=>v>0?'+'+v:v).join('、')+'。';
 el('pair').value='test-02-0';el('start').value='wrong1';
 function drawPair(){
  const item=data.paired.find(t=>t.id===get('pair')),mode=get('start'),arm=get('arm');
@@ -113,6 +193,29 @@ function drawPair(){
 }
 for(const id of ['pair','start','arm'])el(id).onchange=drawPair;
 drawPair();
+fill('rotationCase',Object.entries(data.rotated).map(([id,d])=>[id,id+(d.redirect0.proposed?' · 原错读':'')]));
+el('rotationCase').value=Object.keys(data.rotated).find(k=>data.rotated[k].redirect0.proposed && data.rotated[k].redirect0.reason==='ok');
+function showRotation(){
+ const id=get('rotationCase'), choices=data.rotated[id], mode=get('rotationMode'), n=Number(get('offset'));
+ el('caseQuestion').textContent=data.paired.find(t=>t.id===id.split('/')[0]).question;
+ for(const [where,key,title] of [['reference','display0','原序'],['variant',mode+n,'干预后']]){
+   const r=choices[key];
+   el(where).innerHTML='<b>'+title+' · 目标 '+r.target+' · 预期 '+r.expected+'</b><p class="hint">'+r.directory+'</p><div class="'+(r.reason==='ok'?'good':'bad')+'">'+why[r.reason]+' · '+r.actions.join(' → ')+'</div>'+(r.proposed?'原提议 '+r.proposed+'，执行前改为 '+r.target:'');
+ }
+ const t=data.totals[mode][n];
+ el('caseTotal').textContent='144 次合计　完成 '+t.success+'，首次读对 '+t.first+'，执行 '+t.reads+' 次读取。相对原序新增 '+t.gains+'，损失 '+t.losses+'。';
+}
+function changeMode(){
+ const redirect=get('rotationMode')==='redirect';
+ fill('offset',redirect?[[0,'原序']]:[[1,'移一位'],[2,'移两位'],[3,'移三位']]);
+ el('offset').disabled=redirect;showRotation();
+}
+el('rotationMode').onchange=changeMode;el('rotationCase').onchange=el('offset').onchange=showRotation;changeMode();
+function showProbe(){
+ const p=data.probe[get('probe')];
+ el('probeText').textContent='144 次中继续读取 '+p.reads+' 次，下一步命中 '+p.correct+' 次。限定三个主槽后命中 '+p.restricted+' 次。'+(get('probe')==='none'?'':'与原始上下文逐项比较，限定候选后改对 '+p.restricted_gains+' 次，改错 '+p.restricted_losses+' 次。');
+}
+el('probe').onchange=showProbe;showProbe();
 el('baseline').textContent='补测 · 同一批保留题的目录可唯一匹配，字段格式固定。直接按规则解析完成 '+data.baseline.ok+'/'+data.baseline.n+' 题，额外读取 '+data.baseline.reads+' 次，无模型调用。该组未测时延。';
 el('bars').innerHTML=data.cost.map(r=>'<div class="bar"><span>'+routes[r.policy]+'</span><div><i style="width:'+r.ok+'%"></i></div><b>'+r.ok+'</b><span>'+r.p95.toFixed(3)+' s</span></div>').join('');
 reset();

@@ -14,7 +14,7 @@ Phase 1 Week 19: CMExam → 蒸馏 SFT 数据准备 (受控三对照)
   显式格式化成字母在前 → 与 week17 eval/reward 同口径。
 
 受控三对照: 同一批 N 题 (单选 + Explanation 非空, seed 确定性), 只换 completion 来源:
-  real=人写 Answer+Explanation / distill=35B-teacher 答案 / mixed=各半。
+  real=人写 Answer+Explanation / distill=30B-teacher 答案 / mixed=各半。
   隔离"学 teacher vs 学人"的差距, 且同 CMExam holdout 口径可直接比 week17 GRPO。
 
 prompt 与 week17/eval **字节一致** (直接 import prepare_cmexam.fmt_prompt, 不重写)。
@@ -64,7 +64,7 @@ def real_completion(q: dict) -> str:
 def normalize_distill_completion(teacher_text: str, gold: str):
     """distill 臂 completion 归一化成字母在前。
 
-    蒸馏语义: 学生学 teacher 的实际答案 (含其错误 = 蒸馏天花板=teacher 准确率)。
+    蒸馏语义: 学生学 teacher 的实际答案 (保留与 gold 不一致的回答)。
     - teacher 已合规 (首字符字母): 原样用。
     - 不合规: 取 teacher 解析出的字母 (extract_answer); 取不到才回退 gold (计 recovery)。
     返回 (completion, teacher_letter, status)。
@@ -204,8 +204,7 @@ def phase_b(n: int, seed: int, out: Path, teacher_answers_path: Path):
     print(f"[prepare] ✓ distill_sft.jsonl ({len(distill_rows)}) + mixed_sft.jsonl ({len(mixed_rows)}) → {out}")
     print(f"[prepare] teacher 合规率 compliant={n_compliant}/{n_eval} "
           f"recovered_teacher={n_recovered_t} recovered_gold={n_recovered_g} missing={n_missing}")
-    print(f"[prepare] ★ teacher 对 gold 准确率 = {n_correct}/{n_eval} = {n_correct/max(n_eval,1):.3f} "
-          f"(= distill 臂天花板)")
+    print(f"[prepare] teacher 训练答案与 gold 匹配率 = {n_correct}/{n_eval} = {n_correct/max(n_eval,1):.4f}")
     _sanity(distill_rows, label="distill")
 
 

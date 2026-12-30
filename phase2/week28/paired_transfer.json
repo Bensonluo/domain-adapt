@@ -1,0 +1,296 @@
+{
+  "sft": 109,
+  "teacher": 121,
+  "teacher_only": [
+    1,
+    6,
+    14,
+    20,
+    35,
+    36,
+    37,
+    39,
+    86,
+    102,
+    105,
+    113,
+    128,
+    135,
+    143,
+    152,
+    166,
+    170,
+    171,
+    176,
+    195,
+    198,
+    206,
+    211,
+    214,
+    225,
+    226,
+    242,
+    243,
+    244,
+    277
+  ],
+  "student_only": [
+    15,
+    23,
+    93,
+    100,
+    126,
+    129,
+    142,
+    154,
+    164,
+    168,
+    180,
+    186,
+    213,
+    218,
+    224,
+    234,
+    237,
+    255,
+    269
+  ],
+  "endings": {
+    "96": 3,
+    "256": 8
+  },
+  "transfer": {
+    "3B-fixed-reverse-123": {
+      "ok": 107,
+      "gains": [],
+      "losses": [
+        142,
+        180
+      ],
+      "rescued": [],
+      "lost_student": [
+        142,
+        180
+      ]
+    },
+    "3B-periodic-reverse-123": {
+      "ok": 107,
+      "gains": [],
+      "losses": [
+        126,
+        180
+      ],
+      "rescued": [],
+      "lost_student": [
+        126,
+        180
+      ]
+    },
+    "3B-online-reverse-123": {
+      "ok": 107,
+      "gains": [],
+      "losses": [
+        126,
+        180
+      ],
+      "rescued": [],
+      "lost_student": [
+        126,
+        180
+      ]
+    },
+    "3B-online-forward-123": {
+      "ok": 105,
+      "gains": [],
+      "losses": [
+        126,
+        142,
+        174,
+        255
+      ],
+      "rescued": [],
+      "lost_student": [
+        126,
+        142,
+        255
+      ]
+    },
+    "3B-online-js-123": {
+      "ok": 104,
+      "gains": [],
+      "losses": [
+        126,
+        142,
+        160,
+        180,
+        255
+      ],
+      "rescued": [],
+      "lost_student": [
+        126,
+        142,
+        180,
+        255
+      ]
+    },
+    "3B-fixed-reverse-456": {
+      "ok": 107,
+      "gains": [],
+      "losses": [
+        142,
+        174
+      ],
+      "rescued": [],
+      "lost_student": [
+        142
+      ]
+    },
+    "3B-periodic-reverse-456": {
+      "ok": 106,
+      "gains": [],
+      "losses": [
+        142,
+        174,
+        180
+      ],
+      "rescued": [],
+      "lost_student": [
+        142,
+        180
+      ]
+    },
+    "3B-online-reverse-456": {
+      "ok": 106,
+      "gains": [],
+      "losses": [
+        142,
+        174,
+        180
+      ],
+      "rescued": [],
+      "lost_student": [
+        142,
+        180
+      ]
+    },
+    "3B-online-forward-456": {
+      "ok": 107,
+      "gains": [],
+      "losses": [
+        142,
+        174
+      ],
+      "rescued": [],
+      "lost_student": [
+        142
+      ]
+    },
+    "3B-online-js-456": {
+      "ok": 107,
+      "gains": [],
+      "losses": [
+        142,
+        160
+      ],
+      "rescued": [],
+      "lost_student": [
+        142
+      ]
+    },
+    "3B-fixed-reverse-789": {
+      "ok": 108,
+      "gains": [],
+      "losses": [
+        174
+      ],
+      "rescued": [],
+      "lost_student": []
+    },
+    "3B-periodic-reverse-789": {
+      "ok": 108,
+      "gains": [],
+      "losses": [
+        174
+      ],
+      "rescued": [],
+      "lost_student": []
+    },
+    "3B-online-reverse-789": {
+      "ok": 108,
+      "gains": [],
+      "losses": [
+        174
+      ],
+      "rescued": [],
+      "lost_student": []
+    },
+    "3B-online-forward-789": {
+      "ok": 108,
+      "gains": [],
+      "losses": [
+        174
+      ],
+      "rescued": [],
+      "lost_student": []
+    },
+    "3B-online-js-789": {
+      "ok": 108,
+      "gains": [],
+      "losses": [
+        174
+      ],
+      "rescued": [],
+      "lost_student": []
+    },
+    "96": {
+      "ok": 105,
+      "gains": [],
+      "losses": [
+        126,
+        142,
+        160,
+        180
+      ],
+      "rescued": [],
+      "lost_student": [
+        126,
+        142,
+        180
+      ]
+    },
+    "256": {
+      "ok": 105,
+      "gains": [],
+      "losses": [
+        126,
+        142,
+        180,
+        255
+      ],
+      "rescued": [],
+      "lost_student": [
+        126,
+        142,
+        180,
+        255
+      ]
+    }
+  },
+  "rotation": {
+    "baseline": {
+      "invariant": 64,
+      "always_correct": 55,
+      "flips": 100
+    },
+    "sft-123": {
+      "invariant": 69,
+      "always_correct": 60,
+      "flips": 97
+    },
+    "opd-123": {
+      "invariant": 69,
+      "always_correct": 57,
+      "flips": 96
+    }
+  }
+}

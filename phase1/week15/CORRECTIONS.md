@@ -25,3 +25,19 @@
 
 - 原问题：首版合同记录了上游 revision 和 `config.json` hash，但不同适配权重可以共享同一 config。
 - 修复：DPO/IPO、GRPO、KD 和 synthetic 四个合同同时锁定 Week 12 fused `model.safetensors` SHA-256；validator 要求下游合同必须有可校验 weights hash。历史泄漏限制也由模糊的 `unverified` 改为实测 `historical_prompt_group_overlap_50`。
+
+## 复核记录 · 训练输入与评估截断
+
+**问题和原因**　旧审计针对完整 1,299 对，九个配置均先按原顺序取前 300 对。这两个范围对应不同的交叉风险。
+
+**调整**　按 [输入复核脚本](../audit/preference_exposure.py) 重建训练子集，按评估脚本分别编码提示和回答，比较 2,048 上限前后的长度分桶。
+
+**复测**　[结果](../audit/preference_exposure.json) 显示完整池与开发集交叉 50 组，实际子集交叉 0 组，分组新版也为 0。按该编码口径，训练 190/300 对超限，开发 57/100 对超限，29 对换档。原本相近的 10 对增加到 13 对，其中 3 对源于截断。
+
+## 复核记录 · 固定权重比较完整回答
+
+**问题和原因**　截断不仅改变分桶，也改变参与评分的 token。
+
+**调整**　[重新评分](../audit/rescore_preference.py) 使用相同的 Qwen3 分词、BF16 权重和 FP32 归一化。对每个回答一次因果前向，分别取前 2,048 上下文和完整回答的分数，避免两次运行引入差异。
+
+**复测**　100 对中，mean-WR 的胜出数依次为 [基座](../audit/length_base.json) 27→34、[DPO β=0.3](../audit/length_dpo.json) 29→36、[IPO](../audit/length_ipo.json) 45→55。sum-WR 分别保持 1、2、3。原截断后 matched 的 IPO 6/13，在自然长度 matched 中为 5/10。两组分母变化，不能直接把比例变化视为训练收益。

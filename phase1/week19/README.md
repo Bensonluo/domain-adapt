@@ -2,7 +2,7 @@
 
 > 方法学纠错见 [`CORRECTIONS.md`](CORRECTIONS.md)。三臂结果来自单 seed 和复用 dev；“保知识/稀释”等只作为方向性机制假设。
 
-> 目标：用本地 30B teacher 蒸馏 student，做**受控三对照**（同题只换 completion 来源）干净回答"学 teacher 答案 vs 学人答案，差距在哪"，并与 week17 GRPO 同口径直接比"蒸馏 vs RL"。
+> 目标　比较同一组题上人工、教师及两者混合的回答监督，观察 CMExam 与 CMMLU 的变化，并列出 Week 17 在同一开发集上的结果。
 >
 > **思考锚点**："蒸馏数据训练的小模型，和真实数据训练的，差距在哪？蒸馏的瓶颈是什么？"
 
@@ -12,8 +12,8 @@
 
 | 决策 | 选择 | 依据 |
 |---|---|---|
-| **Teacher** | **Qwen3-30B-A3B-Instruct-2507-MLX-4bit**（MoE 3B-active），**mlx_lm 直跑**（非 LM Studio HTTP） | LM Studio 实测 server-wide 502（见下）；mlx_lm 零 HTTP 依赖、隐私/成本/国内网络全零。与 student 同族（Qwen3）→ tokenizer/风格一致 |
-| Student / base | Qwen3-1.7B，base = [`50_50_fused`](../results/week12_lora_cpt/50_50_fused) | 与 DPO/GRPO 同口径，delta 可比 |
+| **Teacher** | **Qwen3-30B-A3B-Instruct-2507-MLX-4bit**（MoE 3B-active），**mlx_lm 直跑**（非 LM Studio HTTP） | HTTP 服务返回 502 后改用本地生成，记录每题耗时。教师与学生均为 Qwen3，分词对齐另由 Week 20 逐条核对。 |
+| Student / base | Qwen3-1.7B，base = [`50_50_fused`](../results/week12_lora_cpt/50_50_fused) | 与 Week 17 共享起点和 CMExam 开发集，DPO 的偏好胜率另列 |
 | 框架 | TRL 1.8.0 **SFTTrainer** + PEFT-LoRA（r16/α32/dropout0.05/all-linear）+ MPS + bf16 | `completion_only_loss=True` mask prompt token；`peft_config=` 传 Trainer（GRPO 风格，勿 get_peft_model 预 wrap）|
 | ★ completion 格式 | 两臂 completion 都**显式格式化** `"{字母}\n{解释}"` | CMExam 人写 `Explanation` 仅 0.1% 首字符是字母（"（B对）（A错）"口诀体）→ `extract_answer` 会抓错；格式化后两臂 eval 口径与 week17 字节一致 |
 | Eval（复用） | CMMLU：[`run_dpo_eval.py`](../week15/run_dpo_eval.py)；CMExam holdout：[`eval_cmexam.py`](../week17/eval_cmexam.py) | 同 week15-17 口径。base：CMExam 0.512 / 医 0.5663 / 通 0.6675 |
@@ -43,15 +43,15 @@ mlx_lm.generate(model, tokenizer, prompt=..., max_tokens=N, sampler=sampler, ver
 
 ## 结果（三臂：real / distill / mixed，各 2000 题 SFT，同 base 同 eval）
 
-### ① Teacher 质量（distill 臂天花板）
+### ① 教师生成的训练标签质量
 
-**teacher 对 gold 准确率 = 0.8645**（2000 题，compliant 100%）。输出样例（字母在前 + 概念解释）：
+**教师生成的训练回答与 gold 匹配率 = 0.8645**（2000 题，compliant 100%）。输出样例（字母在前 + 概念解释）：
 ```
 A
 冰硼咽喉散具有清热解毒、消肿止痛的功效，常用于口腔溃疡的局部治疗…
 ```
 
-### ② CMExam holdout（500，全程未训）
+### ② CMExam holdout（500 题开发集）
 
 | 臂 | correct | accuracy | Δ vs base |
 |---|---|---|---|
@@ -100,7 +100,7 @@ A
 2. **knowledge-preserving 的方向性信号**：real 为医学 −0.025 / 任务 +0.024，distill 为医学 −0.001 / 任务 +0.018。该差异值得受控复验，不能在单 seed 下断言 teacher explanation 必然优于人写解释。
 3. **mixed 本次点估计较低**：可能来自风格、采样或优化差异；“两套风格对冲/稀释”只是机制假设。
 
-**teacher/student 差距仍大**：teacher 86% vs student 53%，distill 臂略高于 base。这与“学习了回答模式或部分推理信号”一致，但当前评测不能区分模型究竟学到“怎么答”还是“答什么”。
+**分开解读**　教师生成训练答案有 271 条与 gold 不符，保留用于模拟真实蒸馏。学生 distill 臂在另一组 500 题上为 53.0%，相对同组 base 提升 1.8 个百分点。缺少教师在相同提示和相同开发集上的逐题预测。
 
 **与 GRPO 的描述性对照**：GRPO 在该次运行的三个点估计均为正（task +0.022 / 医 +0.002 / 通 +0.005）。这提示其附带退化可能较小，但不能在跨 run 单 seed 比较中确定方法排序。
 
@@ -110,18 +110,18 @@ A
 
 - [x] 三臂 train+fuse+eval 完成（real/distill/mixed，各 2000 题）→ [`distill_summary.json`](../results/week19_distill/distill_summary.json)
 - [x] 受控三对照（同题只换 completion，格式化保证 eval 同口径）
-- [x] teacher 准确率报告（0.8645，蒸馏上界 insight）
+- [x] teacher 准确率报告（训练答案 1,729/2,000，0.8645）
 - [x] 形成待确认机制假设：teacher explanation 可能减少附带退化；mixed 点估计较低的原因待严格控制
 - [x] 与 week17 GRPO 同口径直接对比（CMExam holdout）
-- [x] 噪声诚实读法（臂间排序在噪声内，三臂压 base 是真信号）
+- [x] 记录三臂相对 base 的点估计及单次运行的不确定性
 
 ---
 
 ## 衔接（week20+）
 
-- **feature / on-policy distillation**（week20 主攻）：本周只 response（学输出），week20 学中间表征 → response-vs-feature 同三对照框架可复用。
+- **Week 20 后续比较**　用同一组训练题比较固定前缀的 Top-20 logit KD 与一轮学生采样筛选后的 SFT。
 - **teacher_answers.jsonl（2000 对）是耐久产物**，week20/21 直接复用，不必重跑 4-7h 生成。
-- **N>2000 / 全量**：本周机制验通（三臂一致压 base）；规模留 stretch。
+- **样本规模**　当前三臂各训练 2,000 题。扩大样本量后可复查点估计是否稳定。
 - **更强 teacher / 外部 API**：out（隐私冲突，本地 30B 已够）。
 
 本周产物：`phase1/results/week19_distill/{real,distill,mixed}/`（adapter）+ `{real,distill,mixed}_fused/`（HF）+ `data/`（teacher_answers.jsonl + 四 SFT jsonl）+ `distill_summary.json`；代码 [`generate_teacher_answers.py`](generate_teacher_answers.py)/[`prepare_distill_data.py`](prepare_distill_data.py)/[`train_distill_sft.py`](train_distill_sft.py)/[`summarize_distill.py`](summarize_distill.py)/[`run_distill.sh`](run_distill.sh)。

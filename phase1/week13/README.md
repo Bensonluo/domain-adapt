@@ -53,7 +53,7 @@
 - [x] `derivation_dpo_detailed.md` — DPO loss 完整推导（RLHF → 闭式解 → 反解 reward → BT 抵消 Z(x)）— [derivation_dpo_detailed.md](derivation_dpo_detailed.md)
 - [x] `derivation_grpo.md` — GRPO 机制（砍 critic + group baseline）+ 与 DPO 对比 — [derivation_grpo.md](derivation_grpo.md)
 - [x] `notes/week13_dpo_grpo_comparison.md` — 5 篇论文笔记 + 方法对比 + 选型决策框架 — [../notes/week13_dpo_grpo_comparison.md](../notes/week13_dpo_grpo_comparison.md)
-- [x] 5 篇论文 PDF（对照用）— [papers/](papers/)
+- [x] 5 篇论文 PDF（对照用）— 本地 `papers/` 阅读副本，公开入口见本周论文笔记
 
 ---
 

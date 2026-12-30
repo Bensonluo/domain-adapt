@@ -4,10 +4,9 @@ Phase 1 Week 17: Reward Functions for GRPO (MCQ 答对率)
 设计 (见 week17 plan): MCQ 客观 reward — 解析模型 completion 提取答案字母 (A-E),
 与标准答案比对, 逐条 1.0/0.0。
 
-为什么 MCQ (不是开放式 rule-based):
-  开放式医疗 reward 区分度弱 (G 个 completion 格式近似 → reward 同分 → advantage≈0 → 学不动)
-  且易 reward hacking。MCQ 客观、区分度天然、hacking 几乎不可能, GRPO 机制
-  (on-policy / group baseline / KL 漂移) 能干净观察。学习价值最大。
+选择 MCQ 的依据
+  同一提示下，开放式回答的格式得分可能相同。选项标签使逐条判分可复算，
+  仍可能受字母偏好、解析规则和多答案冲突影响。奖励只衡量提取出的答案字母。
 
 TRL v1.8.0 reward 签名 (grpo_trainer.py L1513-1520 关键字调用):
     def f(prompts, completions, completion_ids, **kwargs) -> list[float]
@@ -64,8 +63,7 @@ def mcq_accuracy_reward(
 ) -> list[float]:
     """MCQ 答对率 reward: 解析 completion 答案字母 vs 标准 answer, 逐条 1.0/0.0。
 
-    客观 reward → 区分度天然 (G 个 completion 有对有错 → std>0 → advantage 非 0),
-    reward hacking 几乎不可能 (答对就是答对)。
+    同组同时包含对错时才有非零奖励方差。解释质量与回答中的矛盾需另行评估。
     """
     rewards = []
     for comp, gold in zip(completions, answer):

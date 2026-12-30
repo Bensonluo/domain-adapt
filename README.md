@@ -15,4 +15,4 @@ Phase 2 从 [Week 20 的实验复盘](phase1/week20/CORRECTIONS.md) 出发，比
 
 Phase 3 从一次超时任务追踪模型如何读取证据、误引和恢复。沿着 [轨迹诊断](phase3/week37/README.md)、[多轮蒸馏](phase3/week38/README.md) 和 [教师选择](phase3/week39/README.md)，可以对照外部校正和自主恢复。[第二轮配对任务](phase3/week35/README.md)让同一目录对应四个请求，跟踪学生在错读、转单和超时后的下一步。
 
-[离线交互回放](phase3/demo/index.html) · [技术报告增补](phase3/paper/addendum.pdf) · [三个 Notebook](phase3/notebooks/) · [工程复盘与分享](phase3/week44/README.md)
+[96 件模拟工单与同案改写](phase3/demo/index.html#tickets) · [同题轮换与调用前校正](phase3/demo/index.html#rotation) · [离线交互回放](phase3/demo/index.html) · [技术报告增补](phase3/paper/addendum.pdf) · [三个 Notebook](phase3/notebooks/) · [工程复盘与分享](phase3/week44/README.md)

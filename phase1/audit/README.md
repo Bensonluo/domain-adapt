@@ -39,13 +39,30 @@ python3 phase1/audit/validate_repository_consistency.py
 
 ## 已完成的分析与修订
 
-- 历史 preference random split 的泄漏已量化：50 个 normalized prompt 组交叉。
+- 历史 preference random split 的泄漏已量化：完整池有 50 个 normalized prompt 组交叉，[实际前 300 对](preference_exposure.json) 交叉 0 组。
 - 新 grouped v1 split 已生成：1299 train / 100 dev，prompt-group overlap=0。
 - CMExam/CMMLU 的 development 污染状态和 hash 已登记。
-- CMExam historical 500 中 8 题进入 GRPO 8K train 的直接泄漏已记录。
-- Week 17 已完成可恢复重分析：完整 492 clean 题只能得到 +0.61pp 至 +3.86pp 边界；因历史只保留 50 条预测，精确 clean 统计不可恢复。
+- CMExam historical 500 中 8 个归一化题干与 GRPO 8K 训练池交叉，完整 prompt 交叉为 0。
+- Week 17 已完成可恢复重分析：完整 492 clean 题只能得到 +0.61pp 至 +3.86pp 边界；因历史只保留 50 条预测，旧文件无法给出精确值。[新增固定权重评估](paired_recheck.json) 得到 +2.03pp [−0.41,+4.47]。
 - 6,305 题 CMExam clean confirmation candidate 已冻结，和已知 Phase 1 训练 prompt 的规范化交叉为 0。
 - Week 21 clean confirmation 两臂已生成：各 2,000 条、同标签分布、token 预算差不超过 1%、对确认候选 prohibited overlap=0。
+
+## 按已有记录复算
+
+以下命令在仓库根目录执行。第一条只读取归档的预测、训练顺序与历史题干索引，重建 Week 17 和 Week 20 的配对比较。第二条使用已有分词表、候选和评分重放排序。已有文件与新计算逐项比较，缺少选样文件时在 `selection_v2/` 生成。
+
+```bash
+python3 -B phase1/audit/paired_recheck.py --archive
+phase1/.venv/bin/python -B phase1/week20/replay_selection.py
+```
+
+具备本地原始数据时，运行 `python3 -B phase1/audit/paired_recheck.py` 另查完整提示与归一化题干。运行 `phase1/.venv/bin/python -B phase1/audit/preference_exposure.py` 复算九组训练配置的实际输入与分桶。
+
+### 固定权重与短训记录
+
+- [Week 15–16](../week16/CORRECTIONS.md) 使用 `.venv/bin/python -B phase1/audit/rescore_preference.py` 分别计算基座、DPO 和 IPO，已有评分会跳过。
+- [Week 17](../week17/CORRECTIONS.md) 的两组重评分使用 `phase1/.venv/bin/python -B phase1/week17/eval_cmexam.py --model MODEL --labels-only --output NEW_FILE.json`，模型分别取 `phase1/results/week12_lora_cpt/50_50_fused` 与 `phase1/results/week17_grpo/mcq_base_fused`，每次使用独立输出路径。已有结果见 [recheck](../results/week17_grpo/recheck/)。
+- [Week 20](../week20/CORRECTIONS.md) 使用 `PYTHONPATH=phase2/adaptstack/src .venv/bin/python -B phase1/week20/tie_sensitivity.py`。四次训练各保存 48 步损失与 500 条预测，已有结果会复用。训练需要本地权重和 MLX。
 
 ## 尚未开展的后续实验
 

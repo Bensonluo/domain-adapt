@@ -1,0 +1,93 @@
+{
+  "grpo": {
+    "exact_prompt_overlap": 0,
+    "shared_stems": [
+      33,
+      139,
+      142,
+      170,
+      403,
+      420,
+      439,
+      443
+    ],
+    "original_prefix_matches": [
+      50,
+      50
+    ],
+    "all_items": {
+      "n": 500,
+      "control_correct": 256,
+      "treatment_correct": 267,
+      "control_accuracy": 0.512,
+      "treatment_accuracy": 0.534,
+      "delta": 0.022,
+      "paired_bootstrap_samples": 10000,
+      "paired_bootstrap_95_ci": [
+        -0.002,
+        0.046
+      ],
+      "mcnemar_exact": {
+        "control_only_correct": 14,
+        "treatment_only_correct": 25,
+        "p_value": 0.10812902140605729
+      }
+    },
+    "stem_excluded": {
+      "n": 492,
+      "control_correct": 253,
+      "treatment_correct": 263,
+      "control_accuracy": 0.5142276422764228,
+      "treatment_accuracy": 0.5345528455284553,
+      "delta": 0.02032520325203252,
+      "paired_bootstrap_samples": 10000,
+      "paired_bootstrap_95_ci": [
+        -0.0040650406504065045,
+        0.044715447154471545
+      ],
+      "mcnemar_exact": {
+        "control_only_correct": 14,
+        "treatment_only_correct": 24,
+        "p_value": 0.14330665429588407
+      }
+    }
+  },
+  "ties": {
+    "123": {
+      "n": 500,
+      "control_correct": 261,
+      "treatment_correct": 264,
+      "control_accuracy": 0.522,
+      "treatment_accuracy": 0.528,
+      "delta": 0.006,
+      "paired_bootstrap_samples": 10000,
+      "paired_bootstrap_95_ci": [
+        -0.01,
+        0.022
+      ],
+      "mcnemar_exact": {
+        "control_only_correct": 6,
+        "treatment_only_correct": 9,
+        "p_value": 0.60723876953125
+      }
+    },
+    "456": {
+      "n": 500,
+      "control_correct": 261,
+      "treatment_correct": 265,
+      "control_accuracy": 0.522,
+      "treatment_accuracy": 0.53,
+      "delta": 0.008,
+      "paired_bootstrap_samples": 10000,
+      "paired_bootstrap_95_ci": [
+        -0.008,
+        0.024
+      ],
+      "mcnemar_exact": {
+        "control_only_correct": 6,
+        "treatment_only_correct": 10,
+        "p_value": 0.454498291015625
+      }
+    }
+  }
+}

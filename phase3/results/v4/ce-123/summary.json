@@ -1,0 +1,10 @@
+{
+  "arm": "ce",
+  "seed": 123,
+  "init": "Qwen2.5-1.5B-Instruct",
+  "init_seed": 123,
+  "lr": 0.00025,
+  "bs": 4,
+  "updates": 16,
+  "adapter": "5f6c46b844a3d33fbae219c38693c4b01db245dc11a4565f9470cf618d5f2620"
+}

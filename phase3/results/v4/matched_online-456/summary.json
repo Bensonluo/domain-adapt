@@ -1,0 +1,10 @@
+{
+  "arm": "matched_online",
+  "seed": 456,
+  "init": "Qwen2.5-1.5B-Instruct",
+  "init_seed": 123,
+  "lr": 0.00025,
+  "bs": 4,
+  "updates": 16,
+  "adapter": "babfe406c9cee26aeb5be46f9e06e77d44c5ee854f7067c584c656ffb027b9fa"
+}

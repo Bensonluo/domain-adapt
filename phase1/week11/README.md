@@ -15,7 +15,7 @@
 | 维度 | transformers + torch (mps) | mlx-lm (Apple 原生) |
 |------|---------------------------|---------------------|
 | 后端 | MPS 兼容层 | Apple Silicon 原生 (Unified Memory) |
-| 0.8B 全量 CPT | 当前材料未提供与 MLX 同条件的性能结果 | 参考配置为 batch 4；本次已运行 demo 的 batch 为 1 |
+| 0.8B full 模式 CPT | 当前材料未提供与 MLX 同条件的性能结果 | 参考配置为 batch 4；本次已运行 demo 的 batch 为 1 |
 | 数据格式 | `datasets`；文本格式由训练目标确定 | 本次采用含纯 `text` 字段的 `train.jsonl` |
 | CLI | 通过 HF Trainer 配置训练 | 通过 `python -m mlx_lm lora` 启动训练 |
 
@@ -71,7 +71,7 @@ python phase1/week11/train_cpt.py --iters 10000 --batch-size 4 --grad-accum 4
 ```yaml
 model: Qwen/Qwen3.5-0.8B          # 全量 CPT 必须非量化原版
 fine_tune_type: full              # full=全量CPT / lora=LoRA-CPT
-num_layers: -1                    # -1=解冻所有层（真全量）; 默认16只解冻最后16层
+num_layers: -1                    # -1=解冻所有层（按层设置）; 默认16只解冻最后16层
 iters: 200                        # demo 200; 真实训练 1万+
 learning_rate: 1.0e-5             # 本次保守起点；不作为通用倍率规律
 batch_size: 4
@@ -118,7 +118,7 @@ steps_per_eval: 50                # 每 50 步算 val loss + ppl
 
 ## 实验结论
 
-> 配置（详见 `run_config.json`）：Qwen3.5-0.8B-Base 全量 CPT（`full` / `num_layers -1`，解冻 66% ≈ 498M/752M），70-30 demo 数据（16 条），200 iters，**batch_size 1**、lr 1e-5、seq 2048、grad_checkpoint。
+> 配置（详见 `run_config.json`）：Qwen3.5-0.8B-Base full 模式 CPT（`full` / `num_layers -1`，解冻 66% ≈ 498M/752M），70-30 demo 数据（16 条），200 iters，**batch_size 1**、lr 1e-5、seq 2048、grad_checkpoint。
 
 ### 1. loss 曲线：train / val 在 iter 50 分叉 = 过拟合
 
@@ -131,7 +131,7 @@ steps_per_eval: 50                # 每 50 步算 val loss + ppl
 | 150  | 0.061     | 0.570    |
 | 200  | **0.012** | 0.657    |
 
-train 一路降到几乎 0，但 val 在 iter 50 触底后**反弹爬升**。train/val 分叉是 CPT 监控的核心信号：**早停点在 iter 50**，再训就是死记训练集、泛化变差。
+训练 loss 降至 0.012。单条验证样本在第 50 步记录到最低 loss 0.369，随后升至 0.657。该曲线提示过拟合风险，最合适的停止点还取决于更大验证集的变化。
 
 ### 2. 生成测试：学到"腔调"，没学到"知识"
 

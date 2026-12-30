@@ -86,7 +86,17 @@ def collect():
             seconds={},
             teacher=[votes.get(r["id"]) for r in reference],
         )
+    rotation = {}
+    for r in rows("week27_methods/rotation_predictions.jsonl"):
+        item = rotation.setdefault(str(r["id"]), {"gold": r["gold"], "arms": {}})
+        order = item["arms"].setdefault(r["arm"], [None] * 5)
+        assert r["gold"] == item["gold"] and order[r["shift"]] is None
+        order[r["shift"]] = r["pred"]
+    assert len(rotation) == 193 and all(
+        len(r["arms"]) == 3 and all(all(a) for a in r["arms"].values()) for r in rotation.values()
+    )
     return dict(
+        rotation=rotation,
         slices=slices,
         ids=ids,
         gold=[r["gold"] for r in base],

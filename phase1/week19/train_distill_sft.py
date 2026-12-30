@@ -2,7 +2,7 @@
 Phase 1 Week 19: Response-Distillation SFT 训练 (TRL SFTTrainer)
 
 在 CPT baseline (week12_lora_cpt/50_50_fused) 上做 instruction SFT,
-completion = teacher(35B) 或人写答案 (字母+解释)。三臂对照 (real/distill/mixed)。
+completion = teacher(30B) 或人写答案 (字母+解释)。三臂对照 (real/distill/mixed)。
 
 核心机制 (TRL v1.8.0 本地源码核验, sft_config.py / sft_trainer.py):
   1. **completion_only_loss**: {prompt,completion} 数据自动开启 (sft_trainer.py:1190-1191),

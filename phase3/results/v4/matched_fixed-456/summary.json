@@ -1,0 +1,10 @@
+{
+  "arm": "matched_fixed",
+  "seed": 456,
+  "init": "Qwen2.5-1.5B-Instruct",
+  "init_seed": 123,
+  "lr": 0.00025,
+  "bs": 4,
+  "updates": 16,
+  "adapter": "0f2decdfe9cd1d70496a7b57ce104a3fef32bc376aaa69d2536453281657907c"
+}

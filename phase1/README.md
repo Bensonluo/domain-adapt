@@ -25,17 +25,17 @@ Week 9–21 已形成理论推导、训练流程、多组对比实验和失败�
 |---|---|---|
 | W8.5 | 数据清洗与校验准备 | 实际数据路线由 W10/W14 承接；偏好构建 stub 未继续扩展 |
 | W9 | CPT 理论笔记 | 区分论文中的条件与本项目适用范围 |
-| W10 | 真实语料处理管线与配置 | 实际采用约 1414 万 token，未扩展到原定 1B–3B |
+| W10 | 真实语料处理管线与配置 | 初次合计约 1,414 万 token。[Qwen3 重算](week10/token_report_qwen3.json) 后 50/50 可打包 11,069,440 token |
 | W11 | demo CPT 训练 | 验证训练流程，后续以真实语料继续实验 |
 | W12 | 三比例 LoRA-CPT 对比 | 50/50 作为后续基线；收益来源仍有多变量混杂 |
 | W13 | DPO/GRPO 数学推导 | 连接目标函数与训练实现 |
-| W14 | 偏好数据与 grouped split | 发现历史 50 组 prompt 交叉；新切分 overlap=0 |
+| W14 | 偏好数据与 grouped split | 历史训练池交叉 50 组，实际用到的前 300 对与新版分组切分均交叉 0 组 |
 | W15 | DPO beta sweep | 小 matched bucket 中差异不明显，未据此确定最优 beta |
-| W16 | DPO 失败模式与 IPO 对比 | 分析长度偏差及目标相关指标 |
-| W17 | GRPO 训练、评估与重分析 | 发现 8/500 题训练重叠；clean delta 范围为 +0.61pp～+3.86pp，缺 450 条逐题预测 |
+| W16 | DPO 失败模式与 IPO 对比 | 完整回答重评分，IPO mean-WR 45→55/100，sum-WR 保持 3/100 |
+| W17 | GRPO 训练、评估与重分析 | [重新评估](audit/paired_recheck.json) 复现 256→267/500。排除 8 个同题干后 +2.03pp [−0.41,+4.47] |
 | W18 | 蒸馏理论笔记 | 比较不同蒸馏形式的前提和取舍 |
 | W19 | response distillation 三臂实验 | teacher explanation 出现积极信号，机制解释仍是研究假设 |
-| W20 | logit KD 与 rejection sampling 多臂实验 | 形成配置比较及完整度较高的 lineage |
+| W20 | logit KD 与 rejection sampling 多臂实验 | 盲选复测 95 题换选，追加两种子短训 |
 | W21 | 合成生成、质检、替代实验与 clean matched 数据 | 点估计接近 control，区间尚不支持非劣效；清理后数据尚未重训 |
 
 ---

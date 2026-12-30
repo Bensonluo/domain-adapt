@@ -12,6 +12,8 @@ from adaptstack.agent.task import grade
 from study import OUT, SEEDS, cases, read
 from week35.registry import tasks, wrong, READ, FIELDS, solve, next_action, SPLITS
 from week38.results import ARMS, summary
+from week39.paired_audit import NEW, analyze
+from week37.counterfactual import rotate
 from week41.retry import fresh, keep, replay
 
 
@@ -27,7 +29,11 @@ def test_grouped_requests():
         assert len(examples) == len(stored) == 4 * n
         for c, r in zip(examples, stored, strict=True):
             assert {k: r[k] for k in asdict(c)} == json.loads(json.dumps(asdict(c)))
-            assert c.request() == r["request"] and c.kind == r["kind"] and c.uid not in c.request()
+            assert (
+                c.request() == r["request"]
+                and c.kind == r["kind"]
+                and c.uid not in c.request()
+            )
             assert solve(c) == r["actions"] and c.grade(solve(c)) == "ok"
             assert solve(c, blind=True) == r["blind"] and r["blind_ok"] == (
                 c.grade(r["blind"]) == "ok"
@@ -39,12 +45,17 @@ def test_grouped_requests():
             names = {name.split()[0] for name in base.names[:4]}
             assert len(names) == 2 and not sites.intersection(names)
             sites.update(names)
-            assert len({(c.request().split("\n", 1)[1], c.bodies, c.retry) for c in quad}) == 1
+            assert (
+                len({(c.request().split("\n", 1)[1], c.bodies, c.retry) for c in quad})
+                == 1
+            )
             assert len({c.expected() for c in quad}) == 4
             assert len({tuple(solve(c, blind=True)) for c in quad}) == 1
             assert sum(c.grade(solve(c, blind=True)) == "ok" for c in quad) == 1
             assert {c.key for c in quad} == set("ABCD")
-        assert Counter(c.bodies[READ.index(c.key)] for c in examples if c.kind == "link") == {
+        assert Counter(
+            c.bodies[READ.index(c.key)] for c in examples if c.kind == "link"
+        ) == {
             "转I": n // 2,
             "转J": n // 2,
         }
@@ -84,7 +95,10 @@ def test_probe():
         assert next_action(c.request(), c.observe(r["history"]))[0] == r["rule"]
         assert r["top"] == FIELDS[0][r["p"].index(max(r["p"]))]
         assert r["correct_p"] == r["p"][FIELDS[0].index(r["rule"])]
-        group = [records[r["model"], c.uid, r["stage"], m] for m in ("preview", "mask", "reverse")]
+        group = [
+            records[r["model"], c.uid, r["stage"], m]
+            for m in ("preview", "mask", "reverse")
+        ]
         assert len({x["n"] for x in group}) == 1
         assert all(t["history"] == r["history"] for t in group)
 
@@ -104,11 +118,12 @@ def check_sample(trace, uid, seed, path, skip):
 
 def test_updates():
     train = {c.uid: c for c in tasks("train")}
-    for arm in ("warm", *ARMS):
+    for arm in ("warm", *ARMS, *NEW):
         for seed in (123,) if arm == "warm" else SEEDS:
             name = "warm" if arm == "warm" else f"{arm}-{seed}"
-            cfg = data(f"{name}/summary.json")
-            history = read(f"v2/{name}/steps.jsonl")
+            ver = "v3" if arm in NEW else "v2"
+            cfg = json.loads((OUT / ver / name / "summary.json").read_text())
+            history = read(f"{ver}/{name}/steps.jsonl")
             assert cfg["updates"] == len(history) == (60 if arm == "warm" else 24)
             ids = list(train)
             random.Random(seed).shuffle(ids)
@@ -125,7 +140,9 @@ def test_updates():
                     c = train[uid]
                     start = (
                         []
-                        if arm in ("warm", "natural") or b < 2
+                        if arm in ("warm", "natural")
+                        or b < 2
+                        or (arm == "dose10" and (2 * i + b - 2) % 5 != 0)
                         else [wrong(c, 1 + (i + b - 2) % 3)]
                     )
                     seq = r["actions"][b]
@@ -145,7 +162,9 @@ def test_updates():
                             active = arm in ("raw", "preview") or (
                                 rule >= 0 and (not j or arm != "decision")
                             )
-                            expected.append([b, turn, j, FIELDS[j].index(v), rule, int(active)])
+                            expected.append(
+                                [b, turn, j, FIELDS[j].index(v), rule, int(active)]
+                            )
                 assert [k[:3] + k[4:] for k in r["positions"]] == expected
                 losses = []
                 for pos, (_, turn, j, idx, rule, mask) in enumerate(expected):
@@ -154,6 +173,13 @@ def test_updates():
                     if arm in ("warm", "repair"):
                         losses.append(-math.log(q[idx]))
                         continue
+                    if arm == "rule_ce":
+                        if mask:
+                            losses.append(-math.log(q[rule]))
+                        continue
+                    if arm == "uniform":
+                        for x in r["raw"][pos][: len(FIELDS[j])]:
+                            assert abs(x - 1 / len(FIELDS[j])) < 1e-6
                     if arm == "preview":
                         assert r["teacher_offset"][pos] > r["positions"][pos][3]
                     p = r["teacher"][pos]
@@ -166,7 +192,11 @@ def test_updates():
                         q, p = p, q
                     if mask:
                         losses.append(
-                            sum(x * math.log(x / y) for x, y in zip(q, p, strict=True) if x)
+                            sum(
+                                x * math.log(x / y)
+                                for x, y in zip(q, p, strict=True)
+                                if x
+                            )
                         )
                 assert abs(mean(losses) - r["loss"]) < 5e-6
 
@@ -186,14 +216,21 @@ def test_paired_outcomes():
                 ref = solve(c)
                 passed = seq[-1] == ref[-1] and all(a in it for a in ref[:-1])
                 assert passed == (r["reason"] == "ok")
-                check_sample(r["tokens"], c.uid, r["seed"], seq, int(r["mode"] != "natural"))
+                check_sample(
+                    r["tokens"], c.uid, r["seed"], seq, int(r["mode"] != "natural")
+                )
 
 
 def test_routes():
     new = fresh()
-    assert json.loads(json.dumps([c.record() for c in new])) == read("v2/routes/requests.jsonl")
+    assert json.loads(json.dumps([c.record() for c in new])) == read(
+        "v2/routes/requests.jsonl"
+    )
     original_sites = {
-        d.site for s in ("train", "dev", "test", "new") for c in cases(s) for d in c.docs
+        d.site
+        for s in ("train", "dev", "test", "new")
+        for c in cases(s)
+        for d in c.docs
     }
     sites = {d.site for c in new for d in c.docs}
     assert len(sites) == 120 and sites.isdisjoint(original_sites)
@@ -204,11 +241,16 @@ def test_routes():
         assert len(observed) == len(group) * (6 if split == "fresh" else 3)
         for r in observed:
             c = group[r["uid"]]
-            assert grade(c.clean() if r["mode"] == "lookup" else c, r["actions"]) == r["reason"]
+            assert (
+                grade(c.clean() if r["mode"] == "lookup" else c, r["actions"])
+                == r["reason"]
+            )
         for c in group.values():
             if c.target not in c.initial():
                 assert not keep(c, ["D"])
-            assert keep(c, ["ABC"[c.target - 1], "D"]) == (c.docs[c.target - 1].code == "缺失")
+            assert keep(c, ["ABC"[c.target - 1], "D"]) == (
+                c.docs[c.target - 1].code == "缺失"
+            )
     for split in ("test", "fresh"):
         assert all(x["loss"] == 0 for x in replay(split) if x["protect"])
 
@@ -221,7 +263,9 @@ def test_repeat_timing():
             steps = read(f"v2/{path}/q{d}.jsonl")
             check = data(f"{path}/resume{d}.json")
             assert check["same"] and check["max_error"] == 0
-            assert check["sample"] == steps[8]["actions"] and len(steps) == design["steps"]
+            assert (
+                check["sample"] == steps[8]["actions"] and len(steps) == design["steps"]
+            )
             assert all(r["lag"] == min(d, j) for j, r in enumerate(steps))
 
 
@@ -238,7 +282,9 @@ def test_order_and_pointers():
             assert (a["uid"], a["seed"]) == (b["uid"], b["seed"])
             if f == "order":
                 c = old[a["uid"]]
-                assert c.kind == "conflict" and a["tokens"][0]["n"] == b["tokens"][0]["n"]
+                assert (
+                    c.kind == "conflict" and a["tokens"][0]["n"] == b["tokens"][0]["n"]
+                )
                 assert all(grade(c, r["actions"]) == r["reason"] for r in (a, b))
             else:
                 c = new[a["uid"]]
@@ -247,7 +293,9 @@ def test_order_and_pointers():
                 idx = READ.index(c.key)
                 bodies[idx] = {"转I": "转J", "转J": "转I"}[bodies[idx]]
                 assert c.grade(a["actions"]) == a["reason"]
-                assert replace(c, bodies=tuple(bodies)).grade(b["actions"]) == b["reason"]
+                assert (
+                    replace(c, bodies=tuple(bodies)).grade(b["actions"]) == b["reason"]
+                )
 
 
 def test_recovery_keeps_wrong_prefix():
@@ -282,22 +330,68 @@ def test_replay_data():
     page = (OUT.parent / "demo/index.html").read_text()
     payload = json.loads(page.split("const data=", 1)[1].split(", el=id=>", 1)[0])
     assert len(payload["paired"]) == 72 and len(payload["tasks"]) == 60
+    audit = json.loads((OUT / "v3/audit.json").read_text())
+    assert payload["probe"] == audit["probe"]["wrong"]["teacher"]
+    assert payload["teacher_delta"] == [-2, 0, 28]
+    preview = payload["probe"]["preview"]
+    assert (preview["restricted_gains"], preview["restricted_losses"]) == (26, 30)
+    assert len(payload["rotated"]) == 144
+    assert all(len(group) == 13 for group in payload["rotated"].values())
+    test = {c.uid: c for c in tasks("test")}
+    for mode in ("joint", "label", "display", "redirect"):
+        assert payload["totals"][mode] == audit["positions"][mode]
+        for r in read(f"v3/{mode}.jsonl"):
+            group = payload["rotated"][f"{r['uid']}/{r['seed']}"]
+            task = rotate(test[r["uid"]], r["shift"], mode)
+            assert group[mode + str(r["shift"])] == dict(
+                directory=task.request().splitlines()[1],
+                actions=r["actions"],
+                proposed=r.get("proposed"),
+                target=task.key,
+                expected=task.expected(),
+                reason=task.grade(r["actions"]),
+            )
     for c, d in zip(tasks("test"), payload["paired"], strict=True):
         assert d["id"] == c.uid and d["directory"] == c.request().splitlines()[1]
         assert len(d["choices"]) == 5
         for mode, group in d["choices"].items():
-            assert len(group) == 10
+            assert len(group) == 13
             for row in group.values():
                 assert row["why"] == c.grade(row["seq"])
                 assert row["tools"] == [list(x) for x in c.observe(row["seq"])]
                 if mode != "natural":
-                    assert row["seq"][0] == (c.key if mode == "right" else wrong(c, int(mode[-1])))
+                    assert row["seq"][0] == (
+                        c.key if mode == "right" else wrong(c, int(mode[-1]))
+                    )
     for c, d in zip(cases("dev"), payload["tasks"], strict=True):
         assert d["id"] == c.uid and len(d["choices"]) == 13
         for label, r in d["choices"].items():
             used = (
                 c.clean()
-                if label == "替换初检" or (label == "目录补检" and c.target not in c.initial())
+                if label == "替换初检"
+                or (label == "目录补检" and c.target not in c.initial())
                 else c
             )
             assert used.initial() == r["seen"] and grade(used, r["seq"]) == r["why"]
+
+
+def test_counterfactuals():
+    for c in tasks("test"):
+        for n in range(4):
+            for mode in ("joint", "label", "display"):
+                t = rotate(c, n, mode)
+                assert t.question == c.question and t.kind == c.kind
+                assert t.key == (c.key if mode == "display" else wrong(c, n))
+                assert t.names[READ.index(t.key)] == c.names[READ.index(c.key)]
+                assert dict(zip(t.names, t.bodies)) == dict(zip(c.names, c.bodies))
+                entries = t.request().splitlines()[1].split(" | ")
+                j = (READ.index(c.key) + (0 if mode == "label" else n)) % 4
+                assert entries[j] == t.key + " " + c.names[READ.index(c.key)]
+                assert t.grade(solve(t)) == "ok"
+    audit = analyze()
+    assert audit == json.loads((OUT / "v3/audit.json").read_text())
+    assert audit["positions"]["same_as_right"] == 10
+    assert audit["positions"]["rule_recover"] == 216
+    assert all(
+        x["forced"] == 10 for x in audit["training"]["metrics"]["dose10"]["seeds"]
+    )

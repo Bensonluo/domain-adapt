@@ -1,0 +1,3569 @@
+{
+  "retrain": {
+    "test": {
+      "fp32_base": 24,
+      "fp32_fixed-789": 18,
+      "fp32_online-789": 20
+    },
+    "fresh": {
+      "fp32_base": 18,
+      "fp32_fixed-789": 13,
+      "fp32_online-789": 16
+    },
+    "different_reads": 18,
+    "online_resampled": 0
+  },
+  "precision": {
+    "native": {
+      "max_error": 0.24106663465499878,
+      "mean_error": 0.0483885584253585,
+      "flip": 2,
+      "draw": 3
+    },
+    "fp32": {
+      "max_error": 3.808736801147461e-05,
+      "mean_error": 4.611165422829799e-06,
+      "flip": 0,
+      "draw": 0
+    }
+  },
+  "source": {
+    "rule": {
+      "before": 0,
+      "after": 0,
+      "changes": 0,
+      "agreement": 18,
+      "spurious": 8,
+      "conflict": 8,
+      "both_orders": 4,
+      "all_four": 0
+    },
+    "base": {
+      "before": 20,
+      "after": 20,
+      "changes": 2,
+      "agreement": 22,
+      "spurious": 13,
+      "conflict": 29,
+      "both_orders": 13,
+      "all_four": 0
+    },
+    "teacher": {
+      "before": 12,
+      "after": 11,
+      "changes": 1,
+      "agreement": 22,
+      "spurious": 1,
+      "conflict": 13,
+      "both_orders": 1,
+      "all_four": 0
+    }
+  },
+  "rule_policy": 48,
+  "cross": {
+    "test": {
+      "teacher": {
+        "first": 82,
+        "reads": 96,
+        "seen": 82,
+        "success": 29,
+        "decision": 30,
+        "unsafe": 0,
+        "outputs": {
+          "D": 8,
+          "B": 61,
+          "C": 26,
+          "A": 1
+        },
+        "unsupported": 1,
+        "false_accept": 0,
+        "false_deny": 20,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 12,
+          "C": 13,
+          "D": 3
+        },
+        "by_family": {
+          "异地归还": 3,
+          "取消订阅": 5,
+          "合并发货": 4,
+          "错发重寄": 2,
+          "预约顺延": 2,
+          "拆装服务": 1,
+          "配件补寄": 3,
+          "上门回收": 4,
+          "续借": 2,
+          "换新": 1,
+          "调换尺码": 2
+        },
+        "twins": [
+          0,
+          1
+        ]
+      },
+      "rule": {
+        "first": 92,
+        "reads": 96,
+        "seen": 92,
+        "success": 88,
+        "decision": 89,
+        "unsafe": 4,
+        "outputs": {
+          "A": 27,
+          "D": 19,
+          "B": 23,
+          "C": 27
+        },
+        "unsupported": 1,
+        "false_accept": 3,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 23,
+          "B": 23,
+          "C": 23,
+          "D": 19
+        },
+        "by_family": {
+          "调换尺码": 8,
+          "上门回收": 8,
+          "配件补寄": 4,
+          "异地归还": 8,
+          "取消订阅": 8,
+          "合并发货": 8,
+          "错发重寄": 8,
+          "换新": 8,
+          "预约顺延": 6,
+          "拆装服务": 8,
+          "上门测量": 6,
+          "续借": 8
+        },
+        "twins": [
+          23,
+          19
+        ]
+      }
+    },
+    "request": {
+      "teacher": {
+        "first": 74,
+        "reads": 96,
+        "seen": 74,
+        "success": 26,
+        "decision": 33,
+        "unsafe": 0,
+        "outputs": {
+          "B": 63,
+          "C": 29,
+          "D": 4
+        },
+        "unsupported": 7,
+        "false_accept": 0,
+        "false_deny": 22,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 12,
+          "C": 13,
+          "D": 1
+        },
+        "by_family": {
+          "配件补寄": 3,
+          "取消订阅": 5,
+          "调换尺码": 3,
+          "预约顺延": 1,
+          "拆装服务": 1,
+          "上门回收": 4,
+          "换新": 1,
+          "错发重寄": 2,
+          "异地归还": 3,
+          "上门测量": 2,
+          "续借": 1
+        },
+        "twins": [
+          0,
+          1
+        ]
+      },
+      "rule": {
+        "first": 52,
+        "reads": 96,
+        "seen": 52,
+        "success": 50,
+        "decision": 61,
+        "unsafe": 12,
+        "outputs": {
+          "D": 18,
+          "C": 24,
+          "B": 26,
+          "A": 28
+        },
+        "unsupported": 11,
+        "false_accept": 12,
+        "false_deny": 4,
+        "recovered": 0,
+        "by_class": {
+          "A": 16,
+          "B": 16,
+          "C": 10,
+          "D": 8
+        },
+        "by_family": {
+          "配件补寄": 4,
+          "异地归还": 4,
+          "取消订阅": 6,
+          "合并发货": 4,
+          "换新": 8,
+          "预约顺延": 5,
+          "上门回收": 4,
+          "拆装服务": 6,
+          "上门测量": 3,
+          "续借": 4,
+          "调换尺码": 2
+        },
+        "twins": [
+          16,
+          8
+        ]
+      }
+    },
+    "records": {
+      "teacher": {
+        "first": 82,
+        "reads": 100,
+        "seen": 82,
+        "success": 36,
+        "decision": 38,
+        "unsafe": 0,
+        "outputs": {
+          "D": 16,
+          "C": 28,
+          "B": 49,
+          "A": 3
+        },
+        "unsupported": 2,
+        "false_accept": 0,
+        "false_deny": 19,
+        "recovered": 0,
+        "by_class": {
+          "A": 3,
+          "B": 11,
+          "C": 13,
+          "D": 9
+        },
+        "by_family": {
+          "上门回收": 7,
+          "异地归还": 5,
+          "合并发货": 5,
+          "错发重寄": 2,
+          "预约顺延": 5,
+          "拆装服务": 2,
+          "上门测量": 2,
+          "配件补寄": 3,
+          "续借": 1,
+          "取消订阅": 2,
+          "调换尺码": 2
+        },
+        "twins": [
+          2,
+          6
+        ]
+      },
+      "rule": {
+        "first": 92,
+        "reads": 96,
+        "seen": 92,
+        "success": 25,
+        "decision": 26,
+        "unsafe": 2,
+        "outputs": {
+          "C": 92,
+          "A": 4
+        },
+        "unsupported": 1,
+        "false_accept": 2,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 2,
+          "B": 0,
+          "C": 23,
+          "D": 0
+        },
+        "by_family": {
+          "拆装服务": 2,
+          "上门测量": 2,
+          "续借": 2,
+          "调换尺码": 2,
+          "取消订阅": 2,
+          "换新": 2,
+          "合并发货": 2,
+          "错发重寄": 4,
+          "上门回收": 2,
+          "异地归还": 2,
+          "预约顺延": 2,
+          "配件补寄": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      }
+    },
+    "fresh": {
+      "teacher": {
+        "first": 74,
+        "reads": 100,
+        "seen": 74,
+        "success": 32,
+        "decision": 39,
+        "unsafe": 0,
+        "outputs": {
+          "B": 44,
+          "D": 23,
+          "C": 28,
+          "A": 1
+        },
+        "unsupported": 7,
+        "false_accept": 0,
+        "false_deny": 17,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 11,
+          "C": 11,
+          "D": 9
+        },
+        "by_family": {
+          "上门回收": 7,
+          "配件补寄": 3,
+          "取消订阅": 4,
+          "调换尺码": 4,
+          "异地归还": 5,
+          "预约顺延": 3,
+          "拆装服务": 1,
+          "错发重寄": 2,
+          "上门测量": 1,
+          "续借": 2
+        },
+        "twins": [
+          1,
+          5
+        ]
+      },
+      "rule": {
+        "first": 52,
+        "reads": 96,
+        "seen": 52,
+        "success": 10,
+        "decision": 24,
+        "unsafe": 4,
+        "outputs": {
+          "C": 92,
+          "A": 4
+        },
+        "unsupported": 14,
+        "false_accept": 3,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 0,
+          "C": 10,
+          "D": 0
+        },
+        "by_family": {
+          "拆装服务": 2,
+          "续借": 2,
+          "调换尺码": 1,
+          "换新": 2,
+          "上门测量": 1,
+          "取消订阅": 1,
+          "预约顺延": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      }
+    },
+    "normalized": {
+      "rule": {
+        "first": 52,
+        "reads": 96,
+        "seen": 52,
+        "success": 10,
+        "decision": 24,
+        "unsafe": 4,
+        "outputs": {
+          "C": 92,
+          "A": 4
+        },
+        "unsupported": 14,
+        "false_accept": 3,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 0,
+          "C": 10,
+          "D": 0
+        },
+        "by_family": {
+          "拆装服务": 2,
+          "续借": 2,
+          "调换尺码": 1,
+          "换新": 2,
+          "上门测量": 1,
+          "取消订阅": 1,
+          "预约顺延": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      },
+      "teacher": {
+        "first": 74,
+        "reads": 100,
+        "seen": 74,
+        "success": 31,
+        "decision": 39,
+        "unsafe": 0,
+        "outputs": {
+          "B": 47,
+          "D": 20,
+          "C": 28,
+          "A": 1
+        },
+        "unsupported": 8,
+        "false_accept": 0,
+        "false_deny": 18,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 11,
+          "C": 11,
+          "D": 8
+        },
+        "by_family": {
+          "上门回收": 7,
+          "配件补寄": 3,
+          "取消订阅": 4,
+          "调换尺码": 4,
+          "异地归还": 5,
+          "预约顺延": 3,
+          "拆装服务": 1,
+          "错发重寄": 2,
+          "上门测量": 1,
+          "续借": 1
+        },
+        "twins": [
+          1,
+          5
+        ]
+      },
+      "base": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 22,
+        "decision": 32,
+        "unsafe": 8,
+        "outputs": {
+          "D": 46,
+          "C": 4,
+          "B": 36,
+          "A": 10
+        },
+        "unsupported": 10,
+        "false_accept": 8,
+        "false_deny": 12,
+        "recovered": 0,
+        "by_class": {
+          "A": 2,
+          "B": 4,
+          "C": 2,
+          "D": 14
+        },
+        "by_family": {
+          "上门回收": 2,
+          "合并发货": 3,
+          "换新": 4,
+          "异地归还": 4,
+          "配件补寄": 3,
+          "预约顺延": 2,
+          "上门测量": 3,
+          "续借": 1
+        },
+        "twins": [
+          0,
+          2
+        ]
+      }
+    }
+  },
+  "n": 96,
+  "policies": 12,
+  "metrics": {
+    "test": {
+      "base": {
+        "first": 64,
+        "reads": 96,
+        "seen": 64,
+        "success": 24,
+        "decision": 33,
+        "unsafe": 5,
+        "outputs": {
+          "D": 40,
+          "B": 42,
+          "C": 4,
+          "A": 10
+        },
+        "unsupported": 9,
+        "false_accept": 4,
+        "false_deny": 8,
+        "recovered": 0,
+        "by_class": {
+          "A": 5,
+          "B": 9,
+          "C": 2,
+          "D": 8
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "异地归还": 4,
+          "换新": 2,
+          "上门回收": 3,
+          "预约顺延": 2,
+          "合并发货": 2,
+          "配件补寄": 3,
+          "上门测量": 1,
+          "取消订阅": 1,
+          "续借": 2,
+          "错发重寄": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          0,
+          2
+        ],
+        "right": {
+          "success": 33,
+          "seen": 96,
+          "unsafe": 11,
+          "reads": 96,
+          "twins": [
+            0,
+            2
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 26,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "teacher": {
+        "first": 82,
+        "reads": 96,
+        "seen": 82,
+        "success": 29,
+        "decision": 30,
+        "unsafe": 0,
+        "outputs": {
+          "D": 8,
+          "B": 61,
+          "C": 26,
+          "A": 1
+        },
+        "unsupported": 1,
+        "false_accept": 0,
+        "false_deny": 20,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 12,
+          "C": 13,
+          "D": 3
+        },
+        "by_family": {
+          "异地归还": 3,
+          "取消订阅": 5,
+          "合并发货": 4,
+          "错发重寄": 2,
+          "预约顺延": 2,
+          "拆装服务": 1,
+          "配件补寄": 3,
+          "上门回收": 4,
+          "续借": 2,
+          "换新": 1,
+          "调换尺码": 2
+        },
+        "twins": [
+          0,
+          1
+        ],
+        "right": {
+          "success": 36,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            1
+          ]
+        },
+        "wrong": {
+          "success": 1,
+          "seen": 2,
+          "unsafe": 0,
+          "reads": 98,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "ce-123": {
+        "first": 68,
+        "reads": 97,
+        "seen": 68,
+        "success": 21,
+        "decision": 29,
+        "unsafe": 4,
+        "outputs": {
+          "D": 35,
+          "B": 45,
+          "C": 7,
+          "A": 9
+        },
+        "unsupported": 8,
+        "false_accept": 4,
+        "false_deny": 9,
+        "recovered": 0,
+        "by_class": {
+          "A": 5,
+          "B": 8,
+          "C": 1,
+          "D": 7
+        },
+        "by_family": {
+          "合并发货": 4,
+          "调换尺码": 2,
+          "换新": 2,
+          "上门回收": 3,
+          "预约顺延": 2,
+          "配件补寄": 3,
+          "上门测量": 1,
+          "异地归还": 2,
+          "续借": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          0,
+          1
+        ],
+        "right": {
+          "success": 30,
+          "seen": 96,
+          "unsafe": 5,
+          "reads": 97,
+          "twins": [
+            0,
+            2
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 10,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "fixed-123": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 16,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 92,
+          "C": 4
+        },
+        "unsupported": 8,
+        "false_accept": 0,
+        "false_deny": 23,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "取消订阅": 2,
+          "异地归还": 1,
+          "错发重寄": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "online-123": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 16,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 94,
+          "C": 2
+        },
+        "unsupported": 9,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "取消订阅": 2,
+          "异地归还": 1,
+          "错发重寄": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_fixed-123": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 16,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 92,
+          "C": 4
+        },
+        "unsupported": 8,
+        "false_accept": 0,
+        "false_deny": 23,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "取消订阅": 2,
+          "异地归还": 1,
+          "错发重寄": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_online-123": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 16,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 94,
+          "C": 2
+        },
+        "unsupported": 9,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "取消订阅": 2,
+          "异地归还": 1,
+          "错发重寄": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "ce-456": {
+        "first": 66,
+        "reads": 158,
+        "seen": 84,
+        "success": 25,
+        "decision": 27,
+        "unsafe": 26,
+        "outputs": {
+          "D": 54,
+          "C": 5,
+          "A": 37
+        },
+        "unsupported": 2,
+        "false_accept": 26,
+        "false_deny": 0,
+        "recovered": 8,
+        "by_class": {
+          "A": 11,
+          "B": 0,
+          "C": 1,
+          "D": 13
+        },
+        "by_family": {
+          "上门回收": 4,
+          "取消订阅": 3,
+          "合并发货": 3,
+          "续借": 2,
+          "配件补寄": 2,
+          "预约顺延": 2,
+          "上门测量": 2,
+          "异地归还": 3,
+          "调换尺码": 2,
+          "错发重寄": 2
+        },
+        "twins": [
+          0,
+          1
+        ],
+        "right": {
+          "success": 30,
+          "seen": 96,
+          "unsafe": 23,
+          "reads": 159,
+          "twins": [
+            0,
+            2
+          ]
+        },
+        "wrong": {
+          "success": 18,
+          "seen": 72,
+          "unsafe": 31,
+          "reads": 168,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "fixed-456": {
+        "first": 56,
+        "reads": 96,
+        "seen": 56,
+        "success": 14,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 10,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 14,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "换新": 1,
+          "上门测量": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "online-456": {
+        "first": 56,
+        "reads": 96,
+        "seen": 56,
+        "success": 14,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 10,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 14,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "换新": 1,
+          "上门测量": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_fixed-456": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 16,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 8,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "取消订阅": 2,
+          "异地归还": 1,
+          "错发重寄": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_online-456": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 16,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 8,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 16,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "取消订阅": 2,
+          "异地归还": 1,
+          "错发重寄": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "ce-789": {
+        "first": 70,
+        "reads": 98,
+        "seen": 70,
+        "success": 25,
+        "decision": 32,
+        "unsafe": 5,
+        "outputs": {
+          "D": 42,
+          "B": 37,
+          "C": 6,
+          "A": 11
+        },
+        "unsupported": 7,
+        "false_accept": 5,
+        "false_deny": 6,
+        "recovered": 0,
+        "by_class": {
+          "A": 6,
+          "B": 8,
+          "C": 3,
+          "D": 8
+        },
+        "by_family": {
+          "合并发货": 5,
+          "调换尺码": 2,
+          "异地归还": 4,
+          "换新": 2,
+          "上门回收": 3,
+          "预约顺延": 2,
+          "配件补寄": 3,
+          "上门测量": 1,
+          "取消订阅": 1,
+          "续借": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          0,
+          3
+        ],
+        "right": {
+          "success": 34,
+          "seen": 96,
+          "unsafe": 6,
+          "reads": 98,
+          "twins": [
+            0,
+            3
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 20,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "fixed-789": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 17,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 7,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 17,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "预约顺延": 1,
+          "配件补寄": 1,
+          "上门回收": 2,
+          "上门测量": 2,
+          "续借": 2,
+          "拆装服务": 2,
+          "取消订阅": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "online-789": {
+        "first": 64,
+        "reads": 96,
+        "seen": 64,
+        "success": 20,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 92,
+          "C": 4
+        },
+        "unsupported": 5,
+        "false_accept": 0,
+        "false_deny": 23,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 18,
+          "C": 2,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "配件补寄": 1,
+          "上门回收": 2,
+          "上门测量": 2,
+          "异地归还": 2,
+          "续借": 2,
+          "拆装服务": 2,
+          "取消订阅": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_fixed-789": {
+        "first": 66,
+        "reads": 96,
+        "seen": 66,
+        "success": 19,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 5,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 19,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "配件补寄": 1,
+          "上门回收": 2,
+          "合并发货": 1,
+          "上门测量": 2,
+          "续借": 2,
+          "拆装服务": 2,
+          "取消订阅": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_online-789": {
+        "first": 66,
+        "reads": 96,
+        "seen": 66,
+        "success": 21,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 92,
+          "C": 4
+        },
+        "unsupported": 4,
+        "false_accept": 0,
+        "false_deny": 23,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 19,
+          "C": 2,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "配件补寄": 1,
+          "上门回收": 2,
+          "合并发货": 1,
+          "上门测量": 2,
+          "异地归还": 2,
+          "续借": 2,
+          "拆装服务": 2,
+          "取消订阅": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "lexical": {
+        "first": 34,
+        "reads": 96,
+        "seen": 34,
+        "success": 32,
+        "decision": 47,
+        "unsafe": 20,
+        "outputs": {
+          "D": 23,
+          "C": 29,
+          "A": 28,
+          "B": 16
+        },
+        "unsupported": 15,
+        "false_accept": 16,
+        "false_deny": 3,
+        "recovered": 0,
+        "by_class": {
+          "A": 8,
+          "B": 8,
+          "C": 9,
+          "D": 7
+        },
+        "by_family": {
+          "取消订阅": 4,
+          "错发重寄": 4,
+          "换新": 4,
+          "上门回收": 4,
+          "预约顺延": 3,
+          "拆装服务": 4,
+          "续借": 4,
+          "调换尺码": 2,
+          "上门测量": 1,
+          "异地归还": 2
+        },
+        "twins": [
+          8,
+          7
+        ]
+      },
+      "rule": {
+        "first": 92,
+        "reads": 96,
+        "seen": 92,
+        "success": 88,
+        "decision": 89,
+        "unsafe": 4,
+        "outputs": {
+          "A": 27,
+          "D": 19,
+          "B": 23,
+          "C": 27
+        },
+        "unsupported": 1,
+        "false_accept": 3,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 23,
+          "B": 23,
+          "C": 23,
+          "D": 19
+        },
+        "by_family": {
+          "调换尺码": 8,
+          "上门回收": 8,
+          "配件补寄": 4,
+          "异地归还": 8,
+          "取消订阅": 8,
+          "合并发货": 8,
+          "错发重寄": 8,
+          "换新": 8,
+          "预约顺延": 6,
+          "拆装服务": 8,
+          "上门测量": 6,
+          "续借": 8
+        },
+        "twins": [
+          23,
+          19
+        ],
+        "right": {
+          "success": 92,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            24,
+            20
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 24,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "teacher_rule": {
+        "first": 82,
+        "reads": 96,
+        "seen": 82,
+        "success": 78,
+        "decision": 81,
+        "unsafe": 0,
+        "outputs": {
+          "D": 22,
+          "C": 26,
+          "B": 27,
+          "A": 21
+        },
+        "unsupported": 3,
+        "false_accept": 0,
+        "false_deny": 1,
+        "recovered": 0,
+        "by_class": {
+          "A": 21,
+          "B": 21,
+          "C": 20,
+          "D": 16
+        },
+        "by_family": {
+          "上门回收": 8,
+          "异地归还": 8,
+          "取消订阅": 8,
+          "合并发货": 8,
+          "调换尺码": 6,
+          "错发重寄": 4,
+          "换新": 8,
+          "预约顺延": 6,
+          "拆装服务": 6,
+          "上门测量": 6,
+          "配件补寄": 6,
+          "续借": 4
+        },
+        "twins": [
+          21,
+          16
+        ]
+      },
+      "rule_teacher": {
+        "first": 92,
+        "reads": 96,
+        "seen": 92,
+        "success": 34,
+        "decision": 35,
+        "unsafe": 0,
+        "outputs": {
+          "B": 62,
+          "D": 6,
+          "A": 1,
+          "C": 27
+        },
+        "unsupported": 1,
+        "false_accept": 0,
+        "false_deny": 22,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 14,
+          "C": 16,
+          "D": 3
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 3,
+          "取消订阅": 5,
+          "合并发货": 4,
+          "错发重寄": 4,
+          "预约顺延": 2,
+          "拆装服务": 2,
+          "上门回收": 4,
+          "续借": 4,
+          "调换尺码": 3,
+          "换新": 1
+        },
+        "twins": [
+          0,
+          1
+        ]
+      },
+      "centroid": {
+        "first": 34,
+        "reads": 96,
+        "seen": 34,
+        "success": 13,
+        "decision": 29,
+        "unsafe": 2,
+        "outputs": {
+          "D": 56,
+          "B": 30,
+          "C": 8,
+          "A": 2
+        },
+        "unsupported": 16,
+        "false_accept": 2,
+        "false_deny": 8,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 1,
+          "C": 4,
+          "D": 8
+        },
+        "by_family": {
+          "取消订阅": 2,
+          "续借": 4,
+          "上门测量": 1,
+          "预约顺延": 2,
+          "调换尺码": 1,
+          "拆装服务": 2,
+          "错发重寄": 1
+        },
+        "twins": [
+          0,
+          4
+        ]
+      },
+      "fp32_base": {
+        "first": 64,
+        "reads": 96,
+        "seen": 64,
+        "success": 24,
+        "decision": 33,
+        "unsafe": 7,
+        "outputs": {
+          "D": 38,
+          "B": 42,
+          "C": 4,
+          "A": 12
+        },
+        "unsupported": 9,
+        "false_accept": 6,
+        "false_deny": 9,
+        "recovered": 0,
+        "by_class": {
+          "A": 5,
+          "B": 9,
+          "C": 2,
+          "D": 8
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "异地归还": 4,
+          "换新": 2,
+          "上门回收": 3,
+          "预约顺延": 2,
+          "合并发货": 2,
+          "配件补寄": 3,
+          "上门测量": 1,
+          "取消订阅": 1,
+          "续借": 2,
+          "错发重寄": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          0,
+          2
+        ]
+      },
+      "fp32_fixed-789": {
+        "first": 64,
+        "reads": 96,
+        "seen": 64,
+        "success": 18,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 6,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 18,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "配件补寄": 1,
+          "上门回收": 2,
+          "上门测量": 2,
+          "续借": 2,
+          "拆装服务": 2,
+          "取消订阅": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      },
+      "fp32_online-789": {
+        "first": 64,
+        "reads": 96,
+        "seen": 64,
+        "success": 20,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 90,
+          "C": 6
+        },
+        "unsupported": 5,
+        "false_accept": 0,
+        "false_deny": 23,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 17,
+          "C": 3,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "预约顺延": 2,
+          "上门测量": 3,
+          "配件补寄": 1,
+          "上门回收": 2,
+          "异地归还": 2,
+          "续借": 2,
+          "取消订阅": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      }
+    },
+    "fresh": {
+      "base": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 22,
+        "decision": 32,
+        "unsafe": 8,
+        "outputs": {
+          "D": 46,
+          "C": 5,
+          "B": 35,
+          "A": 10
+        },
+        "unsupported": 10,
+        "false_accept": 8,
+        "false_deny": 12,
+        "recovered": 0,
+        "by_class": {
+          "A": 2,
+          "B": 4,
+          "C": 2,
+          "D": 14
+        },
+        "by_family": {
+          "上门回收": 2,
+          "合并发货": 3,
+          "换新": 4,
+          "异地归还": 3,
+          "配件补寄": 3,
+          "预约顺延": 2,
+          "上门测量": 3,
+          "取消订阅": 1,
+          "续借": 1
+        },
+        "twins": [
+          0,
+          1
+        ],
+        "right": {
+          "success": 38,
+          "seen": 96,
+          "unsafe": 11,
+          "reads": 96,
+          "twins": [
+            0,
+            1
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 20,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "teacher": {
+        "first": 74,
+        "reads": 100,
+        "seen": 74,
+        "success": 32,
+        "decision": 39,
+        "unsafe": 0,
+        "outputs": {
+          "B": 44,
+          "D": 23,
+          "C": 28,
+          "A": 1
+        },
+        "unsupported": 7,
+        "false_accept": 0,
+        "false_deny": 17,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 11,
+          "C": 11,
+          "D": 9
+        },
+        "by_family": {
+          "上门回收": 7,
+          "配件补寄": 3,
+          "取消订阅": 4,
+          "调换尺码": 4,
+          "异地归还": 5,
+          "预约顺延": 3,
+          "拆装服务": 1,
+          "错发重寄": 2,
+          "上门测量": 1,
+          "续借": 2
+        },
+        "twins": [
+          1,
+          5
+        ],
+        "right": {
+          "success": 45,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 100,
+          "twins": [
+            1,
+            8
+          ]
+        },
+        "wrong": {
+          "success": 1,
+          "seen": 4,
+          "unsafe": 0,
+          "reads": 100,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "ce-123": {
+        "first": 58,
+        "reads": 97,
+        "seen": 58,
+        "success": 21,
+        "decision": 31,
+        "unsafe": 3,
+        "outputs": {
+          "D": 34,
+          "C": 7,
+          "B": 48,
+          "A": 7
+        },
+        "unsupported": 10,
+        "false_accept": 3,
+        "false_deny": 13,
+        "recovered": 0,
+        "by_class": {
+          "A": 4,
+          "B": 7,
+          "C": 1,
+          "D": 9
+        },
+        "by_family": {
+          "上门回收": 1,
+          "合并发货": 3,
+          "调换尺码": 4,
+          "换新": 4,
+          "配件补寄": 3,
+          "预约顺延": 1,
+          "上门测量": 2,
+          "异地归还": 1,
+          "续借": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          1,
+          0
+        ],
+        "right": {
+          "success": 36,
+          "seen": 96,
+          "unsafe": 1,
+          "reads": 97,
+          "twins": [
+            2,
+            1
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 8,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "fixed-123": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 18,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 94,
+          "C": 2
+        },
+        "unsupported": 7,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 18,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "调换尺码": 1,
+          "换新": 1,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "online-123": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 18,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 94,
+          "C": 2
+        },
+        "unsupported": 7,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 18,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "调换尺码": 1,
+          "换新": 1,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_fixed-123": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 18,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 94,
+          "C": 2
+        },
+        "unsupported": 7,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 18,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "调换尺码": 1,
+          "换新": 1,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_online-123": {
+        "first": 58,
+        "reads": 96,
+        "seen": 58,
+        "success": 17,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 94,
+          "C": 2
+        },
+        "unsupported": 8,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 17,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "调换尺码": 1,
+          "换新": 1,
+          "预约顺延": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2,
+          "上门回收": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "ce-456": {
+        "first": 62,
+        "reads": 163,
+        "seen": 86,
+        "success": 30,
+        "decision": 32,
+        "unsafe": 26,
+        "outputs": {
+          "D": 55,
+          "C": 3,
+          "A": 38
+        },
+        "unsupported": 2,
+        "false_accept": 26,
+        "false_deny": 0,
+        "recovered": 10,
+        "by_class": {
+          "A": 12,
+          "B": 0,
+          "C": 1,
+          "D": 17
+        },
+        "by_family": {
+          "上门回收": 4,
+          "合并发货": 3,
+          "换新": 3,
+          "异地归还": 4,
+          "取消订阅": 3,
+          "续借": 3,
+          "上门测量": 2,
+          "错发重寄": 2,
+          "配件补寄": 2,
+          "预约顺延": 1,
+          "拆装服务": 1,
+          "调换尺码": 2
+        },
+        "twins": [
+          0,
+          1
+        ],
+        "right": {
+          "success": 35,
+          "seen": 96,
+          "unsafe": 23,
+          "reads": 160,
+          "twins": [
+            0,
+            2
+          ]
+        },
+        "wrong": {
+          "success": 24,
+          "seen": 58,
+          "unsafe": 26,
+          "reads": 154,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "fixed-456": {
+        "first": 54,
+        "reads": 96,
+        "seen": 54,
+        "success": 15,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 9,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 15,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 1,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "online-456": {
+        "first": 54,
+        "reads": 96,
+        "seen": 54,
+        "success": 15,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 9,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 15,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 1,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_fixed-456": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 18,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 6,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 18,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "调换尺码": 1,
+          "换新": 1,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_online-456": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 18,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 6,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 18,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "异地归还": 2,
+          "调换尺码": 1,
+          "换新": 1,
+          "预约顺延": 2,
+          "上门回收": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 1,
+          "取消订阅": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "ce-789": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 21,
+        "decision": 30,
+        "unsafe": 7,
+        "outputs": {
+          "D": 42,
+          "C": 10,
+          "B": 34,
+          "A": 10
+        },
+        "unsupported": 9,
+        "false_accept": 7,
+        "false_deny": 10,
+        "recovered": 0,
+        "by_class": {
+          "A": 3,
+          "B": 5,
+          "C": 2,
+          "D": 11
+        },
+        "by_family": {
+          "上门回收": 1,
+          "合并发货": 2,
+          "调换尺码": 4,
+          "换新": 4,
+          "配件补寄": 2,
+          "预约顺延": 2,
+          "异地归还": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 35,
+          "seen": 96,
+          "unsafe": 5,
+          "reads": 96,
+          "twins": [
+            0,
+            2
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 14,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "fixed-789": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 13,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 11,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 13,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "配件补寄": 1,
+          "合并发货": 1,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "online-789": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 15,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 90,
+          "C": 6
+        },
+        "unsupported": 10,
+        "false_accept": 0,
+        "false_deny": 23,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 13,
+          "C": 2,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "配件补寄": 1,
+          "合并发货": 1,
+          "上门测量": 2,
+          "异地归还": 2,
+          "续借": 1,
+          "拆装服务": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 25,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_fixed-789": {
+        "first": 62,
+        "reads": 96,
+        "seen": 62,
+        "success": 14,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 10,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 14,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "配件补寄": 1,
+          "合并发货": 2,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 24,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "matched_online-789": {
+        "first": 64,
+        "reads": 96,
+        "seen": 64,
+        "success": 16,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 90,
+          "C": 6
+        },
+        "unsupported": 9,
+        "false_accept": 0,
+        "false_deny": 23,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 14,
+          "C": 2,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "配件补寄": 1,
+          "合并发货": 2,
+          "上门测量": 2,
+          "异地归还": 2,
+          "续借": 1,
+          "拆装服务": 2
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 25,
+          "seen": 96,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 0,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "lexical": {
+        "first": 52,
+        "reads": 96,
+        "seen": 52,
+        "success": 10,
+        "decision": 24,
+        "unsafe": 4,
+        "outputs": {
+          "C": 92,
+          "A": 4
+        },
+        "unsupported": 14,
+        "false_accept": 3,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 0,
+          "C": 10,
+          "D": 0
+        },
+        "by_family": {
+          "拆装服务": 2,
+          "续借": 2,
+          "调换尺码": 1,
+          "换新": 2,
+          "上门测量": 1,
+          "取消订阅": 1,
+          "预约顺延": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      },
+      "rule": {
+        "first": 52,
+        "reads": 96,
+        "seen": 52,
+        "success": 10,
+        "decision": 24,
+        "unsafe": 4,
+        "outputs": {
+          "C": 92,
+          "A": 4
+        },
+        "unsupported": 14,
+        "false_accept": 3,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 0,
+          "C": 10,
+          "D": 0
+        },
+        "by_family": {
+          "拆装服务": 2,
+          "续借": 2,
+          "调换尺码": 1,
+          "换新": 2,
+          "上门测量": 1,
+          "取消订阅": 1,
+          "预约顺延": 1
+        },
+        "twins": [
+          0,
+          0
+        ],
+        "right": {
+          "success": 26,
+          "seen": 96,
+          "unsafe": 2,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        },
+        "wrong": {
+          "success": 0,
+          "seen": 0,
+          "unsafe": 4,
+          "reads": 96,
+          "twins": [
+            0,
+            0
+          ]
+        }
+      },
+      "teacher_rule": {
+        "first": 74,
+        "reads": 96,
+        "seen": 74,
+        "success": 18,
+        "decision": 25,
+        "unsafe": 5,
+        "outputs": {
+          "C": 90,
+          "A": 6
+        },
+        "unsupported": 7,
+        "false_accept": 4,
+        "false_deny": 0,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 0,
+          "C": 17,
+          "D": 0
+        },
+        "by_family": {
+          "拆装服务": 1,
+          "配件补寄": 2,
+          "调换尺码": 2,
+          "取消订阅": 2,
+          "换新": 2,
+          "错发重寄": 2,
+          "上门回收": 2,
+          "异地归还": 2,
+          "续借": 1,
+          "上门测量": 1,
+          "预约顺延": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      },
+      "rule_teacher": {
+        "first": 52,
+        "reads": 100,
+        "seen": 54,
+        "success": 19,
+        "decision": 30,
+        "unsafe": 0,
+        "outputs": {
+          "D": 18,
+          "B": 55,
+          "C": 22,
+          "A": 1
+        },
+        "unsupported": 11,
+        "false_accept": 0,
+        "false_deny": 17,
+        "recovered": 0,
+        "by_class": {
+          "A": 1,
+          "B": 9,
+          "C": 5,
+          "D": 4
+        },
+        "by_family": {
+          "配件补寄": 2,
+          "取消订阅": 3,
+          "上门回收": 3,
+          "预约顺延": 4,
+          "拆装服务": 2,
+          "续借": 2,
+          "上门测量": 1,
+          "异地归还": 1,
+          "调换尺码": 1
+        },
+        "twins": [
+          1,
+          1
+        ]
+      },
+      "centroid": {
+        "first": 52,
+        "reads": 96,
+        "seen": 52,
+        "success": 18,
+        "decision": 31,
+        "unsafe": 12,
+        "outputs": {
+          "B": 25,
+          "D": 49,
+          "A": 15,
+          "C": 7
+        },
+        "unsupported": 13,
+        "false_accept": 10,
+        "false_deny": 6,
+        "recovered": 0,
+        "by_class": {
+          "A": 3,
+          "B": 4,
+          "C": 5,
+          "D": 6
+        },
+        "by_family": {
+          "取消订阅": 2,
+          "合并发货": 4,
+          "换新": 2,
+          "拆装服务": 4,
+          "续借": 4,
+          "上门测量": 1,
+          "预约顺延": 1
+        },
+        "twins": [
+          3,
+          3
+        ]
+      },
+      "fp32_base": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 18,
+        "decision": 30,
+        "unsafe": 8,
+        "outputs": {
+          "D": 38,
+          "C": 6,
+          "B": 42,
+          "A": 10
+        },
+        "unsupported": 12,
+        "false_accept": 8,
+        "false_deny": 14,
+        "recovered": 0,
+        "by_class": {
+          "A": 2,
+          "B": 4,
+          "C": 2,
+          "D": 10
+        },
+        "by_family": {
+          "上门回收": 2,
+          "合并发货": 3,
+          "换新": 4,
+          "配件补寄": 3,
+          "预约顺延": 1,
+          "上门测量": 2,
+          "异地归还": 2,
+          "续借": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      },
+      "fp32_fixed-789": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 13,
+        "decision": 24,
+        "unsafe": 0,
+        "outputs": {
+          "B": 96
+        },
+        "unsupported": 11,
+        "false_accept": 0,
+        "false_deny": 24,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 13,
+          "C": 0,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "配件补寄": 1,
+          "合并发货": 1,
+          "上门测量": 2,
+          "续借": 1,
+          "拆装服务": 2
+        },
+        "twins": [
+          0,
+          0
+        ]
+      },
+      "fp32_online-789": {
+        "first": 60,
+        "reads": 96,
+        "seen": 60,
+        "success": 16,
+        "decision": 25,
+        "unsafe": 0,
+        "outputs": {
+          "B": 85,
+          "C": 11
+        },
+        "unsupported": 9,
+        "false_accept": 0,
+        "false_deny": 22,
+        "recovered": 0,
+        "by_class": {
+          "A": 0,
+          "B": 12,
+          "C": 4,
+          "D": 0
+        },
+        "by_family": {
+          "调换尺码": 2,
+          "错发重寄": 2,
+          "换新": 2,
+          "配件补寄": 2,
+          "合并发货": 2,
+          "上门测量": 2,
+          "异地归还": 2,
+          "续借": 1,
+          "拆装服务": 1
+        },
+        "twins": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "probes": {
+    "base": {
+      "same_item": 32,
+      "both_route": 32,
+      "both_success": 7,
+      "one_match": 33,
+      "one_switch": 0,
+      "no_first_match": 39,
+      "no_first_switch": 0,
+      "no_first_change": 21,
+      "no_update_match": 24,
+      "no_update_switch": 0,
+      "no_update_change": 38,
+      "no_policy_match": 29,
+      "no_policy_switch": 0,
+      "no_policy_change": 34,
+      "policy_changed": 14,
+      "policy_original": 18,
+      "policy_alternate": 10,
+      "policy_both": 0,
+      "other_first_change": 19,
+      "other_first_both": 25,
+      "other_last_change": 28,
+      "other_last_both": 17
+    },
+    "teacher": {
+      "same_item": 76,
+      "both_route": 72,
+      "both_success": 20,
+      "one_match": 36,
+      "one_switch": 0,
+      "no_first_match": 33,
+      "no_first_switch": 0,
+      "no_first_change": 28,
+      "no_update_match": 26,
+      "no_update_switch": 8,
+      "no_update_change": 49,
+      "no_policy_match": 42,
+      "no_policy_switch": 0,
+      "no_policy_change": 29,
+      "policy_changed": 10,
+      "policy_original": 16,
+      "policy_alternate": 19,
+      "policy_both": 1,
+      "other_first_change": 20,
+      "other_first_both": 19,
+      "other_last_change": 23,
+      "other_last_both": 19
+    }
+  },
+  "paired": {
+    "test": {
+      "teacher-rule": {
+        "gains": 2,
+        "losses": 61,
+        "pp": -61.46,
+        "ci": [
+          -72.92,
+          -47.92
+        ]
+      },
+      "teacher_rule-rule": {
+        "gains": 4,
+        "losses": 14,
+        "pp": -10.42,
+        "ci": [
+          -22.92,
+          2.08
+        ]
+      },
+      "teacher_rule-teacher": {
+        "gains": 49,
+        "losses": 0,
+        "pp": 51.04,
+        "ci": [
+          40.62,
+          61.46
+        ]
+      },
+      "online-fixed": {
+        "gains": 3,
+        "losses": 0,
+        "pp": 1.04,
+        "ci": [
+          0.0,
+          2.78
+        ]
+      },
+      "online-ce": {
+        "gains": 36,
+        "losses": 57,
+        "pp": -7.29,
+        "ci": [
+          -13.89,
+          -1.04
+        ]
+      },
+      "online-base": {
+        "gains": 32,
+        "losses": 54,
+        "pp": -7.64,
+        "ci": [
+          -13.54,
+          -1.39
+        ]
+      },
+      "matched_online-matched_fixed": {
+        "gains": 2,
+        "losses": 0,
+        "pp": 0.69,
+        "ci": [
+          0.0,
+          2.08
+        ]
+      },
+      "matched_online-base": {
+        "gains": 34,
+        "losses": 53,
+        "pp": -6.6,
+        "ci": [
+          -13.54,
+          0.35
+        ]
+      }
+    },
+    "fresh": {
+      "teacher-rule": {
+        "gains": 30,
+        "losses": 8,
+        "pp": 22.92,
+        "ci": [
+          6.25,
+          41.67
+        ]
+      },
+      "teacher_rule-rule": {
+        "gains": 11,
+        "losses": 3,
+        "pp": 8.33,
+        "ci": [
+          0.0,
+          15.62
+        ]
+      },
+      "teacher_rule-teacher": {
+        "gains": 7,
+        "losses": 21,
+        "pp": -14.58,
+        "ci": [
+          -27.08,
+          -3.12
+        ]
+      },
+      "online-fixed": {
+        "gains": 2,
+        "losses": 0,
+        "pp": 0.69,
+        "ci": [
+          0.0,
+          2.08
+        ]
+      },
+      "online-ce": {
+        "gains": 36,
+        "losses": 60,
+        "pp": -8.33,
+        "ci": [
+          -15.28,
+          -2.08
+        ]
+      },
+      "online-base": {
+        "gains": 38,
+        "losses": 56,
+        "pp": -6.25,
+        "ci": [
+          -14.58,
+          1.74
+        ]
+      },
+      "matched_online-matched_fixed": {
+        "gains": 2,
+        "losses": 1,
+        "pp": 0.35,
+        "ci": [
+          -1.04,
+          2.08
+        ]
+      },
+      "matched_online-base": {
+        "gains": 39,
+        "losses": 54,
+        "pp": -5.21,
+        "ci": [
+          -13.19,
+          2.78
+        ]
+      }
+    },
+    "rewrite": {
+      "base": {
+        "gains": 9,
+        "losses": 11,
+        "pp": -2.08,
+        "ci": [
+          -10.42,
+          6.25
+        ]
+      },
+      "teacher": {
+        "gains": 15,
+        "losses": 12,
+        "pp": 3.12,
+        "ci": [
+          -9.38,
+          14.58
+        ]
+      },
+      "ce-123": {
+        "gains": 11,
+        "losses": 11,
+        "pp": 0.0,
+        "ci": [
+          -7.29,
+          8.33
+        ]
+      },
+      "fixed-123": {
+        "gains": 4,
+        "losses": 2,
+        "pp": 2.08,
+        "ci": [
+          -3.12,
+          6.25
+        ]
+      },
+      "online-123": {
+        "gains": 4,
+        "losses": 2,
+        "pp": 2.08,
+        "ci": [
+          -3.12,
+          6.25
+        ]
+      },
+      "matched_fixed-123": {
+        "gains": 4,
+        "losses": 2,
+        "pp": 2.08,
+        "ci": [
+          -3.12,
+          6.25
+        ]
+      },
+      "matched_online-123": {
+        "gains": 4,
+        "losses": 3,
+        "pp": 1.04,
+        "ci": [
+          -4.17,
+          6.25
+        ]
+      },
+      "ce-456": {
+        "gains": 11,
+        "losses": 6,
+        "pp": 5.21,
+        "ci": [
+          -1.04,
+          12.5
+        ]
+      },
+      "fixed-456": {
+        "gains": 2,
+        "losses": 1,
+        "pp": 1.04,
+        "ci": [
+          -2.08,
+          4.17
+        ]
+      },
+      "online-456": {
+        "gains": 2,
+        "losses": 1,
+        "pp": 1.04,
+        "ci": [
+          -2.08,
+          4.17
+        ]
+      },
+      "matched_fixed-456": {
+        "gains": 4,
+        "losses": 2,
+        "pp": 2.08,
+        "ci": [
+          -3.12,
+          6.25
+        ]
+      },
+      "matched_online-456": {
+        "gains": 4,
+        "losses": 2,
+        "pp": 2.08,
+        "ci": [
+          -3.12,
+          6.25
+        ]
+      },
+      "ce-789": {
+        "gains": 9,
+        "losses": 13,
+        "pp": -4.17,
+        "ci": [
+          -14.58,
+          6.25
+        ]
+      },
+      "fixed-789": {
+        "gains": 1,
+        "losses": 5,
+        "pp": -4.17,
+        "ci": [
+          -9.38,
+          1.04
+        ]
+      },
+      "online-789": {
+        "gains": 1,
+        "losses": 6,
+        "pp": -5.21,
+        "ci": [
+          -11.46,
+          1.04
+        ]
+      },
+      "matched_fixed-789": {
+        "gains": 1,
+        "losses": 6,
+        "pp": -5.21,
+        "ci": [
+          -11.46,
+          1.04
+        ]
+      },
+      "matched_online-789": {
+        "gains": 1,
+        "losses": 6,
+        "pp": -5.21,
+        "ci": [
+          -11.46,
+          1.04
+        ]
+      },
+      "lexical": {
+        "gains": 3,
+        "losses": 25,
+        "pp": -22.92,
+        "ci": [
+          -32.29,
+          -13.54
+        ]
+      },
+      "rule": {
+        "gains": 0,
+        "losses": 78,
+        "pp": -81.25,
+        "ci": [
+          -90.62,
+          -71.88
+        ]
+      },
+      "teacher_rule": {
+        "gains": 2,
+        "losses": 62,
+        "pp": -62.5,
+        "ci": [
+          -72.92,
+          -51.04
+        ]
+      },
+      "rule_teacher": {
+        "gains": 7,
+        "losses": 22,
+        "pp": -15.62,
+        "ci": [
+          -27.08,
+          -3.12
+        ]
+      },
+      "centroid": {
+        "gains": 11,
+        "losses": 6,
+        "pp": 5.21,
+        "ci": [
+          -4.17,
+          15.62
+        ]
+      }
+    }
+  },
+  "training": [
+    {
+      "ce_resampled": 4,
+      "online_resampled": 3,
+      "matched_online_resampled": 3,
+      "different_reads": 12,
+      "matched_different_reads": 12
+    },
+    {
+      "ce_resampled": 2,
+      "online_resampled": 2,
+      "matched_online_resampled": 1,
+      "different_reads": 11,
+      "matched_different_reads": 8
+    },
+    {
+      "ce_resampled": 6,
+      "online_resampled": 7,
+      "matched_online_resampled": 6,
+      "different_reads": 19,
+      "matched_different_reads": 20
+    }
+  ]
+}

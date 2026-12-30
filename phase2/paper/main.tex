@@ -22,7 +22,7 @@
 {\large Seven controlled comparisons with a 1.5B language model}\par
 
 \head{Abstract}
-A 3B teacher solved 121 of 195 development questions. A 1.5B student trained on domain explanations solved 109. Would fresh feedback close the gap? With 16 updates per run, sampling a new trajectory at every step yielded 107, 106 and 108 correct across three matched seeds. Reusing initial trajectories yielded 107, 107 and 108. The largest difference within a seed was one question.
+A 3B teacher solved 121 of 195 development questions. A 1.5B student trained on domain explanations solved 109. Would fresh feedback close the gap? With 16 updates per run, sampling a new trajectory at every step yielded 107, 106 and 108 correct across three matched seeds. Reusing initial trajectories yielded 107, 107 and 108. The largest within-seed difference was one question. None of the nine refresh schedules and seeds recovered a single one of the 31 items solved only by the teacher at baseline.
 
 That scale made the scoring procedure consequential. Extra SFT and reverse KL on answer letters initially tied at 110. Recomputing only the final option scores in FP32 separated them at 111 and 109. Across five cyclic orders of 193 questions, each method scored above the starting student in some orders and below it in others. These checks help separate changes in answer ranking from evidence of a more general improvement.
 
@@ -122,7 +122,7 @@ The 3B teacher disagreed with SFT on 70 items. It solved 31 that SFT missed and 
 
 \textbf{Item 126.} Both teachers missed D. FP32 scoring showed that SFT already chose D. Five of six students retained it. The original score counted a rounding tie as an error. On item 255, the 0.5B teacher's own choice changed from A to B on rescoring. The development labels were used only for evaluation.
 \head{Length as a second control}
-The earlier 32-update runs both solved 105 questions after rescoring. Extending the cap from 96 to 256 tokens increased natural endings from 3 to 8 out of 32 and generated tokens from 2,862 to 6,901. Item 160 became correct, 255 became incorrect and 39 switched between wrong answers. Changing the cap also changes the sampled path and compute budget.
+The earlier 32-update runs both solved 105 questions after rescoring. Extending the cap from 96 to 256 tokens increased natural endings from 3 to 8 out of 32 and generated tokens from 2,862 to 6,901. Item 160 became correct, 255 became incorrect and 39 switched between wrong answers. Neither cap recovered a teacher-only item. The cap changes paths and compute. The loss covers generated explanations while grading ranks answer letters.
 \source{Week 28 fixed-prefix probes, 18 training histories and per-item predictions. Week 27 tie audit.}
 
 \newpage
@@ -200,10 +200,10 @@ Letter reverse KL & 107 & 105 & 110 & 105 & 107 & 106.8\\
 \bottomrule
 \end{tabular}
 \end{center}
-Relative to SFT, extra labels ranged from $-3$ to $+5$ correct and letter KL from $-4$ to $+4$. These are repeated measurements on the same items. They show sensitivity to order and leave the cause of the preference for C unresolved.
+Relative to SFT, extra labels ranged from $-3$ to $+5$ correct and letter KL from $-4$ to $+4$. After mapping letters back to content, only 64, 69 and 69 predictions stayed fixed across orders. Just 55, 60 and 57 were always right. Correctness flipped on 100, 97 and 96 items, respectively. These are paired observations at seed 123.
 
 \head{What to test next}
-On these short, frequently truncated runs, refreshing trajectories changed few answers. Letter rankings leave reasoning quality unmeasured. A follow-up could pair a current and a stale search result for the same request, then measure re-querying, source version, final accuracy and tool cost. This would expose a recovery decision after the student's first action.
+Phase 3 follows an error through a tool call. It records the first read, subsequent evidence, citation, final accuracy and tool cost. This separates a change in the next action from a successful recovery.
 
 \head{Reproduction}
 From \texttt{phase2/}, open the SFT, OPD and analysis notebooks in \texttt{adaptstack/notebooks/}. Week 27 contains the rotation experiment and precision audit. Original scores remain in \texttt{results/original\_bf16/}. Week 33 rebuilds this report. Training uses local inputs.

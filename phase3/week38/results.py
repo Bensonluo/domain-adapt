@@ -15,8 +15,8 @@ def number(row):
     return int(row["reason"] == "ok")
 
 
-def collect(name):
-    log = read(f"v2/{name}/test.jsonl")
+def collect(name, version="v2"):
+    log = read(f"{version}/{name}/test.jsonl")
     paired = {}
     for r in log:
         c = TEST[r["uid"]]

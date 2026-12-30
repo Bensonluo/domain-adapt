@@ -100,3 +100,9 @@ ADAPTSTACK_METAL=1 ADAPTSTACK_VERL=1 PYTHONPATH=runs/adaptstack/verl-lib:phase2/
 bash phase2/week32/run_week32.sh
 bash phase2/week33/run_week33.sh
 ```
+
+## 同一题上的优势转移
+
+[逐题统计](week28/paired_transfer.json) · [重算脚本](week28/paired_transfer.py) · [顺序回放](adaptstack/demo/index.html#rotation)
+
+195 题中，教师独对 31 题，SFT 独对 19 题。两次长度实验以及 15 个 3B 教师短程运行均未把前 31 题转对。换一组测量方式，193 题五次轮换中，起点有 100 题的正确性发生变化。比较平均增益时需要同时保留题号、顺序和得失方向。这里测到的是答案排序，长解释的质量还需要单独测量。

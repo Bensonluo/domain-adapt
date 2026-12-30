@@ -3,7 +3,9 @@
 import json
 from pathlib import Path
 
-from study import cases, read
+from study import cases, read, OUT
+from week37.counterfactual import rotate
+from week39.ticket_audit import analyze as analyze_tickets
 from week35.registry import tasks as registry
 
 
@@ -19,7 +21,8 @@ def build():
         "教师补充证据": "week39/externalplus-123/dev",
     }
     runs = {
-        k: {r["uid"]: r for r in read(v + ".jsonl") if r["seed"] == 123} for k, v in models.items()
+        k: {r["uid"]: r for r in read(v + ".jsonl") if r["seed"] == 123}
+        for k, v in models.items()
     }
     for k, tag in [
         ("替换初检", "lookup"),
@@ -33,13 +36,17 @@ def build():
             if r["seed"] == 123 and r["intervention"] == tag
         }
     runs["目录补检"] = {r["uid"]: r["after"] for r in read("week42/dev.jsonl")}
-    runs["首次读取校正"] = {r["uid"]: r["after"] for r in read("week42/guard-dev.jsonl")}
+    runs["首次读取校正"] = {
+        r["uid"]: r["after"] for r in read("week42/guard-dev.jsonl")
+    }
     tasks = []
     for c in cases("dev"):
         options = {}
         for key, group in runs.items():
             r = group[c.uid]
-            clean = key == "替换初检" or (key == "目录补检" and c.target not in c.initial())
+            clean = key == "替换初检" or (
+                key == "目录补检" and c.target not in c.initial()
+            )
             options[key] = dict(
                 seq=r["actions"],
                 why=r["reason"],
@@ -77,7 +84,19 @@ def build():
         ("自然开始", "natural-123"),
     ]:
         paths[title] = {
-            (r["uid"], r["mode"]): r for r in read(f"v2/{model}/test.jsonl") if r["seed"] == 123
+            (r["uid"], r["mode"]): r
+            for r in read(f"v2/{model}/test.jsonl")
+            if r["seed"] == 123
+        }
+    for title, arm in [
+        ("规则 CE", "rule_ce"),
+        ("规则与均匀分布", "uniform"),
+        ("少量错读 10/96", "dose10"),
+    ]:
+        paths[title] = {
+            (r["uid"], r["mode"]): r
+            for r in read(f"v3/{arm}-123/test.jsonl")
+            if r["seed"] == 123
         }
     paths["外部补查一次"] = {
         (r["uid"], r["mode"]): r for r in read("v2/recover.jsonl") if r["seed"] == 123
@@ -92,7 +111,10 @@ def build():
                 a = r["actions"]
                 assert c.grade(a) == r["reason"]
                 choices[mode][title] = dict(
-                    seq=a, why=r["reason"], tools=c.observe(a), forced=r.get("forced_recovery")
+                    seq=a,
+                    why=r["reason"],
+                    tools=c.observe(a),
+                    forced=r.get("forced_recovery"),
                 )
         paired.append(
             dict(
@@ -102,10 +124,55 @@ def build():
                 choices=choices,
             )
         )
+    rotated = {}
+    test = {t.uid: t for t in registry("test")}
+    for mode in ("joint", "label", "display", "redirect"):
+        for r in read(f"v3/{mode}.jsonl"):
+            c = rotate(test[r["uid"]], r["shift"], mode)
+            assert r["reason"] == c.grade(r["actions"])
+            key = f"{c.uid}/{r['seed']}"
+            rotated.setdefault(key, {})[mode + str(r["shift"])] = dict(
+                directory=c.request().splitlines()[1],
+                actions=r["actions"],
+                target=c.key,
+                expected=c.expected(),
+                proposed=r.get("proposed"),
+                reason=r["reason"],
+            )
+    audit = json.loads((OUT / "v3/audit.json").read_text())
+    report, tickets = analyze_tickets()
+    assert report == json.loads((OUT / "v4/audit.json").read_text())
+    tickets["scores"] = {
+        k: {m: s["success"] for m, s in v.items()}
+        for k, v in {**report["cross"], **report["metrics"]}.items()
+    }
     data = json.dumps(
-        dict(tasks=tasks, cost=cost, baseline=baseline, paired=paired), ensure_ascii=False
+        dict(
+            tasks=tasks,
+            tickets=tickets,
+            cost=cost,
+            baseline=baseline,
+            paired=paired,
+            rotated=rotated,
+            totals={
+                k: audit["positions"][k]
+                for k in ("joint", "label", "display", "redirect")
+            },
+            probe=audit["probe"]["wrong"]["teacher"],
+            teacher_delta=[
+                a["natural"] - b["natural"]
+                for a, b in zip(
+                    audit["training"]["metrics"]["online"]["seeds"],
+                    audit["training"]["metrics"]["uniform"]["seeds"],
+                    strict=True,
+                )
+            ],
+        ),
+        ensure_ascii=False,
     ).replace("<", "\\u003c")
-    (root / "index.html").write_text((root / "template.html").read_text().replace("/*DATA*/", data))
+    (root / "index.html").write_text(
+        (root / "template.html").read_text().replace("/*DATA*/", data)
+    )
 
 
 if __name__ == "__main__":

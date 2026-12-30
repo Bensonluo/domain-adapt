@@ -7,13 +7,13 @@ from mlx_lm.models.cache import BatchKVCache
 from adaptstack.agent.policy import head, choose, letter_logits
 from study import CACHE, OUT, SEEDS, write
 from week35.registry import tasks, wrong, READ, FIELDS, LIMIT, next_action
-from week38.paired import ARMS, load, prefix, token_ids
+from week38.paired import ARMS, CONTROLS, load, prefix, token_ids
 
 DRAWS = (123, 456)
 MODES = ("natural", "right", "wrong1", "wrong2", "wrong3")
 
 
-def evaluate_batch(net, cs, dev=False, recover=False):
+def evaluate_batch(net, cs, dev=False, recover=False, *, modes=MODES, redirect=False):
     model, tok = net
     ids = [token_ids(tok, alpha) for alpha in FIELDS]
     root = [prefix(tok, c, []) for c in cs]
@@ -27,7 +27,7 @@ def evaluate_batch(net, cs, dev=False, recover=False):
     initial = letter_logits(hidden, weight[mx.array(ids[0])]).tolist()
     results = []
     pending = []
-    for mode in MODES[:1] if dev else MODES:
+    for mode in MODES[:1] if dev else modes:
         for seed in DRAWS[:1] if dev else DRAWS:
             for i, c in enumerate(cs):
                 r = dict(uid=c.uid, mode=mode, seed=seed, actions=[], tokens=[])
@@ -58,6 +58,11 @@ def evaluate_batch(net, cs, dev=False, recover=False):
                 k, p = choose(values[: len(FIELDS[field])], u, 1.0)
                 token = FIELDS[field][k]
                 r["tokens"].append(dict(turn=turn, field=field, p=p, token=token))
+                if redirect and not a and token in tuple(READ):
+                    target = next_action(c.request(), [])
+                    if target != token:
+                        r["proposed"] = token
+                        token = target
             if field:
                 a[-1] += token
             else:
@@ -92,7 +97,10 @@ def evaluate_batch(net, cs, dev=False, recover=False):
             layer.finalize()
         selected = [ids[t[-1]] + [0] * (len(ids[0]) - len(ids[t[-1]])) for t in nxt]
         scores = (
-            (h[:, None, :].astype(mx.float32) * weight[mx.array(selected)].astype(mx.float32))
+            (
+                h[:, None, :].astype(mx.float32)
+                * weight[mx.array(selected)].astype(mx.float32)
+            )
             .sum(-1)
             .tolist()
         )
@@ -102,13 +110,16 @@ def evaluate_batch(net, cs, dev=False, recover=False):
 
 
 def evaluate(name):
-    if all((OUT / f"v2/{name}/{split}.jsonl").exists() for split in ("dev", "test")):
+    version = "v3" if name.split("-")[0] in CONTROLS else "v2"
+    if all(
+        (OUT / f"{version}/{name}/{split}.jsonl").exists() for split in ("dev", "test")
+    ):
         return
-    net = load(str(CACHE / f"v2-{name}.safetensors"))
+    net = load(str(CACHE / f"{version}-{name}.safetensors"))
     net[0].set_dtype(mx.float32)
     mx.eval(net[0].parameters())
     for split in ("dev", "test"):
-        dest = f"v2/{name}/{split}.jsonl"
+        dest = f"{version}/{name}/{split}.jsonl"
         if (OUT / dest).exists():
             continue
         rows = []

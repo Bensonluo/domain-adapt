@@ -49,6 +49,11 @@ button{width:auto;font-size:13px;padding:8px 14px}button:hover{background:#eef7f
 <p id="vote"></p><p class="small" id="note"></p>
 <p class="small" id="context">SFT 是共同起点，选项得分用 FP32 投影并在 A–E 间归一化。32 步和等时配置每题只训练一次选项决策。名称含教师规模、刷新方式和种子的学生配置使用 16 步多 token 训练。计时只计训练，离线教师缓存另计。</p>
 </section>
+<section id="rotation"><h2><em>01B</em>换个顺序，答案还一样吗？</h2>
+<p>同一批 193 题，每题循环移动五次，字母已换回原题位置。原始 195 题里教师独对 31 题，15 次 3B 短程蒸馏均未救回其中任何一题。</p>
+<div class="filters"><label>训练方式<select id="rotateArm"></select></label><label>题号<select id="rotateItem"></select></label></div>
+<div class="metrics" id="rotationMetrics"></div><p id="rotationPath" aria-live="polite"></p>
+<p class="small">每个字母代表原题中的答案内容。内容恒定包含稳定答错，正确性翻转表示同一题在不同顺序下既有答对也有答错。两种追加训练均取种子 123。</p></section>
 <section><h2><em>02</em>训练轨迹</h2>
 <p>以下是独立的 CMExam 训练样本。柱高为该回答位置的分布散度，单位为 nat。切换轨迹后纵轴按当前最大值缩放。</p>
 <div class="filters"><label>教师 · 刷新方式 · 损失 · 种子<select id="arm"></select></label><label>更新与训练题号<select id="step"></select></label></div>
@@ -149,4 +154,15 @@ function costs(){
  metrics('cost',m);el('quality').textContent='相同 '+q.n+' 道开发题，教师答对数从 '+q.before+' 降到 '+q.after+'。量化后有 '+q.corrected+' 道改善、'+q.regressed+' 道退化。'
 }
 el('shape').onchange=costs;costs()
+fill('rotateArm',[['baseline','SFT 起点'],['sft-123','继续 SFT'],['opd-123','字母反向 KL']]);
+const orders=Object.entries(data.rotation);
+fill('rotateItem',orders.map(([id])=>[id,'#'+id]));
+el('rotateItem').value=orders.find(([,x])=>new Set(x.arms.baseline).size>1)[0];
+function rotateAnswers(){
+ const arm=el('rotateArm').value, item=data.rotation[el('rotateItem').value];
+ const counts=orders.map(([,x])=>x.arms[arm].filter(v=>v===x.gold).length);
+ metrics('rotationMetrics',[['答案内容恒定',orders.filter(([,x])=>new Set(x.arms[arm]).size===1).length],['五次全对',counts.filter(n=>n===5).length],['正确性翻转',counts.filter(n=>n>0&&n<5).length]]);
+ el('rotationPath').textContent='标准答案 '+item.gold+'　｜　原序 → 轮换四次　'+item.arms[arm].map(a=>a+(a===item.gold?' ✓':' ×')).join('　');
+}
+el('rotateArm').onchange=el('rotateItem').onchange=rotateAnswers;rotateAnswers()
 </script></html>

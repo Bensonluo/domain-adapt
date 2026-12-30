@@ -1,35 +1,37 @@
-# Week 20: 蒸馏深度大专题 — Feature(Logit KD)+ On-Policy 双主线
+# Week 20: 蒸馏深度大专题 — 离线 Logit KD 与单轮拒绝采样 SFT
 
 > 方法学纠错见 [`CORRECTIONS.md`](CORRECTIONS.md)。本周实际覆盖 logit-level KD 与一轮 student-sampled rejection-sampling SFT；单 seed 多臂 winner 不构成普适机制结论。
 
 > 本周围绕两个核心问题展开：
-> 1. **学 teacher 的 soft logit 分布(内部表征)vs hard argmax 输出(week19),差距在哪?** → Part A
-> 2. **student 在自己分布上探索(on-policy)vs 学 teacher 分布(off-policy),差距在哪?能超越 teacher 吗?** → Part B
+> 1. 在固定前缀上，教师 Top-20 内重新归一化的概率，能给回答级监督补充哪些信号？
+> 2. 固定学生的八个候选，正确性筛选、评分排序及其组合分别选出哪些样本？
 
-同 base(`week12_lora_cpt/50_50_fused`)、同数据(CMExam 2000 train)、同 eval 口径(CMExam holdout + CMMLU medical/general),与 week19 real/distill + week17 GRPO **逐字段直接对比**。
+同 base(`week12_lora_cpt/50_50_fused`)、同数据(CMExam 2000 train)、同 eval 口径(CMExam holdout + CMMLU medical/general),与 week19 real/distill + week17 GRPO **并列展示开发集结果**。
 
 ---
 
-## 关键决策(探索 + 实测,不再改)
+[改选样本与配对短训](CORRECTIONS.md)　去掉同分排序的正确性条件后，95/2,000 题换选。两次配对短训分别多答对 3、4 题，区间包含零。
+
+## 实验设置与选择依据
 
 | 维度 | 选择 | 依据 |
 |---|---|---|
-| Teacher | **Qwen3-30B-A3B-Instruct-2507-MLX-4bit**,mlx_lm 直跑 | week19 验证稳定(~15 tok/s,holdout acc 0.865);bnb 4bit 不支持 Apple Silicon MPS(CUDA-only)→ MLX 是唯一稳定路径 |
+| Teacher | **Qwen3-30B-A3B-Instruct-2507-MLX-4bit**,mlx_lm 直跑 | week19 验证稳定(~15 tok/s,训练答案匹配率 0.8645);bnb 4bit 不支持 Apple Silicon MPS(CUDA-only)→ MLX 是唯一稳定路径 |
 | Student / base | Qwen3-1.7B,`week12_lora_cpt/50_50_fused` | 与 week15/17/19 同口径,delta 可比 |
 | 框架 | torch + PEFT-LoRA(r16/α32/all-linear)+ MPS + bf16 | 与 week17/19 同栈;**fuse 走 PEFT `merge_and_unload`**(`run_dpo_eval.py:merge_lora`) |
 | Eval | CMMLU:`week15/run_dpo_eval.py`;CMExam holdout:`week17/eval_cmexam.py` | base: CMExam 0.512 / 医 0.5663 / 通 0.6675 |
 
 ★ **vocab 一致性**:teacher(151936, qwen3_moe)== student(151936, qwen3)→ 离线 logit KD token 对齐可行(核心前提,实测 2000 条 0 mismatch)。
 
-★ **两 venv**:student 训练/generate/eval 用 `phase1/.venv`(torch/transformers/trl/peft);teacher logits/judge 用 `~/Documents/GitHub/4bit-QLoRA-post-training/venv/`(mlx_lm)。
+★ **两 venv**:student 训练/generate/eval 用 `phase1/.venv`(torch/transformers/trl/peft);teacher logits/judge 用 `独立 MLX 环境`(mlx_lm)。
 
 ---
 
-## Part A:Feature Distillation = Logit-Level KD
+## Part A:离线 Top-20 Logit KD
 
 ### 为什么 logit KD 而非 hidden state
 
-传统 feature distill = 中间层 hidden state 对齐(DistilBERT + projection)。但**跨框架(MLX teacher + HF student)hidden state 不可行**:mlx.Tensor vs torch.Tensor、层命名/维度对齐复杂、跨框架 projection 不可导。
+中间层表征对齐通常需要处理层映射和维度投影。本轮 MLX 教师与 HF 学生采用离线 logits 交换，避免跨运行时维护中间层映射。
 
 **本项目在跨框架约束下选择 logit-level KD**（Hinton KD on token logits）：学习 teacher 每个 token 位置的 soft 概率分布，而非只学习 argmax/hard target。它是本轮可行的蒸馏实现，不等价于全部 hidden-state feature distillation。
 
@@ -53,13 +55,13 @@ L = α · CE(student, gold_token) + (1−α) · T² · KL_restricted(teacher_top
 
 ---
 
-## Part B:On-Policy Distillation
+## Part B: 学生采样与拒绝采样 SFT
 
 ### 设计
 
 本周所谓 on-policy 路线具体是：student 在**自己分布**上生成 → 外部信号（teacher judge / rule reward）筛选 → 一轮 rejection-sampling SFT。它可能改善 student 分布匹配，但不等同于完整 RL/GKD，也不保证优于或超过 teacher。
 
-Mac 约束:teacher MLX 不能在线产 logprob 给 TRL GKD/DistillationTrainer(后者 VLLMClient 绑 vLLM + 偏 on-policy generation)。故走 **rejection-sampling SFT(STaR / best-of-N)+ 可选 on-policy DPO**(industry standard,复用 MLX teacher judge + week17 reward + week15/16 SFT/DPO 栈,不依赖 vLLM)。
+当时采用 MLX 离线评分与单轮 SFT，另存可选 DPO 偏好对。后续 [Week 24](../../phase2/week24/README.md) 在学生轨迹上计算逐 token 教师分布与 KL。
 
 ### 流程
 
@@ -73,7 +75,7 @@ Mac 约束:teacher MLX 不能在线产 logprob 给 TRL GKD/DistillationTrainer(�
 | 臂 | 选择信号 | 含义 |
 |---|---|---|
 | `rs_mcq` | rule correctness(letter==gold) | = GRPO 同信号,客观;全错回退 teacher 保 N=2000 |
-| `rs_teacher` | teacher judge score | 盲评软信号,teacher 主观认同 |
+| `rs_teacher` | 教师盲评，历史同分项优先正确答案 | 评分未提供 gold，排序使用了 gold |
 | `rs_both` | correct ∩ teacher 精排 | rule 兜底 + teacher 精排 |
 | `dpo_onpolicy`(stretch) | best vs worst 偏好对 | on-policy preference learning(week15 DPO 栈) |
 
@@ -102,10 +104,10 @@ Mac 约束:teacher MLX 不能在线产 logprob 给 TRL GKD/DistillationTrainer(�
 
 ---
 
-## 跑(smoke-first 风闸)
+## 运行与快速检查
 
 ```bash
-# Part A(teacher logits 已提取 2000 条, top1==gold=0.892)
+# Part A（训练题首位置 Top-1 首字符匹配 1785/2000，完整字母匹配 1784/2000）
 bash phase1/week20/run_feature.sh            # kd_t2/t5/pure → fuse → eval → summarize
 
 # Part B
@@ -116,13 +118,16 @@ phase1/.venv/bin/python phase1/week20/summarize_week20.py \
     --sweep phase1/results/week20_distill \
     --runs kd_t2 kd_t5 kd_pure rs_mcq rs_teacher rs_both
 
-# 快速验收(不加载模型、不重跑训练)
+# 归档复算，使用现有分词表与原始记录，无需加载模型
+phase1/.venv/bin/python phase1/week20/replay_selection.py
+python3 phase1/audit/paired_recheck.py --archive
+
+# 完整来源检查还读取原教师、学生与六组实验的权重文件
 phase1/.venv/bin/python phase1/week20/validate_week20.py --scope complete
 phase1/.venv/bin/python -m unittest discover -s phase1/week20/tests -v
 ```
 
-`run_feature.sh` / `run_onpolicy.sh` 会在关键阶段自动调用完整性门禁，任一步失败即
-非零退出，不再打印伪成功。两脚本从自身位置解析仓库根目录；如目录布局不同，可用
+`run_feature.sh` / `run_onpolicy.sh` 会在关键阶段自动调用数据完整性检查，失败时返回非零状态。两脚本从自身位置解析仓库根目录；如目录布局不同，可用
 `WEEK20_PYTHON`、`WEEK20_TEACHER_PYTHON`、`WEEK20_TEACHER`、`WEEK20_BASE`、
 `WEEK20_SWEEP`、`WEEK20_LINEAGE` 环境变量覆盖默认路径。
 
@@ -130,7 +135,7 @@ phase1/.venv/bin/python -m unittest discover -s phase1/week20/tests -v
 
 ## 结果
 
-> **Part A + Part B 全完**(`run_feature.sh` + `run_onpolicy.sh` → `week20_summary.json`,六臂齐全)。
+> **离线 KD 和单轮拒绝采样 SFT**(`run_feature.sh` + `run_onpolicy.sh` → `week20_summary.json`,六臂齐全)。
 > 同 base(50_50_fused)/同 2000 CMExam 题/同 eval,与 week19 response + week17 GRPO 逐字段对比。
 > Part B 全流程 16.2h:generate 5.6h(N=8×2000)→ judge 7.07h(16000 样本,1.59s/sample 实测)→ prepare → 3×SFT(63min/臂)→ fuse+eval+summarize。judge 分布 `[1:44.9%, 2:25.5%, 3:12.3%, 4:6.3%, 5:11.0%]` mean 2.13(parsed 16000/16000,非全-3,区分度好)。fallback:rs_mcq/rs_both 22.1%(correct 覆盖 0.779),rs_teacher 0%。
 
@@ -157,9 +162,9 @@ phase1/.venv/bin/python -m unittest discover -s phase1/week20/tests -v
 
 ### Part B 结构性 insight(数据定稿)
 
-1. **★ on-policy 没超 off-policy,但分工互补;单轮 STaR 超不了 teacher**(回答「on vs off 差距」+「能否超 teacher 0.865」):任务(CMExam)off-policy **kd_pure +0.032 全臂最高**,on-policy 三臂仅 +0.012/+0.006/−0.002 —— **单轮 best-of-N STaR 打不过学 teacher 全分布的 logit KD**。但 on-policy **rs_both 医学 0.5787(+0.012)全臂最高**(超 kd_pure 0.5675 / GRPO 0.5687 / real 0.5413):学 student 自己答对的医学推理,比学 teacher soft 分布更直接强化 domain 知识。**超 teacher 0.865?不能** —— 全部 rs_* 0.51-0.52,best-of-N 上限 = coverage 0.79(temp 0.8),oracle 都到不了 teacher;R1 式「超 teacher」要迭代自举 + 大 N + 真 RL,单轮 STaR 不具备。
+1. **不同目标的开发集结果**　kd_pure 的 CMExam 增益为 +3.2pp，三种单轮筛选为 +1.2、+0.6、−0.2pp。rs_both 的医学 CMMLU 为 0.5787（+1.2pp）。训练前缀和监督方式同时变化，无法单独归因于采样策略。覆盖率描述候选池，不能推导学生能力上限。
 
-2. **★ teacher-only 选择未改善目标任务，提示 proxy mismatch**：rs_teacher 的 CMExam 为 **−0.002**（1/500 的点估计差异），rs_mcq 为 +0.012。judge 评解释质量而不是客观正确性，存在目标错配假设；但当前差异太小、只有单 seed，不能据此确认 reward hacking 或“反噬”。
+2. **评分与排序**　历史 rs_teacher 在 CMExam 上少答对 1/500。教师看不到 gold，但同分时优先正确候选。取消该条件后，95 题改选。六臂分数来自原始训练，改选影响见 [复测记录](CORRECTIONS.md)。
 
 3. **★ correct 池里 letter 恒为 gold，两个臂主要改变解释文本**：rs_mcq 与 rs_both 的 chosen-letter 分布相同。两臂 CMExam 接近与设计一致；但 CMMLU 医学仅相差约 0.25pp，不能据此判断 judge 重排的解释质量更好。解释质量需要独立盲评。
 
